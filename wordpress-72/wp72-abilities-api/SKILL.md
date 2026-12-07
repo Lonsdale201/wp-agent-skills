@@ -6,10 +6,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC2-65695"
-  wp-skills-wp-version-tested: "7.2-RC2-65695"
+  wp-skills-plugin-version-tested: "7.2-RC5"
+  wp-skills-wp-version-tested: "7.2-RC5"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-11-20"
+  wp-skills-last-updated: "2026-12-07"
 ---
 
 # WordPress 7.2 Abilities API changes
@@ -19,8 +19,8 @@ API initialization and the plugin's older-version support contract intact.
 
 ## Permissions
 
-- `required_capabilities` is an array of non-empty capability strings. All must
-  pass before `permission_callback` runs.
+- Supply `required_capabilities` as a sequential list of non-blank strings.
+  Every capability must pass before `permission_callback` runs.
 - Omit the callback only when a non-empty list fully describes every invocation.
   Keep object-specific checks in the callback; `edit_posts` does not authorize
   editing every post.
@@ -35,8 +35,12 @@ API initialization and the plugin's older-version support contract intact.
 ## Input lifecycle
 
 `execute( $raw_input )` prepares input, checks permissions and executes.
-Preparation normalizes defaults, validates, then sanitizes against the schema.
-Both PHP and REST paths now use it.
+Preparation normalizes defaults, validates and sanitizes. RC5 validates again
+when sanitization changes the value. For example, a `text-field` can become too
+short for `minLength` after trimming. `wp_ability_validate_input` receives the
+changed value on the second pass. Keep validation and permission callbacks free
+of side effects. REST checks permissions before calling `execute()` with the raw
+input, so preparation and permission checks can run again before execution.
 
 Preserve the transport contract: POST run requests put input in the JSON body;
 GET/DELETE read it from query parameters. A generic internal set_param() call is
@@ -75,6 +79,11 @@ preserves object-shaped defaults.
 
 These helpers do not validate a result or populate missing defaults. A schema
 that allows arrays still permits `[]`; do not cast every empty array to an object.
+
+In the browser, `@wordpress/abilities` accepts absolute URLs with Unicode paths
+for `format: 'uri'`. Exercise `executeAbility()` on both input and output.
+A relative path yields `ability_invalid_input` or `ability_invalid_output`,
+depending on which schema declares the format.
 
 ## Verify
 

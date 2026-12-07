@@ -1,8 +1,6 @@
 # Candidate status and final-release promotion
 
-Verified on 2026-11-20 against the official nightly archive reporting
-7.2-RC2-65695. The newest numbered prerelease in the official archive was
-7.2-RC2 (2026-11-18). A nightly URL is mutable: retain its hash and version.
+These skills target the [numbered WordPress 7.2-RC5 release](https://wordpress.org/wordpress-7.2-RC5.zip).
 
 ## Avoid outdated assumptions
 
@@ -44,6 +42,7 @@ Until then, keep these instructions and their evidence in wordpress-72/.
 ## Sources
 
 - [Release archive](https://wordpress.org/download/releases/)
+- [RC5 changes and testing instructions](https://make.wordpress.org/core/2026/12/04/wordpress-7-2-release-candidate-5/)
 - [Release schedule](https://make.wordpress.org/core/7-2/)
 - [Secrets API withdrawal notice](https://make.wordpress.org/core/2026/11/11/the-secrets-api-in-wordpress-7-2/)
 - [Withdrawal changeset](https://core.trac.wordpress.org/changeset/65538)

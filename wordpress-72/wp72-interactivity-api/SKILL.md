@@ -6,10 +6,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC2-65695"
-  wp-skills-wp-version-tested: "7.2-RC2-65695"
+  wp-skills-plugin-version-tested: "7.2-RC5"
+  wp-skills-wp-version-tested: "7.2-RC5"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-11-20"
+  wp-skills-last-updated: "2026-12-07"
 ---
 
 # WordPress 7.2 Interactivity API

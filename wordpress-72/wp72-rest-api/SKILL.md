@@ -6,15 +6,15 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC2-65695"
-  wp-skills-wp-version-tested: "7.2-RC2-65695"
+  wp-skills-plugin-version-tested: "7.2-RC5"
+  wp-skills-wp-version-tested: "7.2-RC5"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-11-20"
+  wp-skills-last-updated: "2026-12-07"
 ---
 
 # WordPress 7.2 REST compatibility
 
-Review these three changed contracts independently. Keep authentication and
+Review the contracts used by the integration. Keep authentication and
 object-level authorization in the normal endpoint lifecycle.
 
 ## Revision and autosave metadata
@@ -53,16 +53,24 @@ Do not assume an enum of only core statuses. Unauthenticated users and users
 without `edit_posts` remain restricted to the default approved selection;
 including approved alongside a private status does not grant access.
 
+## Editor note threads
+
+Keep note replies attached to a note on the same post. RC5 refuses to move a
+note with replies or reactions to a different post. Handle HTTP 400 with
+`rest_comment_has_children` and retain the original thread in the UI.
+
 ## CORS methods
 
 `rest_allowed_cors_methods` receives the method list and a
 `WP_REST_Request|null`. Return an array, and normalize input with
 `wp_parse_list()` because an earlier callback may have returned a string.
 
-A response's explicit `Access-Control-Allow-Methods` is now the starting list,
-and the filter has the final word. An empty array omits the header; invalid method
-tokens are dropped. `?_envelope=1` moves response headers into the body before
-this stage, so test it separately.
+A response's explicit `Access-Control-Allow-Methods` supplies the starting list
+if it contains a valid token. An empty list returned by the filter omits the
+header. Core splits comma- or whitespace-separated entries, removes duplicates
+and drops invalid tokens. For example, `HEAD TRACE` yields two tokens and
+`BAD/METHOD` is discarded. With `?_envelope=1`, the response's explicit header
+moves into the body and the HTTP filter starts from the default list.
 
 CORS headers advertise browser behavior; they do not restrict a route's allowed
 methods or replace `permission_callback`. Test headers over HTTP with an Origin

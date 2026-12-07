@@ -3,8 +3,7 @@
 Eleven WordPress 7.2 migration skills, kept separate from the stable wordpress/
 domain until the final release.
 
-**Verified candidate:** 7.2-RC2-65695 nightly, checked 2026-11-20.
-The newest numbered release checked was 7.2-RC2. These are prerelease results.
+**Verified candidate:** WordPress 7.2-RC5.
 
 | Skill | Use when |
 |---|---|
