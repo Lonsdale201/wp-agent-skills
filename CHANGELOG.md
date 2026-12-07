@@ -2,6 +2,14 @@
 
 This collection is continuously evolving — entries are date-based, not version-tagged. New skills land when they're ready; updates go in when they cover real ground (a new release of an upstream plugin, a verified misconception, a corrected example).
 
+## 2026-12-07 (WordPress 7.2 RC5 skill updates)
+
+- Updated the eleven [WordPress 7.2 prerelease skills](wordpress-72/) for RC5.
+- Clarified when abilities revalidate sanitized input, how custom fields appear
+  in the DataForm inspector, and where the editor gets its fallback styles.
+- Updated migration guidance for KSES iframe fallback text, REST note threads
+  and CORS headers, random redirects, and deferred translation updates.
+
 ## 2026-11-20 (WordPress 7.2 prerelease developer migrations)
 
 - Added eleven WordPress 7.2 migration skills and supporting references in
