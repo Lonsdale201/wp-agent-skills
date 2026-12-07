@@ -6,10 +6,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC2-65695"
-  wp-skills-wp-version-tested: "7.2-RC2-65695"
+  wp-skills-plugin-version-tested: "7.2-RC5"
+  wp-skills-wp-version-tested: "7.2-RC5"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-11-20"
+  wp-skills-last-updated: "2026-12-07"
 ---
 
 # WordPress 7.2 editor and styling changes
@@ -58,6 +58,11 @@ are not hidden for pseudo states in the same way as viewport states.
 Use `getViewportMediaQueries()` from `@wordpress/global-styles-engine`, or
 `wp_get_viewport_media_queries()` in PHP. Defaults are mobile 480px/tablet 782px;
 PHP's `include_desktop` option defaults to false.
+
+When testing the editor with theme styles switched off, inspect
+`get_default_block_editor_settings()['defaultEditorStyles']`. RC5 supplies
+fallback CSS directly. Update consumers that read the old
+`default-editor-styles.css` package path.
 
 ## Text shadow
 

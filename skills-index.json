@@ -8742,27 +8742,27 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [
         {
           "path": "references/ai-and-core-abilities.md",
           "repo_path": "wordpress-72/wp72-abilities-api/references/ai-and-core-abilities.md",
           "type": "reference",
-          "bytes": 1866,
-          "sha256": "699e2108d4c5e04acffe7b201e698824afcddb3785b61b51bfa00d84a3d38751"
+          "bytes": 2442,
+          "sha256": "b531dfbf53fb1cdb3088fd8034ae7c4541b8f6173921df8d8fea49868467e09e"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 4288,
-        "lines": 96,
-        "sha256": "d4d0d9c40adff25306e0bda9ebd725c46d25c6294528fbd2f90b5db9058afd6c"
+        "bytes": 4932,
+        "lines": 105,
+        "sha256": "06ff0b16c73fcf49e8f14569f247e0fe4ba07ff545f1f131fd60803d014b72f6"
       }
     },
     {
@@ -8780,19 +8780,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 3635,
+        "bytes": 3623,
         "lines": 79,
-        "sha256": "23c53529c9e288192ef5e0070cf11453f16e80f197c64c27e1fda58eaafa0a8d"
+        "sha256": "3db32f5a8ce79f01265cc2c93abb7138dd133c9a64759ae041b55cc2ce27b8e5"
       }
     },
     {
@@ -8810,19 +8810,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 3969,
+        "bytes": 3957,
         "lines": 74,
-        "sha256": "a0bf7f6bd7a72405646f7daee05237928fc830d4b6415cec9aa2b8083ad349b2"
+        "sha256": "e9b171a04973d69302d5d0836ca932e013e4c50fb9a7245c00aa3bc2972d3da0"
       }
     },
     {
@@ -8840,34 +8840,34 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [
         {
           "path": "references/candidate-status.md",
           "repo_path": "wordpress-72/wp72-compatibility-audit/references/candidate-status.md",
           "type": "reference",
-          "bytes": 2937,
-          "sha256": "daa6d3f8bcee2ed3cda759f52a7e172c50f8105a8349b89ea58c3c93311bd898"
+          "bytes": 2943,
+          "sha256": "b1ca217056a34891e7932c4da43decc73cef50006409f3b9f9d98b044705ce6f"
         },
         {
           "path": "references/coverage.md",
           "repo_path": "wordpress-72/wp72-compatibility-audit/references/coverage.md",
           "type": "reference",
-          "bytes": 5211,
-          "sha256": "7f308c00cfd4b0e225fc6b010a75f41d936b0043322568a4515b759aec2f24ea"
+          "bytes": 5565,
+          "sha256": "d532f351147108ae88148f65147cc56fd97de6b5f7b59b7880377d7c2ec609f2"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 4278,
+        "bytes": 4266,
         "lines": 83,
-        "sha256": "daf858cac5d7108522531e333db8bec6833c47f30cd158b5d4c4a099f0167085"
+        "sha256": "dd88f7df66255b524ca8f8fdbce712c768475572c7208f76eaf49c029982c959"
       }
     },
     {
@@ -8885,10 +8885,10 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [
         {
@@ -8903,9 +8903,9 @@
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 4406,
-        "lines": 91,
-        "sha256": "da55b73aa067bf41fb3ddd53c2de7b311a35f4b7cddcc6b429d260cce5747a91"
+        "bytes": 4634,
+        "lines": 96,
+        "sha256": "379702f0d26f6a9e192f1fec290f3ed344ee195dd4df1cf08fbf21401f22b079"
       }
     },
     {
@@ -8923,19 +8923,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 4435,
-        "lines": 91,
-        "sha256": "eb682998607a77c5ef1ee242e9befb63662f3f77ee86deda2b49751c77b0b011"
+        "bytes": 5605,
+        "lines": 109,
+        "sha256": "4dfd3192615f25afd47627de8765952037d5472ea4429d85327b8caee10b84dd"
       }
     },
     {
@@ -8953,19 +8953,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 3923,
-        "lines": 81,
-        "sha256": "4314d14b6a1ee430ebad1b42923d4c8d58e3a3dd8e42eacb907c68fa3b267d70"
+        "bytes": 4197,
+        "lines": 86,
+        "sha256": "b798da477f50a8be6eb59687eb191063685eac4c80e94b753387063745a7d83d"
       }
     },
     {
@@ -8983,19 +8983,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 3873,
+        "bytes": 3861,
         "lines": 81,
-        "sha256": "fb0e37d1ff541708954991be0e504783050ebe6bb4029bc57eb737efadef3b36"
+        "sha256": "031f7ae95aa7ae09d5edf728d86a47af883fed47fb16e39b91a4d41da11db646"
       }
     },
     {
@@ -9013,19 +9013,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 4747,
+        "bytes": 4735,
         "lines": 92,
-        "sha256": "2ba684d762348f56d3bfca8ec65179d9dc1dfe1b26558a6ec12b1631bb791934"
+        "sha256": "6efc7a6741cfba26e600ff8678805de8efef2849cfb0291509d8aff38603dd55"
       }
     },
     {
@@ -9043,27 +9043,27 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [
         {
           "path": "references/translation-updates.md",
           "repo_path": "wordpress-72/wp72-platform-compatibility/references/translation-updates.md",
           "type": "reference",
-          "bytes": 1569,
-          "sha256": "5f984682584e939b1255c0f95d4f586041af35ad20ec39f009feccac5439e54e"
+          "bytes": 2368,
+          "sha256": "3bc673522f0d958719da57d95659d6afb5828aee3b402433ddaec1befcb38a97"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 5255,
-        "lines": 100,
-        "sha256": "9ca27c41ea93d909c63f4b0f350d6c577899daab07742e7fe2febdfb0dcf2669"
+        "bytes": 5471,
+        "lines": 103,
+        "sha256": "4bbdf4800db9d9fa4cfbd871461dffea6a0e3a1ad55d03030d91cc640483f753"
       }
     },
     {
@@ -9081,19 +9081,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC2-65695",
-        "wp-version-tested": "7.2-RC2-65695",
+        "plugin-version-tested": "7.2-RC5",
+        "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-11-20"
+        "last-updated": "2026-12-07"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 3892,
-        "lines": 85,
-        "sha256": "63762a0badf0d9f71ed2758396f08fdae8a55fbdfce7d4e39c3ee25fdb621d23"
+        "bytes": 4302,
+        "lines": 93,
+        "sha256": "ba845bddf5361a6c9e22bcb46155d66196e8b5e22930e6d6f440ff38f590d9bd"
       }
     },
     {

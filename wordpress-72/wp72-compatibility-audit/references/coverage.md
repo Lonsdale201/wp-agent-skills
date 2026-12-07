@@ -27,10 +27,12 @@ Use the integration checks below to verify the affected paths in the target site
 
 ## Additional changelog triage
 
-Source inspection also identified Entity Fields/Actions, the AI embedding builder
-and translation-update helpers beyond the guide's main sections. These are covered
-by wp72-entity-fields-actions and the focused references in wp72-abilities-api and
-wp72-platform-compatibility.
+The Field Guide now links the [Entity Fields and Actions migration](https://make.wordpress.org/core/2026/11/24/extending-the-inspector-and-site-editor-screens-in-wordpress-7-2/),
+the [DataForm inspector changes](https://make.wordpress.org/core/2026/11/24/the-editor-inspector-is-now-built-with-dataform/)
+and the [core read abilities](https://make.wordpress.org/core/2026/11/24/core-abilities-for-content-users-and-settings-in-wordpress-7-2/).
+Check the editor field after registration, rendering, saving and reloading.
+The focused ability and platform references also cover the embedding builder
+and translation-update selection.
 
 Use the [7.2 closed-ticket milestone](https://core.trac.wordpress.org/query?milestone=7.2&status=closed)
 and the [official Gutenberg repository](https://github.com/WordPress/gutenberg)

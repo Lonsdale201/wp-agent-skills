@@ -6,10 +6,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC2-65695"
-  wp-skills-wp-version-tested: "7.2-RC2-65695"
+  wp-skills-plugin-version-tested: "7.2-RC5"
+  wp-skills-wp-version-tested: "7.2-RC5"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-11-20"
+  wp-skills-last-updated: "2026-12-07"
 ---
 
 # WordPress 7.2 platform compatibility
@@ -31,6 +31,9 @@ Selection runs through the main query. Existing archive filters also affect it.
 Use `wp_is_random_content_query( $query )` to scope a change. Preserve published
 status/visibility and test empty selections as well as eligible destinations.
 `wp_enable_random_content_redirect` disables the feature, its rules and setting.
+A search with `?s=term&random=1` redirects to the search URL with the random
+parameter removed. With pretty permalinks, `/random/?post_type=attachment`
+returns 404. An eligible random request redirects to a published permalink.
 Flush rewrites only when applying a deliberate rewrite change.
 
 ## Database session mode

@@ -22,6 +22,12 @@ and cost constraints.
 
 ## Core ability inventory
 
+The 7.2 candidate adds three read abilities to the existing inventory: `core/content-query`, `core/users-query`
+and `core/settings-get`. Register an eligible custom post type or setting with
+`show_in_abilities` to expose it. A public REST registration alone leaves it
+out. Register it before the ability builds its schema. `core/settings-get`
+requires `manage_options`; content and user queries apply their own checks.
+
 Inspect the names returned by wp_get_abilities() after bootstrap, then check each
 ability's schemas, required capabilities and callbacks before allowing a consumer
 to invoke it. Keep any consumer allowlist explicit.
@@ -32,6 +38,7 @@ proves that every core transport or write ability is enabled.
 
 ## Sources
 
+- [Core read abilities and opt-in registration](https://make.wordpress.org/core/2026/11/24/core-abilities-for-content-users-and-settings-in-wordpress-7-2/)
 - [Official PHP AI Client](https://github.com/WordPress/php-ai-client)
 - [Official core source](https://github.com/WordPress/wordpress-develop)
 - Verified source: wp-includes/ai-client.php,

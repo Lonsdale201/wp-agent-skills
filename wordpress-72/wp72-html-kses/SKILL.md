@@ -6,16 +6,16 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC2-65695"
-  wp-skills-wp-version-tested: "7.2-RC2-65695"
+  wp-skills-plugin-version-tested: "7.2-RC5"
+  wp-skills-wp-version-tested: "7.2-RC5"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-11-20"
+  wp-skills-last-updated: "2026-12-07"
 ---
 
 # WordPress 7.2 HTML and KSES
 
 Keep `wp_kses()` and `wp_kses_post()` as the public sanitization entry points.
-They have not been removed. In build 7.2-RC2-65695, the new HTML API implementation
+In the numbered 7.2-RC5 build, the new HTML API implementation
 is active after normal bootstrap: `default-filters.php` registers
 `__return_false` on `wp_kses_force_legacy_parser`. The `true` fallback visible
 inside `wp_kses()` alone does not describe the effective default.
@@ -51,6 +51,11 @@ try {
 
 Use a distinct callback so cleanup does not remove core's filter. Prefer a
 disposable request/process for comparisons with an existing filter stack.
+
+For custom policies that allow iframes, RC5 clears fallback text between the
+opening and closing tags. Before passing sanitized content to a shortcode
+processor, inspect the serialized text and attributes. The default parser can
+turn numeric character references for square brackets into literal brackets.
 
 ## Boundaries
 
