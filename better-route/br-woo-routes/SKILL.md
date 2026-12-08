@@ -1,13 +1,13 @@
 ---
 name: br-woo-routes
-description: Expose WooCommerce orders, products, customers and coupons with Better Route WooRouteRegistrar. Use for strict CRUD, CustomerRolePolicy, coupon state/status and metadata views, native permissions, HPOS, pagination, idempotency and Woo OpenAPI components. Read-only Analytics reports have a separate br-woo-analytics skill.
+description: Expose WooCommerce orders, products, customers and coupons with Better Route WooRouteRegistrar. Use for strict CRUD, CustomerRolePolicy, coupon state/status and metadata views, native permissions, HPOS, pagination, idempotency and Woo OpenAPI components. Use br-store-api-cart for shopper cart extensions and br-woo-analytics for reports.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "better-route"
-  wp-skills-plugin-version-tested: "2.0.0"
+  wp-skills-plugin-version-tested: "2.1.0"
   wp-skills-php-min: "8.3"
-  wp-skills-last-updated: "2026-10-20"
+  wp-skills-last-updated: "2026-12-09"
 ---
 
 # better-route: WooCommerce routes
@@ -35,6 +35,14 @@ add_action('rest_api_init', static function (): void {
 ```
 
 Routes cover orders, products, customers, and coupons under `/wp-json/myapp/v1/woo` by default.
+
+## Merchant payment completion
+
+For `set_paid`, Better Route 2.1 surfaces an explicit WooCommerce
+`payment_complete()` failure as HTTP 500 with code `woo_payment_complete_failed`.
+Check the order and payment provider before retrying. Third-party hook effects
+can outlive a database rollback. For shopper `extensions` data and updates on
+the native `/wc/store/v1/cart`, use `br-store-api-cart`.
 
 ## Actions and permissions
 

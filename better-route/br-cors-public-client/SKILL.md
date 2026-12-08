@@ -1,13 +1,13 @@
 ---
 name: br-cors-public-client
-description: Configure better-route 1.1 CORS for browser, mobile, and embedded WordPress REST clients. Use for CorsPolicy, CorsMiddleware, WordPressCorsBridge, allowed origins/methods/headers, credentials, OPTIONS preflight, Authorization, X-WP-Nonce, Idempotency-Key, If-Match, If-None-Match, X-Request-ID, core WordPress CORS conflicts, or cors_origin_denied errors. In 1.1 matched routes get authoritative bridge headers and every explicit OPTIONS route needs publicRoute or another permission intent.
+description: Configure Better Route CORS policies for browser clients. Use for handler-specific origins, credentialed requests, OPTIONS preflight, overlapping routes, and WordPress 7.2 rest_allowed_cors_methods filters.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "better-route"
-  wp-skills-plugin-version-tested: "1.1.0"
-  wp-skills-php-min: "8.1"
-  wp-skills-last-updated: "2026-07-13"
+  wp-skills-plugin-version-tested: "2.1.0"
+  wp-skills-php-min: "8.3"
+  wp-skills-last-updated: "2026-12-09"
 ---
 
 # better-route: CORS and preflight
@@ -38,21 +38,24 @@ $router->options('/account', static fn () => null)
 
 Router middleware is captured when each route is declared. Add global/group CORS before declaring those routes, or attach it per route.
 
-## 1.1 WordPress bridge
+## Matching and method filtering in 2.1
 
-`CorsMiddleware` implements `WordPressRouteMiddlewareInterface`. During `Router::register()`, every matched route is registered with `WordPressCorsBridge`.
+The WordPress dispatcher binds the policy to the selected handler. GET and POST
+on one path may carry different policies. Preflight selects by the requested
+method and follows WordPress route order, including for overlapping patterns.
+An accepted preflight returns 204. A rejected origin returns 403 when rejection
+is enabled. Explicit OPTIONS handlers still need an explicit permission intent.
 
-The bridge:
+On WordPress 7.2 the final `Access-Control-Allow-Methods` is the intersection
+of the endpoint policy and the methods WordPress sends after
+`rest_allowed_cors_methods`. If the intersection is empty the header is omitted.
+Earlier cores use the endpoint policy. Preserve `Vary: Origin` for caches and
+check `Vary: Access-Control-Request-Method` on OPTIONS. When diagnosing an
+unexpected method, test the actual response and its matching preflight.
 
-- answers a matched preflight on `rest_pre_dispatch` before the normal route callback/middleware auth flow;
-- returns `204` for allowed preflight;
-- returns `403 cors_origin_denied` for a disallowed origin when rejection is enabled;
-- removes WordPress core CORS headers for matched routes and emits the configured policy on `rest_pre_serve_request`;
-- preserves unrelated `Vary` tokens while managing `Vary: Origin`.
-
-This prevents WordPress core from broadening or contradicting the application allowlist. It affects only registered Better Route paths carrying this middleware.
-
-Every raw route denies by default in 1.1. If an explicit `Router::options()` route is needed, call `publicRoute()` or another deliberate permission method. Keep business logic out of preflight handlers.
+Configure serialized origins without user information, query strings or fragments.
+A wildcard surrounded by whitespace still counts as a wildcard when checking
+credentials.
 
 ## Defaults
 
