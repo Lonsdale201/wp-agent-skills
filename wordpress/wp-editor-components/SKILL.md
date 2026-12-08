@@ -9,6 +9,7 @@ description: >-
   when plugin JavaScript imports @wordpress/components, renders Inspector or
   admin controls, has 7.1 layout regressions, console deprecations, or relies on
   private/generated component markup and classes.
+  Includes WordPress 7.2 editor menus and styling controls.
 license: GPLv2-or-later
 metadata:
   wp-skills-author: "Soczó Kristóf"
@@ -17,7 +18,7 @@ metadata:
   wp-skills-plugin-version-tested: "7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-20"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress Editor Components
@@ -25,6 +26,10 @@ metadata:
 Use public WordPress components for editor/admin application UI, but keep form
 state, persistence, authorization, and errors in your own explicit data flow.
 Component visibility and disabled state are never server-side access control.
+
+## WordPress 7.2 editor menus and styling controls
+
+For editor menu fills, palette roles, bundled CSS Modules or responsive style controls, check the package migration and verify the editor iframe and saved output. See the [7.2 migration guide](references/wordpress-7-2-editor-styles.md).
 
 ## Load the package correctly
 

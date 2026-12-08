@@ -1,17 +1,3 @@
----
-name: wp72-platform-compatibility
-description: >-
-  Audits WordPress 7.2 platform deltas affecting randomable post types and random redirects, NO_BACKSLASH_ESCAPES, application-password hook slashing and notifications, register_site_meta, local WP_DEBUG, worktree update detection and Appearance submenu positions. Use when these contracts affect a 7.2 upgrade.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 platform compatibility
 
 Review only the affected integration surfaces. Keep changes to stored data,
@@ -90,7 +76,7 @@ not network options. show_in_rest does not create a core sites REST endpoint.
 
 ## References
 
-- [Translation-update manager deltas](references/translation-updates.md)
+- [Translation-update manager deltas](translation-updates.md)
 
 - [Random redirects](https://make.wordpress.org/core/2026/11/05/your-content-is-going-to-get-more-random/)
 - [Database mode](https://make.wordpress.org/core/2026/10/09/no_backslash_escapes-sql-mode-is-now-turned-off-by-default-in-wordpress-7-2/)

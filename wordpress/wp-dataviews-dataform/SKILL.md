@@ -6,6 +6,7 @@ description: >-
   Use for sortable/filterable/paginated admin datasets, item pickers, quick
   edit forms, field and action contracts, server-driven REST queries,
   validation, selection, accessibility, and WordPress 7.1 component migrations.
+  Includes WordPress 7.2 server-defined Entity Fields and Actions.
 license: GPLv2-or-later
 metadata:
   wp-skills-author: "Soczó Kristóf"
@@ -14,7 +15,7 @@ metadata:
   wp-skills-plugin-version-tested: "7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-20"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress DataViews and DataForm
@@ -22,6 +23,10 @@ metadata:
 Use the public package to build consistent dataset and editing interfaces. It
 renders UI; it does not fetch, authorize, mutate, paginate, or persist records
 for you.
+
+## WordPress 7.2 server-defined Entity Fields and Actions
+
+When a field or action comes from PHP, check its registry hook, script module, view configuration and REST permissions before debugging the DataForm. See the [7.2 migration guide](references/wordpress-7-2-entity-fields-actions.md).
 
 ## Choose the component
 

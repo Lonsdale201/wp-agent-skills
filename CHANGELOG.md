@@ -2,9 +2,14 @@
 
 This collection is continuously evolving — entries are date-based, not version-tagged. New skills land when they're ready; updates go in when they cover real ground (a new release of an upstream plugin, a verified misconception, a corrected example).
 
+## 2026-12-08 (WordPress 7.2 skills)
+
+- Moved all eleven [7.2 migration topics](wordpress/README.md#wordpress-72-migrations) into the WordPress domain. Eight now extend their existing API skills. The compatibility audit includes platform changes, and asset loading retains its own skill.
+- Updated the KSES guidance for the final release and documented the differences from RC5 in the [release evidence](wordpress/wp72-compatibility-audit/references/release-status.md).
+
 ## 2026-12-07 (WordPress 7.2 RC5 skill updates)
 
-- Updated the eleven [WordPress 7.2 prerelease skills](wordpress-72/) for RC5.
+- Updated the eleven [WordPress 7.2 migration guides](wordpress/README.md#wordpress-72-migrations) for RC5.
 - Clarified when abilities revalidate sanitized input, how custom fields appear
   in the DataForm inspector, and where the editor gets its fallback styles.
 - Updated migration guidance for KSES iframe fallback text, REST note threads

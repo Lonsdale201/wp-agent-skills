@@ -1,6 +1,6 @@
 ---
 name: wp-svg-icon-api
-description: Register, discover, render, and audit SVG icons with the public WordPress 7.1 Icons API. Covers wp_register_icon_collection, wp_register_icon, wp_get_icon, unregistering icons and collections, collection/name rules, inline content versus file_path, core SVG sanitization limits, accessible labels versus decorative output, sizing/classes, lazy file reads, authenticated REST icon and collection routes, duplicate handling, and compatibility fallbacks. Use when a plugin or theme needs reusable SVG icons in PHP or the editor, exposes an icon picker, replaces Dashicons, or reviews custom SVG output.
+description: Register, discover, render, and audit SVG icons with the public WordPress 7.1 Icons API. Covers wp_register_icon_collection, wp_register_icon, wp_get_icon, unregistering icons and collections, collection/name rules, inline content versus file_path, core SVG sanitization limits, accessible labels versus decorative output, sizing/classes, lazy file reads, authenticated REST icon and collection routes, duplicate handling, and compatibility fallbacks. Use when a plugin or theme needs reusable SVG icons in PHP or the editor, exposes an icon picker, replaces Dashicons, or reviews custom SVG output. Includes WordPress 7.2 admin menu and toolbar icons.
 license: GPLv2-or-later
 metadata:
   wp-skills-author: "Soczó Kristóf"
@@ -9,12 +9,16 @@ metadata:
   wp-skills-plugin-version-tested: "7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-19"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress SVG Icon API
 
 WordPress 7.1 provides public collection, registration, discovery, and rendering helpers for SVG icons. Use them instead of duplicating inline SVG strings across screens or inventing a second icon registry.
+
+## WordPress 7.2 admin menu and toolbar icons
+
+When moving a menu or toolbar node from Dashicons to inline SVG, check the registered collection, rendered markup and inherited colors. See the [7.2 migration guide](references/wordpress-7-2-admin-icons.md).
 
 ## Register a collection before its icons
 

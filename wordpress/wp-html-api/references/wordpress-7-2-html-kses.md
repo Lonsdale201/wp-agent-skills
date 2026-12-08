@@ -1,21 +1,7 @@
----
-name: wp72-html-kses
-description: >-
-  Reviews HTML sanitization against WordPress 7.2's transitional KSES implementation. Use for wp_kses, wp_kses_post, pre_kses, custom allowlists, wp_kses_force_legacy_parser, or HTML API parser migrations. Distinguishes the default HTML API parser from the legacy fallback and tests security and output compatibility.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 HTML and KSES
 
 Keep `wp_kses()` and `wp_kses_post()` as the public sanitization entry points.
-In the numbered 7.2-RC5 build, the new HTML API implementation
+In WordPress 7.2, the new HTML API implementation
 is active after normal bootstrap: `default-filters.php` registers
 `__return_false` on `wp_kses_force_legacy_parser`. The `true` fallback visible
 inside `wp_kses()` alone does not describe the effective default.
@@ -23,7 +9,7 @@ inside `wp_kses()` alone does not describe the effective default.
 ## Workflow
 
 1. Inspect `wp-includes/kses.php`, `wp-includes/default-filters.php` and the
-   runtime filter stack in the actual candidate. Record the effective parser;
+   runtime filter stack in the target build. Record the effective parser;
    do not infer it from one function, a since tag or an October progress report.
 2. Inventory content entry points, allowed tags/attributes/protocols,
    `pre_kses`, `wp_kses_allowed_html` and lower-level parser callbacks.
@@ -52,14 +38,15 @@ try {
 Use a distinct callback so cleanup does not remove core's filter. Prefer a
 disposable request/process for comparisons with an existing filter stack.
 
-For custom policies that allow iframes, RC5 clears fallback text between the
+For custom policies that allow iframes, 7.2 clears fallback text between the
 opening and closing tags. Before passing sanitized content to a shortcode
-processor, inspect the serialized text and attributes. The default parser can
-turn numeric character references for square brackets into literal brackets.
+processor, inspect the serialized text and attributes. A default-parser check on final 7.2 preserved
+`&#91;title&#93;` in text, including both numeric references. Keep this case in
+shortcode regressions when upgrading from RC5.
 
 ## Boundaries
 
-- Do not call `wp_sanitize_html_kses()` directly. The candidate labels it private
+- Do not call `wp_sanitize_html_kses()` directly. Core labels it private
   and transitional even though PHP exposes the function.
 - Do not replace sanitization with `WP_HTML_Tag_Processor` or
   `WP_HTML_Processor`; parsers alone retain unsafe HTML.
@@ -82,4 +69,3 @@ filters. Keep regression checks distinct from a full sanitizer security review.
 - [Original progress report; its forecast is not a release guarantee](https://make.wordpress.org/core/2026/10/07/progress-report-wp_kses/)
 - Verified source: `wp-includes/kses.php`, `wp-includes/default-filters.php`,
   `wp-includes/html-api/class-wp-html-tag-processor.php`.
-- Related stable skill: `wp-html-api`.

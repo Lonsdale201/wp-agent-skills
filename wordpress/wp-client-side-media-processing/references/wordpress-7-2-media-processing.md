@@ -1,17 +1,3 @@
----
-name: wp72-media-processing
-description: >-
-  Audits WordPress 7.2 media uploads and cross-origin isolation. Use for wp.media/wp.Uploader integrations, REST sideload/finalize, upload hooks, Document-Isolation-Policy, deprecated crossorigin rewriting, animated GIF/WebP sub-sizes or multisite storage quota regressions.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 media processing
 
 The browser pipeline now reaches Media Library grid, Add New Media File and
@@ -22,7 +8,7 @@ runs; the visible uploader can look unchanged.
 
 - The tested core recognizes Chromium 137+ for Document-Isolation-Policy.
   Device memory/capability gates and compatible security settings also apply.
-  Firefox/Safari use the classic server path in this candidate.
+  Firefox/Safari use the classic server path in 7.2.
 - Core's server-side secure-context gate accepts HTTPS or localhost/.localhost;
   plain HTTP on 127.0.0.1 does not enable it, even when the browser itself treats
   that address as secure. Use a localhost site URL for this local pipeline test.
@@ -88,4 +74,3 @@ Cancel/navigate away during processing and check cleanup. Report any path not ru
 - Verified source: `wp-admin/includes/media.php`, `wp-includes/media.php`,
   `wp-includes/script-loader.php`, `wp-admin/includes/deprecated.php`,
   `wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php`.
-- Related stable skill: `wp-client-side-media-processing`.

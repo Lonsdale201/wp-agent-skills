@@ -9,7 +9,7 @@ metadata:
   wp-skills-plugin-version-tested: "7.2-RC5"
   wp-skills-wp-version-tested: "7.2-RC5"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress 7.2 asset loading

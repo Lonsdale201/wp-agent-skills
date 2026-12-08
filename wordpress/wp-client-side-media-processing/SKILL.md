@@ -1,6 +1,6 @@
 ---
 name: wp-client-side-media-processing
-description: Implement or audit compatibility with the WordPress 7.1 browser-side media pipeline. Covers wp_is_client_side_media_processing_enabled, wp_client_side_media_processing_enabled, REST media create/sideload/finalize, generate_sub_sizes, convert_format, client-side image resizing and conversion, metadata finalization, duplicate wp_generate_attachment_metadata calls, server-only image hooks, Document-Isolation-Policy, crossorigin behavior, WASM/CSP requirements, external-image sideloading, fallback behavior, and safe upload extension points. Use when a plugin processes uploads, generates image sizes, filters attachment metadata, embeds editor scripts, reads media REST responses, or breaks only in the block editor on WordPress 7.1.
+description: Implement or audit compatibility with the WordPress 7.1 browser-side media pipeline. Covers wp_is_client_side_media_processing_enabled, wp_client_side_media_processing_enabled, REST media create/sideload/finalize, generate_sub_sizes, convert_format, client-side image resizing and conversion, metadata finalization, duplicate wp_generate_attachment_metadata calls, server-only image hooks, Document-Isolation-Policy, crossorigin behavior, WASM/CSP requirements, external-image sideloading, fallback behavior, and safe upload extension points. Use when a plugin processes uploads, generates image sizes, filters attachment metadata, embeds editor scripts, reads media REST responses, or breaks only in the block editor on WordPress 7.1. Includes WordPress 7.2 upload eligibility, isolation and quotas.
 license: GPLv2-or-later
 metadata:
   wp-skills-author: "Soczó Kristóf"
@@ -9,12 +9,16 @@ metadata:
   wp-skills-plugin-version-tested: "7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-19"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress Client-side Media Processing
 
 WordPress 7.1 can resize, compress, rotate, convert, and create image derivatives in the browser before files are finalized on the server. Treat this as a second execution path, not as a transparent optimization: server image-editor hooks may not run, attachment metadata can be generated in stages, and the block editor may receive a Document-Isolation-Policy header.
+
+## WordPress 7.2 upload eligibility, isolation and quotas
+
+Follow the upload through sideload and finalize on an eligible browser, then exercise the server fallback. Check isolation headers and multisite quotas on the affected screen. See the [7.2 migration guide](references/wordpress-7-2-media-processing.md).
 
 ## When to use this skill
 
@@ -101,7 +105,7 @@ For supported Chromium versions, the block editor can send:
 Document-Isolation-Policy: isolate-and-credentialless
 ```
 
-Core adds `crossorigin="anonymous"` to relevant cross-origin media/script/style tags in the isolated editor response. Consequences:
+WordPress 7.1 adds `crossorigin="anonymous"` to relevant cross-origin tags in the isolated editor response. In 7.2 core sends the isolation header and no longer rewrites those tags. Check the delivered HTML, headers and network requests for the target screen:
 
 - third-party resources must send compatible CORS headers;
 - credentials are not available to anonymous cross-origin requests;

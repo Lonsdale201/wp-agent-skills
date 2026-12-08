@@ -1,17 +1,3 @@
----
-name: wp72-admin-icons
-description: >-
-  Migrates WordPress 7.2 admin menu and toolbar icon integrations to inline SVG. Use for Dashicons pseudo-element overrides, custom admin color schemes, WP_Admin_Bar node title manipulation, the new icon argument, core-admin icon names or wp_is_valid_icon_name checks.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 admin icons
 
 Core menus/toolbars render inline SVG instead of font glyphs. Existing plugin
@@ -75,4 +61,3 @@ unregistered icon. Exercise any title replacement after save/reload.
 - Verified source: `wp-includes/class-wp-admin-bar.php`,
   `wp-includes/admin-bar.php`, `wp-admin/menu-header.php`,
   `wp-admin/includes/plugin.php`, `wp-includes/icons.php`.
-- Related stable skill: `wp-svg-icon-api`.

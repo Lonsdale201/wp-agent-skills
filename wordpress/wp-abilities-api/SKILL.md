@@ -2,7 +2,7 @@
 name: wp-abilities-api
 description: >-
   Register WordPress Abilities: machine-readable plugin
-  operations with JSON Schema contracts, required permission callbacks,
+  operations with JSON Schema contracts, permission callbacks,
   optional REST exposure, client-side abilities, and AI/MCP-friendly
   discovery. Covers categories, wp_register_ability, WP_Ability::execute,
   REST run endpoints, @wordpress/abilities, @wordpress/core-abilities,
@@ -10,6 +10,7 @@ description: >-
   client-safe schemas, annotations, and Ability vs REST route vs custom hook
   decisions. Use when exposing plugin functionality to agents, admin JS,
   external tools, WP AI Client workflows, or reviewing AI integration code.
+  Includes WordPress 7.2 permissions, prepared input and JSON output.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
@@ -17,16 +18,20 @@ metadata:
   wp-skills-plugin-version-tested: "6.9 - 7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-20"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress Abilities API
 
-A standardized registry for plugin / theme / core functionality, designed primarily so AI agents and external tools can **discover** what a WordPress site can do and **invoke** those capabilities through a uniform contract. Each Ability has a stable identifier, JSON-Schema-typed inputs and outputs, and a required permission callback. `WP_Ability::execute()` validates input, checks permissions, executes, and validates output.
+A standardized registry for plugin / theme / core functionality, designed primarily so AI agents and external tools can **discover** what a WordPress site can do and **invoke** those capabilities through a uniform contract. Each Ability has a stable identifier, JSON-Schema-typed inputs and outputs, and a permission policy. WordPress 6.9–7.1 requires a callback; 7.2 also accepts a non-empty list of required capabilities. `WP_Ability::execute()` validates input, checks permissions, executes, and validates output.
 
 Pre-Abilities, the same functionality was scattered across `do_action`, `apply_filters`, custom REST routes, public PHP functions, and ad-hoc plugin APIs (each with its own conventions). The Abilities API consolidates that into one machine-readable surface.
 
 This skill is grounded in WordPress 7.1 core behavior. Server-side Abilities shipped in WordPress 6.9; WordPress 7.0 added the client packages and WP AI Client integration. WordPress 7.1 adds unified public exposure metadata, filtered discovery, a complete execution-filter lifecycle, client-safe JSON Schema preparation, REST collection filters/pagination, and schema-aware run-input coercion. Verify version-sensitive behavior against `wp-includes/abilities-api`, the `WP_REST_Abilities_V1_*` controllers, and the abilities script modules.
+
+## WordPress 7.2 permissions, prepared input and JSON output
+
+Check the capability shorthand, when sanitized input is validated again, and how PHP and REST represent empty objects. See the [7.2 migration guide](references/wordpress-7-2-abilities-api.md).
 
 ## When to use this skill
 
@@ -130,7 +135,8 @@ WordPress 6.9+ validates these arguments in `WP_Ability::prepare_properties()` a
 | `input_schema` | no | array | Required in practice when the ability accepts input. If omitted/empty and input is provided, execution returns `ability_missing_input_schema`. |
 | `output_schema` | no in core, yes in docs/review | array | Core allows omission and then skips output validation. Provide it anyway for contracts, REST discovery, and agents. |
 | `execute_callback` | yes | callable | The PHP function that runs. |
-| `permission_callback` | yes | callable | Returns `true`, `false`, or `WP_Error`. Enforced by `WP_Ability::execute()` and by REST run permission checks. |
+| `required_capabilities` | optional (7.2+) | array | All listed capabilities must pass. Use a callback as well for checks that depend on the input. |
+| `permission_callback` | yes through 7.1; also required in 7.2 without a non-empty capability list | callable | Returns `true`, `false`, or `WP_Error`. Enforced by `WP_Ability::execute()` and by REST run permission checks. |
 | `meta` | optional | array | Annotations and exposure flags. In 7.1, `public` seeds channel defaults; explicit `show_in_rest` wins for REST. |
 
 The `description` is the most important field for AI consumers — it's what an agent reads to decide whether the Ability is the right tool. Write it the way you'd describe the function to a smart colleague reviewing the API.
@@ -150,7 +156,7 @@ Server-side PHP registration accepts exactly two slash-separated segments (`mypl
 
 ## Permission callback
 
-Required. Return `true` to allow execution, `false` to deny, or `WP_Error` for a structured REST permission failure. `WP_Ability::execute()` enforces this for direct PHP execution; if the callback returns `WP_Error` there, core logs it via `_doing_it_wrong()` and returns a generic `ability_invalid_permissions` error so the message is not leaked. The REST run endpoint also checks permissions before execution:
+For input-dependent checks and for plugins supporting WordPress 6.9–7.1, supply a callback. Return `true` to allow execution, `false` to deny, or `WP_Error` for a structured REST permission failure. `WP_Ability::execute()` enforces this for direct PHP execution; if the callback returns `WP_Error` there, core logs it via `_doing_it_wrong()` and returns a generic `ability_invalid_permissions` error so the message is not leaked. The REST run endpoint also checks permissions before execution:
 
 ```php
 'permission_callback' => static function (): bool {
@@ -227,7 +233,7 @@ $result = wp_ai_client_prompt( 'Summarize current site diagnostics.' )
     ->generate_text_result();
 ```
 
-For AI-driven ability execution, instantiate `WP_AI_Client_Ability_Function_Resolver` with an explicit allowlist. Never give a model a blanket list of all abilities; the ability's own `permission_callback` still runs, but the resolver allowlist is the first boundary.
+For AI-driven ability execution, instantiate `WP_AI_Client_Ability_Function_Resolver` with an explicit allowlist. Never give a model a blanket list of all abilities; the ability's own permission policy still applies, but the resolver allowlist is the first boundary.
 
 ## MCP adapter — bridging to AI agents
 
@@ -255,7 +261,7 @@ in-process extension point.
 - **Register on `wp_abilities_api_init`** for abilities, `wp_abilities_api_categories_init` for categories. Don't register on `init` directly.
 - **Categories are prerequisite.** Register categories before abilities.
 - **Identifier `namespace/ability-name` is a public contract** — treat it like a versioned API.
-- **Always provide a `permission_callback`**; core requires it. Use object-aware capability checks for object-scoped abilities.
+- **Keep `permission_callback` for object-scoped abilities** and check access to the actual object. A 7.2-only ability can use `required_capabilities` alone when the same capabilities authorize every invocation.
 - **Provide schemas even when core does not force them.** If the ability accepts input, `input_schema` is required in practice; without it, provided input is rejected. `output_schema` is essential for documentation and agents.
 - **Use `meta.public` and channel flags deliberately on 7.1.** `public` seeds `show_in_rest`; explicit `show_in_rest` wins. Exposure never replaces authorization.
 - **Use `@wordpress/core-abilities` for server abilities in JS.** Use `@wordpress/abilities` alone only for client-only abilities.

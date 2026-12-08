@@ -1,17 +1,3 @@
----
-name: wp72-abilities-api
-description: >-
-  Migrates WordPress 7.2 Abilities API integrations using required_capabilities, has_required_capabilities, WP_Ability::prepare_input and schema-aware JSON output. Use for ability registration, direct PHP versus REST input differences, permission callbacks, sanitization failures or custom AI/REST transports.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 Abilities API changes
 
 Apply this delta to existing ability integrations. Keep category registration,
@@ -35,7 +21,7 @@ API initialization and the plugin's older-version support contract intact.
 ## Input lifecycle
 
 `execute( $raw_input )` prepares input, checks permissions and executes.
-Preparation normalizes defaults, validates and sanitizes. RC5 validates again
+Preparation normalizes defaults, validates and sanitizes. WordPress 7.2 validates again
 when sanitization changes the value. For example, a `text-field` can become too
 short for `minLength` after trimming. `wp_ability_validate_input` receives the
 changed value on the second pass. Keep validation and permission callbacks free
@@ -92,7 +78,7 @@ PHP/REST type parity, duplicate values created by sanitization, discovery versus
 execution, root/nested empty objects and a valid successful call.
 
 For source-backed embedding-builder and core-ability inventory guidance, read
-[ai-and-core-abilities.md](references/ai-and-core-abilities.md).
+[ai-and-core-abilities.md](ai-and-core-abilities.md).
 
 ## References
 
@@ -101,4 +87,3 @@ For source-backed embedding-builder and core-ability inventory guidance, read
   `wp-includes/abilities-api.php`,
   `wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php`,
   `wp-includes/json-schema.php`.
-- Related stable skill: `wp-abilities-api`.

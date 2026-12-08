@@ -1,17 +1,3 @@
----
-name: wp72-rest-api
-description: >-
-  Audits the WordPress 7.2 REST changes to revision/autosave metadata, comments status arrays and rest_allowed_cors_methods. Use for revision.meta clients, revisions_enabled, wp_post_revision_meta_keys, rest_comment_query, comments status comparisons or Access-Control-Allow-Methods overrides.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 REST compatibility
 
 Review the contracts used by the integration. Keep authentication and
@@ -31,7 +17,7 @@ absent, rather than returned with its default.
 - Autosave revisions follow the same filtering. An author's autosave of their
   own draft updates/returns the parent post instead, so that response can include
   all parent metadata.
-- With no revisioned keys, the candidate can return `meta: []`. Handle missing
+- With no revisioned keys, the controller can return `meta: []`. Handle missing
   keys and this empty representation in clients.
 - Gutenberg can backport part of the behavior to 7.0/7.1. Record its presence.
 
@@ -55,7 +41,7 @@ including approved alongside a private status does not grant access.
 
 ## Editor note threads
 
-Keep note replies attached to a note on the same post. RC5 refuses to move a
+Keep note replies attached to a note on the same post. WordPress 7.2 refuses to move a
 note with replies or reactions to a different post. Handle HTTP 400 with
 `rest_comment_has_children` and retain the original thread in the UI.
 
@@ -89,4 +75,3 @@ check default/filtered/explicit/enveloped CORS headers. Record untested branches
   `wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php`,
   `wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php`,
   `wp-includes/rest-api.php`.
-- Related stable skill: `wp-rest-api`.

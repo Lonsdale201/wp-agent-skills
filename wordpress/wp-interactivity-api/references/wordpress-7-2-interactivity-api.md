@@ -1,17 +1,3 @@
----
-name: wp72-interactivity-api
-description: >-
-  Migrates WordPress 7.2 interactive blocks using data-wp-html, asDangerousHTML, wp_interactivity_as_dangerous_html and core/router state. Use for removed data-wp-ignore, two-hyphen directive IDs, negated function references, server HTML hydration or navigation loading indicators.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 Interactivity API
 
 Audit server rendering and client hydration together. A successful PHP render
@@ -77,4 +63,3 @@ and check production behavior where warnings are absent.
 - Verified source: `wp-includes/interactivity-api/`,
   `wp-includes/js/dist/script-modules/interactivity/`,
   `wp-includes/js/dist/script-modules/interactivity-router/`.
-- Related stable skill: `wp-interactivity-api`.

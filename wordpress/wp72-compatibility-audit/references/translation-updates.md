@@ -1,6 +1,6 @@
 # Translation update integrations
 
-The candidate adds helpers in wp-includes/update.php for a stable update identity
+WordPress 7.2 adds helpers in wp-includes/update.php for a stable update identity
 and deferred translation selection. Read this when implementing an update manager;
 ordinary translation calls do not need a migration.
 
@@ -31,7 +31,7 @@ number of available packs for a user with update capabilities.
 
 This state is not evidence that an update was installed or that package delivery
 succeeded. Verify installed translation files and the update result separately.
-On multisite, inspect the site-option/network scope used by the exact candidate.
+On multisite, inspect the site-option/network scope used by the target build.
 
 Check identity and deferred matching with synthetic data before changing stored
 update selections.

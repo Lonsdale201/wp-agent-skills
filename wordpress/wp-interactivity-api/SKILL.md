@@ -1,6 +1,6 @@
 ---
 name: wp-interactivity-api
-description: "Build or audit interactive WordPress blocks with the Interactivity API: block.json interactivity support, viewScriptModule, PHP state/config/context helpers, data-wp-* directives, @wordpress/interactivity stores, hydration, async actions, and WordPress 7.1 binding rules. Use for reactive frontend blocks, shared block state, server-rendered interactive markup, client-side navigation compatibility, or debugging server/client mismatches."
+description: "Build or audit interactive WordPress blocks with the Interactivity API: block.json interactivity support, viewScriptModule, PHP state/config/context helpers, data-wp-* directives, @wordpress/interactivity stores, hydration, async actions, and WordPress 7.1 binding rules. Use for reactive frontend blocks, shared block state, server-rendered interactive markup, client-side navigation compatibility, or debugging server/client mismatches. Includes WordPress 7.2 HTML branding, directives and router state."
 license: GPLv2-or-later
 metadata:
   wp-skills-author: "Soczó Kristóf"
@@ -9,12 +9,16 @@ metadata:
   wp-skills-plugin-version-tested: "6.5 - 7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-20"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress Interactivity API
 
 Use WordPress's block-oriented reactive runtime when frontend elements need shared state, declarative DOM updates, or server-rendered markup that hydrates without changing. Do not use it merely to enqueue an unrelated JavaScript widget.
+
+## WordPress 7.2 HTML branding, directives and router state
+
+Check HTML bindings, retired directives and navigation state when migrating an interactive block. See the [7.2 migration guide](references/wordpress-7-2-interactivity-api.md).
 
 ## Choose the right mechanism
 

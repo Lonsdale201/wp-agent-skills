@@ -1,11 +1,11 @@
-# Source-backed AI additions in the tested candidate
+# Source-backed AI additions in WordPress 7.2
 
-Read the actual candidate registry before inferring shipped abilities from an AI
+Read the installed registry before inferring shipped abilities from an AI
 feature-plugin announcement. Discovery and external model execution are separate.
 
 ## Embedding builder
 
-The candidate adds wp_ai_client_embedding(...$input) in wp-includes/ai-client.php.
+WordPress 7.2 adds wp_ai_client_embedding(...$input) in wp-includes/ai-client.php.
 It creates a WP_AI_Client_Embedding_Builder. Multiple inputs can be supplied as
 arguments or a list. A model must be selected explicitly through the builder;
 embedding vectors from different models are not interchangeable.
@@ -22,7 +22,7 @@ and cost constraints.
 
 ## Core ability inventory
 
-The 7.2 candidate adds three read abilities to the existing inventory: `core/content-query`, `core/users-query`
+WordPress 7.2 adds three read abilities to the existing inventory: `core/content-query`, `core/users-query`
 and `core/settings-get`. Register an eligible custom post type or setting with
 `show_in_abilities` to expose it. A public REST registration alone leaves it
 out. Register it before the ability builds its schema. `core/settings-get`

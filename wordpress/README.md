@@ -50,3 +50,23 @@ Use these when reviewing or extending code that touches WordPress core APIs, reg
 | `wp-svg-icon-api` | Register and render WordPress 7.1 SVG icons through the core icon registry/rendering APIs — trusted SVG ownership, naming, attributes, accessibility labels, fallback/feature detection, caching, and editor/PHP consistency. |
 | `wp-view-config-api` | Extend Site Editor screens through WordPress 7.1 view configuration — patch semantics, filters, stable IDs, feature detection, merge/replace behavior, permissions, localization, and deterministic conflict testing. |
 | `wp-password-protected-content` | Implement or audit WordPress's built-in shared-password gate — plaintext `post_password` storage and when the shared secret is the wrong primitive, `post_password_required()` on every custom output surface (meta, blocks, shortcodes, media, feeds, emails, exports, custom REST/GraphQL), the `wp-login.php?action=postpass` handler and site-scoped `wp-postpass_` cookie (not keyed by post ID), `the_password_form` customization that keeps the action / field names / accessibility / WP 7.1 block-button classes, capability-scoped `post_password_required` bypasses, REST `password` requests and headless readers, and cache/CDN isolation so unlocked HTML never populates an anonymous cache key. |
+
+## WordPress 7.2 migrations
+
+Start with the [compatibility audit](wp72-compatibility-audit/SKILL.md) for a whole-project upgrade or open the relevant topic below. The [coverage map](wp72-compatibility-audit/references/coverage.md) ties each change to upstream notes and integration checks.
+
+If you installed the former skills locally, update any symlinks or domain filters that point to the old directory. `sync-skills.sh` leaves existing copies in place. After syncing the `wordpress` domain, retire any superseded copies you installed using the mapping below.
+
+| Former skill | Current guide |
+|---|---|
+| `wp72-compatibility-audit` | [wp72-compatibility-audit](wp72-compatibility-audit/SKILL.md) |
+| `wp72-asset-loading` | [wp72-asset-loading](wp72-asset-loading/SKILL.md) |
+| `wp72-html-kses` | [wp-html-api / KSES sanitization and parser selection](wp-html-api/references/wordpress-7-2-html-kses.md) |
+| `wp72-abilities-api` | [wp-abilities-api / permissions, prepared input and JSON output](wp-abilities-api/references/wordpress-7-2-abilities-api.md) |
+| `wp72-rest-api` | [wp-rest-api / revision metadata, comment status and CORS](wp-rest-api/references/wordpress-7-2-rest-api.md) |
+| `wp72-interactivity-api` | [wp-interactivity-api / HTML branding, directives and router state](wp-interactivity-api/references/wordpress-7-2-interactivity-api.md) |
+| `wp72-editor-styles` | [wp-editor-components / editor menus and styling controls](wp-editor-components/references/wordpress-7-2-editor-styles.md) |
+| `wp72-entity-fields-actions` | [wp-dataviews-dataform / server-defined Entity Fields and Actions](wp-dataviews-dataform/references/wordpress-7-2-entity-fields-actions.md) |
+| `wp72-media-processing` | [wp-client-side-media-processing / upload eligibility, isolation and quotas](wp-client-side-media-processing/references/wordpress-7-2-media-processing.md) |
+| `wp72-admin-icons` | [wp-svg-icon-api / admin menu and toolbar icons](wp-svg-icon-api/references/wordpress-7-2-admin-icons.md) |
+| `wp72-platform-compatibility` | [wp72-compatibility-audit / platform changes](wp72-compatibility-audit/references/platform-compatibility.md) |

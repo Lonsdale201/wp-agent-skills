@@ -12,6 +12,7 @@ description: Scaffold and audit inbound custom WordPress REST API endpoints
   Trigger on register_rest_route, permission_callback, WP_REST_Request,
   WP_REST_Controller, register_rest_field, rest_ensure_response, or X-WP-Nonce;
   do not trigger merely for outbound wp_remote_* integrations.
+  Includes WordPress 7.2 revision metadata, comment status and CORS.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
@@ -19,7 +20,7 @@ metadata:
   wp-skills-plugin-version-tested: "6.0 - 7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-20"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress REST API: scaffold, review, secure
@@ -31,6 +32,10 @@ WP-admin-specific reason.
 
 Read [reference.md](reference.md) for dispatch/auth debugging, controllers,
 collections, `register_rest_field()`, and edge-case verification.
+
+## WordPress 7.2 revision metadata, comment status and CORS
+
+For clients of core endpoints, check revision and autosave metadata, multi-status comment queries, editor note threads and the response to a CORS preflight. See the [7.2 migration guide](references/wordpress-7-2-rest-api.md).
 
 ## Core execution model
 

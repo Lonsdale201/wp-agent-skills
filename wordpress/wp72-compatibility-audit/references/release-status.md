@@ -1,6 +1,6 @@
-# Candidate status and final-release promotion
+# WordPress 7.2 release evidence
 
-These skills target the [numbered WordPress 7.2-RC5 release](https://wordpress.org/wordpress-7.2-RC5.zip).
+The original integration checks used [7.2-RC5](https://wordpress.org/wordpress-7.2-RC5.zip). The [final 7.2 archive](https://wordpress.org/wordpress-7.2.zip) was published on December 8, 2026. Its SHA-256 is `1c2cc8b25bf47aedc0bf5efcdd3188280cadab326ef40f2f90f84940517889a7`.
 
 ## Avoid outdated assumptions
 
@@ -21,23 +21,11 @@ configuration as a 7.2 prerequisite. A site that tested an earlier beta needs a
 separate recovery plan with its original data and keys preserved; this package
 does not automate credential recovery.
 
-The scheduled final release is December 8 according to the current 7.2 schedule.
-Release dates and future jQuery/component removal schedules must be rechecked.
+## What changed after RC5
 
-## Promote after the final release
+Comparing the two release archives found three changed files: the core version file, the bundled Akismet readme, and `wp-includes/kses.php`. The final KSES parser revised character-reference normalization and handling of leading newlines. On a bootstrapped 7.2 site, `wp_kses()` preserved `&#91;title&#93;` and `Fish &amp; Chips` in text and removed fallback text from an explicitly allowed iframe.
 
-1. Download the final 7.2 archive, record its hash/version and compare the changed
-   API/source files with this candidate.
-2. Re-read updated dev notes and explicitly recheck reverted/deferred proposals.
-3. Rerun the PHP/REST, HTTP, browser and multisite checks plus the affected plugin
-   integrations. Do not carry nightly results forward as final-release evidence.
-4. Merge deltas into the existing stable skills where their scopes match. Move
-   genuinely new skills into wordpress/ with deliberate stable-name handling;
-   avoid two skills competing for the same trigger.
-5. Update tested-version metadata, source references, domain/root READMEs,
-   changelog and generated index. Recheck relative links after moves.
-
-Until then, keep these instructions and their evidence in wordpress-72/.
+The earlier PHP, REST, HTTP, browser and multisite checks retain their original build labels. For a compatibility report, rerun the integrations your project uses on its exact target build.
 
 ## Sources
 

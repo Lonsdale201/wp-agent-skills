@@ -11,8 +11,8 @@
     "layout": "<domain>/<skill>/SKILL.md",
     "skill_file": "SKILL.md"
   },
-  "domain_count": 25,
-  "skill_count": 257,
+  "domain_count": 24,
+  "skill_count": 248,
   "domains": [
     {
       "slug": "acf",
@@ -144,13 +144,7 @@
       "slug": "wordpress",
       "path": "wordpress",
       "readme_path": "wordpress/README.md",
-      "skill_count": 42
-    },
-    {
-      "slug": "wordpress-72",
-      "path": "wordpress-72",
-      "readme_path": "wordpress-72/README.md",
-      "skill_count": 11
+      "skill_count": 44
     },
     {
       "slug": "wp-rocket",
@@ -7065,7 +7059,7 @@
       "slug": "wp-abilities-api",
       "name": "wp-abilities-api",
       "domain": "wordpress",
-      "description": "Register WordPress Abilities: machine-readable plugin operations with JSON Schema contracts, required permission callbacks, optional REST exposure, client-side abilities, and AI/MCP-friendly discovery. Covers categories, wp_register_ability, WP_Ability::execute, REST run endpoints, @wordpress/abilities, @wordpress/core-abilities, meta.public/show_in_rest, filtered discovery, execution lifecycle hooks, client-safe schemas, annotations, and Ability vs REST route vs custom hook decisions. Use when exposing plugin functionality to agents, admin JS, external tools, WP AI Client workflows, or reviewing AI integration code.",
+      "description": "Register WordPress Abilities: machine-readable plugin operations with JSON Schema contracts, permission callbacks, optional REST exposure, client-side abilities, and AI/MCP-friendly discovery. Covers categories, wp_register_ability, WP_Ability::execute, REST run endpoints, @wordpress/abilities, @wordpress/core-abilities, meta.public/show_in_rest, filtered discovery, execution lifecycle hooks, client-safe schemas, annotations, and Ability vs REST route vs custom hook decisions. Use when exposing plugin functionality to agents, admin JS, external tools, WP AI Client workflows, or reviewing AI integration code. Includes WordPress 7.2 permissions, prepared input and JSON output.",
       "path": "wordpress/wp-abilities-api",
       "skill_path": "wordpress/wp-abilities-api/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-abilities-api/SKILL.md",
@@ -7079,7 +7073,7 @@
         "plugin-version-tested": "6.9 - 7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-20"
+        "last-updated": "2026-12-08"
       },
       "resources": [
         {
@@ -7088,15 +7082,29 @@
           "type": "reference",
           "bytes": 8302,
           "sha256": "b91032dd969f2a2168b8c8b33c52c646a2d840b4fd5bf5c3ce9fee71a45dfc9a"
+        },
+        {
+          "path": "references/ai-and-core-abilities.md",
+          "repo_path": "wordpress/wp-abilities-api/references/ai-and-core-abilities.md",
+          "type": "reference",
+          "bytes": 2424,
+          "sha256": "6a7725c21ec682121e14cb586408b2b9abb39d558b7e242cdf48cc361b600c82"
+        },
+        {
+          "path": "references/wordpress-7-2-abilities-api.md",
+          "repo_path": "wordpress/wp-abilities-api/references/wordpress-7-2-abilities-api.md",
+          "type": "reference",
+          "bytes": 4241,
+          "sha256": "39fa8922ca55416dfab1698d7ab967c657c1d597b7776cd6c256a481beb48b89"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 18579,
-        "lines": 299,
-        "sha256": "dfc853476c8ba7a9560a7f76b952fe1fa1bc01c7ee118b1ac3b7f556c008c3f7"
+        "bytes": 19374,
+        "lines": 305,
+        "sha256": "d17124008810858b23deb2ecb1870ca4d1b17f19eb2560a614bd3390573a1beb"
       }
     },
     {
@@ -7688,7 +7696,7 @@
       "slug": "wp-client-side-media-processing",
       "name": "wp-client-side-media-processing",
       "domain": "wordpress",
-      "description": "Implement or audit compatibility with the WordPress 7.1 browser-side media pipeline. Covers wp_is_client_side_media_processing_enabled, wp_client_side_media_processing_enabled, REST media create/sideload/finalize, generate_sub_sizes, convert_format, client-side image resizing and conversion, metadata finalization, duplicate wp_generate_attachment_metadata calls, server-only image hooks, Document-Isolation-Policy, crossorigin behavior, WASM/CSP requirements, external-image sideloading, fallback behavior, and safe upload extension points. Use when a plugin processes uploads, generates image sizes, filters attachment metadata, embeds editor scripts, reads media REST responses, or breaks only in the block editor on WordPress 7.1.",
+      "description": "Implement or audit compatibility with the WordPress 7.1 browser-side media pipeline. Covers wp_is_client_side_media_processing_enabled, wp_client_side_media_processing_enabled, REST media create/sideload/finalize, generate_sub_sizes, convert_format, client-side image resizing and conversion, metadata finalization, duplicate wp_generate_attachment_metadata calls, server-only image hooks, Document-Isolation-Policy, crossorigin behavior, WASM/CSP requirements, external-image sideloading, fallback behavior, and safe upload extension points. Use when a plugin processes uploads, generates image sizes, filters attachment metadata, embeds editor scripts, reads media REST responses, or breaks only in the block editor on WordPress 7.1. Includes WordPress 7.2 upload eligibility, isolation and quotas.",
       "path": "wordpress/wp-client-side-media-processing",
       "skill_path": "wordpress/wp-client-side-media-processing/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-client-side-media-processing/SKILL.md",
@@ -7702,7 +7710,7 @@
         "plugin-version-tested": "7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-19",
+        "last-updated": "2026-12-08",
         "license": "GPLv2-or-later"
       },
       "resources": [
@@ -7719,15 +7727,22 @@
           "type": "reference",
           "bytes": 3859,
           "sha256": "75cda2f5d83a3e5d9d1894a1b9c9d4d985a08921dabe103d456c9cda5db2d269"
+        },
+        {
+          "path": "references/wordpress-7-2-media-processing.md",
+          "repo_path": "wordpress/wp-client-side-media-processing/references/wordpress-7-2-media-processing.md",
+          "type": "reference",
+          "bytes": 4051,
+          "sha256": "444f4a8af05017aea318732afd7571a00c415c47d2fcebb68c2739b1896a417f"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 8664,
-        "lines": 153,
-        "sha256": "7157daa7232b4252be0a1cc8c0483f2c69ffea12cc506bfe2ec36e1d923c50a2"
+        "bytes": 9170,
+        "lines": 157,
+        "sha256": "ef46d9dd6ca05aa46fdd5b2c48ba8257ec7c85795fd2a106c06c8a486aa3840a"
       }
     },
     {
@@ -7810,7 +7825,7 @@
       "slug": "wp-dataviews-dataform",
       "name": "wp-dataviews-dataform",
       "domain": "wordpress",
-      "description": "Build or audit data-driven WordPress plugin interfaces with the public `@wordpress/dataviews` DataViews, DataViewsPicker, and DataForm components. Use for sortable/filterable/paginated admin datasets, item pickers, quick edit forms, field and action contracts, server-driven REST queries, validation, selection, accessibility, and WordPress 7.1 component migrations.",
+      "description": "Build or audit data-driven WordPress plugin interfaces with the public `@wordpress/dataviews` DataViews, DataViewsPicker, and DataForm components. Use for sortable/filterable/paginated admin datasets, item pickers, quick edit forms, field and action contracts, server-driven REST queries, validation, selection, accessibility, and WordPress 7.1 component migrations. Includes WordPress 7.2 server-defined Entity Fields and Actions.",
       "path": "wordpress/wp-dataviews-dataform",
       "skill_path": "wordpress/wp-dataviews-dataform/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-dataviews-dataform/SKILL.md",
@@ -7824,7 +7839,7 @@
         "plugin-version-tested": "7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-20",
+        "last-updated": "2026-12-08",
         "license": "GPLv2-or-later"
       },
       "resources": [
@@ -7841,15 +7856,22 @@
           "type": "reference",
           "bytes": 2702,
           "sha256": "8427278e267dc4cd24c4b55c2103a9a65ed7f5f7ea0b0565953d90e32b57ed9b"
+        },
+        {
+          "path": "references/wordpress-7-2-entity-fields-actions.md",
+          "repo_path": "wordpress/wp-dataviews-dataform/references/wordpress-7-2-entity-fields-actions.md",
+          "type": "reference",
+          "bytes": 4909,
+          "sha256": "30afb093f5ac1db9bef1dca52cd0d3a8e78cb182c17900f513c6c7d378f67a2b"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 6669,
-        "lines": 164,
-        "sha256": "edc0c7abc10958004eca4452e2c13ae357e9473d44d32b811deb55bec7bb94b2"
+        "bytes": 7028,
+        "lines": 169,
+        "sha256": "f4f38ef9b4c8a0a6f9d5f29aadc475e7bab3cf023c85b6fe599abcad13921025"
       }
     },
     {
@@ -7894,7 +7916,7 @@
       "slug": "wp-editor-components",
       "name": "wp-editor-components",
       "domain": "wordpress",
-      "description": "Build or migrate WordPress editor and plugin React interfaces using public @wordpress/components APIs. Covers dependency handles, accessible controlled controls, WordPress 7.1 40px form-control defaults, removed Navigation and __experimentalApplyValueToSides APIs, Navigator migration, Emotion-to-SCSS styling changes, View's no-op css prop, and design-system integration. Use when plugin JavaScript imports @wordpress/components, renders Inspector or admin controls, has 7.1 layout regressions, console deprecations, or relies on private/generated component markup and classes.",
+      "description": "Build or migrate WordPress editor and plugin React interfaces using public @wordpress/components APIs. Covers dependency handles, accessible controlled controls, WordPress 7.1 40px form-control defaults, removed Navigation and __experimentalApplyValueToSides APIs, Navigator migration, Emotion-to-SCSS styling changes, View's no-op css prop, and design-system integration. Use when plugin JavaScript imports @wordpress/components, renders Inspector or admin controls, has 7.1 layout regressions, console deprecations, or relies on private/generated component markup and classes. Includes WordPress 7.2 editor menus and styling controls.",
       "path": "wordpress/wp-editor-components",
       "skill_path": "wordpress/wp-editor-components/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-editor-components/SKILL.md",
@@ -7908,7 +7930,7 @@
         "plugin-version-tested": "7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-20",
+        "last-updated": "2026-12-08",
         "license": "GPLv2-or-later"
       },
       "resources": [
@@ -7918,6 +7940,20 @@
           "type": "resource",
           "bytes": 252,
           "sha256": "f19f148e997652857375aba3a28ae26f1afc01f471283cfce026fbe79e604813"
+        },
+        {
+          "path": "references/editor-migrations.md",
+          "repo_path": "wordpress/wp-editor-components/references/editor-migrations.md",
+          "type": "reference",
+          "bytes": 3717,
+          "sha256": "3ade41a80532cbd29fe3a19f06b6721274924b9a9dc921dbbd619b988f98d6b9"
+        },
+        {
+          "path": "references/wordpress-7-2-editor-styles.md",
+          "repo_path": "wordpress/wp-editor-components/references/wordpress-7-2-editor-styles.md",
+          "type": "reference",
+          "bytes": 3996,
+          "sha256": "935983fb360ca1f4a828679bb6c554a248d36e9582b783a4b3e55a127082785d"
         },
         {
           "path": "references/wp-71-migration-matrix.md",
@@ -7931,9 +7967,9 @@
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 6392,
-        "lines": 135,
-        "sha256": "6ef40151d791ce1a48449b04049adcedd1390bdecf8ca0e2bbdf0657e2be2e9d"
+        "bytes": 6742,
+        "lines": 140,
+        "sha256": "891213d7bf0695d581b6a9db4e1be3fbfea5c1e059daf92bfb4e4353a20bb410"
       }
     },
     {
@@ -8016,7 +8052,7 @@
       "slug": "wp-html-api",
       "name": "wp-html-api",
       "domain": "wordpress",
-      "description": "Use WordPress' HTML API for structured server-side HTML inspection and mutation instead of regex, fragile string replacement, or DOMDocument. Covers WP_HTML_Tag_Processor, WP_HTML_Processor, set_attribute, remove_attribute, add_class, remove_class, set_modifiable_text, serialize_token, custom data attribute name mapping, WP 6.9 setter escaping, and WP 7.1 HTML processing-instruction recognition/mutation. Use when plugin code modifies rendered HTML, block output, shortcodes, content filters, widget markup, email fragments, or user-provided HTML.",
+      "description": "Use WordPress' HTML API for structured server-side HTML inspection and mutation instead of regex, fragile string replacement, or DOMDocument. Covers WP_HTML_Tag_Processor, WP_HTML_Processor, set_attribute, remove_attribute, add_class, remove_class, set_modifiable_text, serialize_token, custom data attribute name mapping, WP 6.9 setter escaping, and WP 7.1 HTML processing-instruction recognition/mutation. Use when plugin code modifies rendered HTML, block output, shortcodes, content filters, widget markup, email fragments, or user-provided HTML. Includes WordPress 7.2 KSES sanitization and parser selection.",
       "path": "wordpress/wp-html-api",
       "skill_path": "wordpress/wp-html-api/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-html-api/SKILL.md",
@@ -8030,16 +8066,24 @@
         "plugin-version-tested": "6.2 - 7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-20"
+        "last-updated": "2026-12-08"
       },
-      "resources": [],
-      "has_reference": false,
+      "resources": [
+        {
+          "path": "references/wordpress-7-2-html-kses.md",
+          "repo_path": "wordpress/wp-html-api/references/wordpress-7-2-html-kses.md",
+          "type": "reference",
+          "bytes": 3555,
+          "sha256": "0c1b6ccb093ccc5bceacfe22941ac92829bfa276d6cf24b9ad1e8e9c40137354"
+        }
+      ],
+      "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 9576,
-        "lines": 213,
-        "sha256": "dd7427688dfa93c76c56e79444598bc073531c27da6d50e8deff72029827a010"
+        "bytes": 9897,
+        "lines": 218,
+        "sha256": "e5c780d23de3a9ad43364c696c45fa94c88c5c35ef62a1a6e106c6934f15003f"
       }
     },
     {
@@ -8076,7 +8120,7 @@
       "slug": "wp-interactivity-api",
       "name": "wp-interactivity-api",
       "domain": "wordpress",
-      "description": "Build or audit interactive WordPress blocks with the Interactivity API: block.json interactivity support, viewScriptModule, PHP state/config/context helpers, data-wp-* directives, @wordpress/interactivity stores, hydration, async actions, and WordPress 7.1 binding rules. Use for reactive frontend blocks, shared block state, server-rendered interactive markup, client-side navigation compatibility, or debugging server/client mismatches.",
+      "description": "Build or audit interactive WordPress blocks with the Interactivity API: block.json interactivity support, viewScriptModule, PHP state/config/context helpers, data-wp-* directives, @wordpress/interactivity stores, hydration, async actions, and WordPress 7.1 binding rules. Use for reactive frontend blocks, shared block state, server-rendered interactive markup, client-side navigation compatibility, or debugging server/client mismatches. Includes WordPress 7.2 HTML branding, directives and router state.",
       "path": "wordpress/wp-interactivity-api",
       "skill_path": "wordpress/wp-interactivity-api/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-interactivity-api/SKILL.md",
@@ -8090,7 +8134,7 @@
         "plugin-version-tested": "6.5 - 7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-20",
+        "last-updated": "2026-12-08",
         "license": "GPLv2-or-later"
       },
       "resources": [
@@ -8107,15 +8151,22 @@
           "type": "reference",
           "bytes": 2778,
           "sha256": "e75172a1a6b241c395ed1f17da3be50fd9edca0e75027e2458b60367a3f8fdcb"
+        },
+        {
+          "path": "references/wordpress-7-2-interactivity-api.md",
+          "repo_path": "wordpress/wp-interactivity-api/references/wordpress-7-2-interactivity-api.md",
+          "type": "reference",
+          "bytes": 3191,
+          "sha256": "9d020a2dafd038f6dfbe1b68f497de2446ae213edead977ce6242bb622d61555"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 7315,
-        "lines": 154,
-        "sha256": "e46015825e84ea8a6ac4b5b8d115aa7994ecad649ce2856aa5b197eb037cdafb"
+        "bytes": 7620,
+        "lines": 158,
+        "sha256": "318dd9b61aa608e8a8f0e9599084e1f2ee95cd68eb24cb7f1c02083f23e7d06f"
       }
     },
     {
@@ -8396,7 +8447,7 @@
       "slug": "wp-rest-api",
       "name": "wp-rest-api",
       "domain": "wordpress",
-      "description": "Scaffold and audit inbound custom WordPress REST API endpoints registered with register_rest_route on rest_api_init. Covers explicit permission_callback intent, public-route review, object-level authorization, public telemetry/beacon abuse budgets, request-source precedence, args/JSON Schema validation and sanitization, WP_REST_Controller resources, bounded pagination and filters, WP_REST_Response/WP_Error contracts, register_rest_field, cookie auth with X-WP-Nonce, and REST vs admin-ajax decisions. Use for endpoint implementation, security review, 401/403 debugging, headless APIs, or admin-ajax migration. Trigger on register_rest_route, permission_callback, WP_REST_Request, WP_REST_Controller, register_rest_field, rest_ensure_response, or X-WP-Nonce; do not trigger merely for outbound wp_remote_* integrations.",
+      "description": "Scaffold and audit inbound custom WordPress REST API endpoints registered with register_rest_route on rest_api_init. Covers explicit permission_callback intent, public-route review, object-level authorization, public telemetry/beacon abuse budgets, request-source precedence, args/JSON Schema validation and sanitization, WP_REST_Controller resources, bounded pagination and filters, WP_REST_Response/WP_Error contracts, register_rest_field, cookie auth with X-WP-Nonce, and REST vs admin-ajax decisions. Use for endpoint implementation, security review, 401/403 debugging, headless APIs, or admin-ajax migration. Trigger on register_rest_route, permission_callback, WP_REST_Request, WP_REST_Controller, register_rest_field, rest_ensure_response, or X-WP-Nonce; do not trigger merely for outbound wp_remote_* integrations. Includes WordPress 7.2 revision metadata, comment status and CORS.",
       "path": "wordpress/wp-rest-api",
       "skill_path": "wordpress/wp-rest-api/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-rest-api/SKILL.md",
@@ -8410,7 +8461,7 @@
         "plugin-version-tested": "6.0 - 7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-20"
+        "last-updated": "2026-12-08"
       },
       "resources": [
         {
@@ -8419,15 +8470,22 @@
           "type": "reference",
           "bytes": 13938,
           "sha256": "284ad26deea985b549f0c7b470dcc1c16f374f8d84123f32040e74ec865c1873"
+        },
+        {
+          "path": "references/wordpress-7-2-rest-api.md",
+          "repo_path": "wordpress/wp-rest-api/references/wordpress-7-2-rest-api.md",
+          "type": "reference",
+          "bytes": 3649,
+          "sha256": "c827b33fe2be074d9e5c7412ce758de0a8f44e1398381f738b1c1ee4f305f885"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 15098,
-        "lines": 337,
-        "sha256": "f08c1d7a150f0b14fa7b252411606790bbe2170c4a0a3238dae8d299e320d5d8"
+        "bytes": 15455,
+        "lines": 342,
+        "sha256": "2179d3150917c40cccbd8a91a0491b3402295571568e1a5e51ed0b67eb9f6778"
       }
     },
     {
@@ -8609,7 +8667,7 @@
       "slug": "wp-svg-icon-api",
       "name": "wp-svg-icon-api",
       "domain": "wordpress",
-      "description": "Register, discover, render, and audit SVG icons with the public WordPress 7.1 Icons API. Covers wp_register_icon_collection, wp_register_icon, wp_get_icon, unregistering icons and collections, collection/name rules, inline content versus file_path, core SVG sanitization limits, accessible labels versus decorative output, sizing/classes, lazy file reads, authenticated REST icon and collection routes, duplicate handling, and compatibility fallbacks. Use when a plugin or theme needs reusable SVG icons in PHP or the editor, exposes an icon picker, replaces Dashicons, or reviews custom SVG output.",
+      "description": "Register, discover, render, and audit SVG icons with the public WordPress 7.1 Icons API. Covers wp_register_icon_collection, wp_register_icon, wp_get_icon, unregistering icons and collections, collection/name rules, inline content versus file_path, core SVG sanitization limits, accessible labels versus decorative output, sizing/classes, lazy file reads, authenticated REST icon and collection routes, duplicate handling, and compatibility fallbacks. Use when a plugin or theme needs reusable SVG icons in PHP or the editor, exposes an icon picker, replaces Dashicons, or reviews custom SVG output. Includes WordPress 7.2 admin menu and toolbar icons.",
       "path": "wordpress/wp-svg-icon-api",
       "skill_path": "wordpress/wp-svg-icon-api/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp-svg-icon-api/SKILL.md",
@@ -8623,7 +8681,7 @@
         "plugin-version-tested": "7.1",
         "wp-version-tested": "7.1",
         "php-min": "7.4",
-        "last-updated": "2026-08-19",
+        "last-updated": "2026-12-08",
         "license": "GPLv2-or-later"
       },
       "resources": [
@@ -8640,15 +8698,22 @@
           "type": "reference",
           "bytes": 2362,
           "sha256": "8b15c94f2d6574184745a2977db542299d65a8b3aef16357b18ea1c4c0f76625"
+        },
+        {
+          "path": "references/wordpress-7-2-admin-icons.md",
+          "repo_path": "wordpress/wp-svg-icon-api/references/wordpress-7-2-admin-icons.md",
+          "type": "reference",
+          "bytes": 2977,
+          "sha256": "4f60c25315f6c2fbc8725740eda073a94b2a30b8c6c4726eb3c127e8559673c2"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 6335,
-        "lines": 139,
-        "sha256": "7221aa1519fecc677ecf98f250d523766c0e2be6d4a9a32d2d8b0e71b420dd9a"
+        "bytes": 6644,
+        "lines": 143,
+        "sha256": "7701cb28cdd597bb15bfa1bf74a82512ab2f47eec719c053cb9dc5012030a817"
       }
     },
     {
@@ -8728,84 +8793,16 @@
       }
     },
     {
-      "slug": "wp72-abilities-api",
-      "name": "wp72-abilities-api",
-      "domain": "wordpress-72",
-      "description": "Migrates WordPress 7.2 Abilities API integrations using required_capabilities, has_required_capabilities, WP_Ability::prepare_input and schema-aware JSON output. Use for ability registration, direct PHP versus REST input differences, permission callbacks, sanitization failures or custom AI/REST transports.",
-      "path": "wordpress-72/wp72-abilities-api",
-      "skill_path": "wordpress-72/wp72-abilities-api/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-abilities-api/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-abilities-api/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-abilities-api/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-abilities-api",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [
-        {
-          "path": "references/ai-and-core-abilities.md",
-          "repo_path": "wordpress-72/wp72-abilities-api/references/ai-and-core-abilities.md",
-          "type": "reference",
-          "bytes": 2442,
-          "sha256": "b531dfbf53fb1cdb3088fd8034ae7c4541b8f6173921df8d8fea49868467e09e"
-        }
-      ],
-      "has_reference": true,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 4932,
-        "lines": 105,
-        "sha256": "06ff0b16c73fcf49e8f14569f247e0fe4ba07ff545f1f131fd60803d014b72f6"
-      }
-    },
-    {
-      "slug": "wp72-admin-icons",
-      "name": "wp72-admin-icons",
-      "domain": "wordpress-72",
-      "description": "Migrates WordPress 7.2 admin menu and toolbar icon integrations to inline SVG. Use for Dashicons pseudo-element overrides, custom admin color schemes, WP_Admin_Bar node title manipulation, the new icon argument, core-admin icon names or wp_is_valid_icon_name checks.",
-      "path": "wordpress-72/wp72-admin-icons",
-      "skill_path": "wordpress-72/wp72-admin-icons/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-admin-icons/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-admin-icons/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-admin-icons/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-admin-icons",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [],
-      "has_reference": false,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 3623,
-        "lines": 79,
-        "sha256": "3db32f5a8ce79f01265cc2c93abb7138dd133c9a64759ae041b55cc2ce27b8e5"
-      }
-    },
-    {
       "slug": "wp72-asset-loading",
       "name": "wp72-asset-loading",
-      "domain": "wordpress-72",
+      "domain": "wordpress",
       "description": "Migrates WordPress 7.2 asset integrations away from load-scripts.php, load-styles.php and retired concatenation/compression settings. Use for broken admin previews, hardcoded asset endpoints, script_concat_settings, COMPRESS_SCRIPTS, COMPRESS_CSS, ENFORCE_GZIP or jQuery Migrate warnings. Covers the jQuery 3 to future jQuery 4 preparation boundary.",
-      "path": "wordpress-72/wp72-asset-loading",
-      "skill_path": "wordpress-72/wp72-asset-loading/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-asset-loading/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-asset-loading/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-asset-loading/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-asset-loading",
+      "path": "wordpress/wp72-asset-loading",
+      "skill_path": "wordpress/wp72-asset-loading/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp72-asset-loading/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp72-asset-loading/SKILL.md",
+      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress/wp72-asset-loading/SKILL.md",
+      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress/wp72-asset-loading",
       "metadata": {
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
@@ -8813,7 +8810,7 @@
         "plugin-version-tested": "7.2-RC5",
         "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-12-07"
+        "last-updated": "2026-12-08"
       },
       "resources": [],
       "has_reference": false,
@@ -8822,20 +8819,20 @@
       "skill_md": {
         "bytes": 3957,
         "lines": 74,
-        "sha256": "e9b171a04973d69302d5d0836ca932e013e4c50fb9a7245c00aa3bc2972d3da0"
+        "sha256": "80b2913bff9b250a20a81c0436dc6906507dbe542905ad5507b53f39362e4087"
       }
     },
     {
       "slug": "wp72-compatibility-audit",
       "name": "wp72-compatibility-audit",
-      "domain": "wordpress-72",
-      "description": "Audits a plugin or theme for WordPress 7.2 prerelease compatibility. Use for a 7.2 upgrade, RC or nightly test, or a developer migration review spanning assets, KSES, Abilities, REST, Interactivity, media, editor styles, admin icons, rewrites or platform changes. Records exact build evidence and separates shipped features from reverted proposals.",
-      "path": "wordpress-72/wp72-compatibility-audit",
-      "skill_path": "wordpress-72/wp72-compatibility-audit/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-compatibility-audit/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-compatibility-audit/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-compatibility-audit/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-compatibility-audit",
+      "domain": "wordpress",
+      "description": "Audits a plugin or theme for WordPress 7.2 compatibility. Use for a 7.2 upgrade or a developer migration review spanning assets, KSES, Abilities, REST, Interactivity, media, editor styles, admin icons, rewrites or platform changes. Records exact build evidence and separates shipped features from reverted proposals.",
+      "path": "wordpress/wp72-compatibility-audit",
+      "skill_path": "wordpress/wp72-compatibility-audit/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp72-compatibility-audit/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress/wp72-compatibility-audit/SKILL.md",
+      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress/wp72-compatibility-audit/SKILL.md",
+      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress/wp72-compatibility-audit",
       "metadata": {
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
@@ -8843,257 +8840,45 @@
         "plugin-version-tested": "7.2-RC5",
         "wp-version-tested": "7.2-RC5",
         "php-min": "7.4",
-        "last-updated": "2026-12-07"
+        "last-updated": "2026-12-08"
       },
       "resources": [
-        {
-          "path": "references/candidate-status.md",
-          "repo_path": "wordpress-72/wp72-compatibility-audit/references/candidate-status.md",
-          "type": "reference",
-          "bytes": 2943,
-          "sha256": "b1ca217056a34891e7932c4da43decc73cef50006409f3b9f9d98b044705ce6f"
-        },
         {
           "path": "references/coverage.md",
-          "repo_path": "wordpress-72/wp72-compatibility-audit/references/coverage.md",
+          "repo_path": "wordpress/wp72-compatibility-audit/references/coverage.md",
           "type": "reference",
-          "bytes": 5565,
-          "sha256": "d532f351147108ae88148f65147cc56fd97de6b5f7b59b7880377d7c2ec609f2"
-        }
-      ],
-      "has_reference": true,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 4266,
-        "lines": 83,
-        "sha256": "dd88f7df66255b524ca8f8fdbce712c768475572c7208f76eaf49c029982c959"
-      }
-    },
-    {
-      "slug": "wp72-editor-styles",
-      "name": "wp72-editor-styles",
-      "domain": "wordpress-72",
-      "description": "Migrates WordPress 7.2 editor components, menus and block styling. Use for Emotion or SCSS Module overrides, palette asButtons/presentation, InspectorControls __experimentalGroup, style-state controls, textShadow presets, FontFamilyControl or bundled @wordpress package class collisions.",
-      "path": "wordpress-72/wp72-editor-styles",
-      "skill_path": "wordpress-72/wp72-editor-styles/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-editor-styles/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-editor-styles/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-editor-styles/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-editor-styles",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [
+          "bytes": 6788,
+          "sha256": "dd7f10389dea2a06fc9d974f5028e4c146e82c7dc883fdaf9fc7c7178a299fa3"
+        },
         {
-          "path": "references/editor-migrations.md",
-          "repo_path": "wordpress-72/wp72-editor-styles/references/editor-migrations.md",
+          "path": "references/platform-compatibility.md",
+          "repo_path": "wordpress/wp72-compatibility-audit/references/platform-compatibility.md",
           "type": "reference",
-          "bytes": 3717,
-          "sha256": "3ade41a80532cbd29fe3a19f06b6721274924b9a9dc921dbbd619b988f98d6b9"
-        }
-      ],
-      "has_reference": true,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 4634,
-        "lines": 96,
-        "sha256": "379702f0d26f6a9e192f1fec290f3ed344ee195dd4df1cf08fbf21401f22b079"
-      }
-    },
-    {
-      "slug": "wp72-entity-fields-actions",
-      "name": "wp72-entity-fields-actions",
-      "domain": "wordpress-72",
-      "description": "Registers and audits WordPress 7.2 Entity Fields and Entity Actions for DataViews/DataForm integrations. Use for wp_register_entity_fields, wp_update_entity_fields, wp_register_entity_actions, their initialization hooks, script-module augmentation or the entity-fields/entity-actions REST discovery endpoints.",
-      "path": "wordpress-72/wp72-entity-fields-actions",
-      "skill_path": "wordpress-72/wp72-entity-fields-actions/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-entity-fields-actions/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-entity-fields-actions/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-entity-fields-actions/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-entity-fields-actions",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [],
-      "has_reference": false,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 5605,
-        "lines": 109,
-        "sha256": "4dfd3192615f25afd47627de8765952037d5472ea4429d85327b8caee10b84dd"
-      }
-    },
-    {
-      "slug": "wp72-html-kses",
-      "name": "wp72-html-kses",
-      "domain": "wordpress-72",
-      "description": "Reviews HTML sanitization against WordPress 7.2's transitional KSES implementation. Use for wp_kses, wp_kses_post, pre_kses, custom allowlists, wp_kses_force_legacy_parser, or HTML API parser migrations. Distinguishes the default HTML API parser from the legacy fallback and tests security and output compatibility.",
-      "path": "wordpress-72/wp72-html-kses",
-      "skill_path": "wordpress-72/wp72-html-kses/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-html-kses/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-html-kses/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-html-kses/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-html-kses",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [],
-      "has_reference": false,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 4197,
-        "lines": 86,
-        "sha256": "b798da477f50a8be6eb59687eb191063685eac4c80e94b753387063745a7d83d"
-      }
-    },
-    {
-      "slug": "wp72-interactivity-api",
-      "name": "wp72-interactivity-api",
-      "domain": "wordpress-72",
-      "description": "Migrates WordPress 7.2 interactive blocks using data-wp-html, asDangerousHTML, wp_interactivity_as_dangerous_html and core/router state. Use for removed data-wp-ignore, two-hyphen directive IDs, negated function references, server HTML hydration or navigation loading indicators.",
-      "path": "wordpress-72/wp72-interactivity-api",
-      "skill_path": "wordpress-72/wp72-interactivity-api/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-interactivity-api/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-interactivity-api/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-interactivity-api/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-interactivity-api",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [],
-      "has_reference": false,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 3861,
-        "lines": 81,
-        "sha256": "031f7ae95aa7ae09d5edf728d86a47af883fed47fb16e39b91a4d41da11db646"
-      }
-    },
-    {
-      "slug": "wp72-media-processing",
-      "name": "wp72-media-processing",
-      "domain": "wordpress-72",
-      "description": "Audits WordPress 7.2 media uploads and cross-origin isolation. Use for wp.media/wp.Uploader integrations, REST sideload/finalize, upload hooks, Document-Isolation-Policy, deprecated crossorigin rewriting, animated GIF/WebP sub-sizes or multisite storage quota regressions.",
-      "path": "wordpress-72/wp72-media-processing",
-      "skill_path": "wordpress-72/wp72-media-processing/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-media-processing/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-media-processing/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-media-processing/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-media-processing",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [],
-      "has_reference": false,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 4735,
-        "lines": 92,
-        "sha256": "6efc7a6741cfba26e600ff8678805de8efef2849cfb0291509d8aff38603dd55"
-      }
-    },
-    {
-      "slug": "wp72-platform-compatibility",
-      "name": "wp72-platform-compatibility",
-      "domain": "wordpress-72",
-      "description": "Audits WordPress 7.2 platform deltas affecting randomable post types and random redirects, NO_BACKSLASH_ESCAPES, application-password hook slashing and notifications, register_site_meta, local WP_DEBUG, worktree update detection and Appearance submenu positions. Use when these contracts affect a 7.2 upgrade.",
-      "path": "wordpress-72/wp72-platform-compatibility",
-      "skill_path": "wordpress-72/wp72-platform-compatibility/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-platform-compatibility/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-platform-compatibility/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-platform-compatibility/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-platform-compatibility",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [
+          "bytes": 4803,
+          "sha256": "dcf064d9800cadfc88e9f5480b341716f3eeba9c10679a96d0449d328a654248"
+        },
+        {
+          "path": "references/release-status.md",
+          "repo_path": "wordpress/wp72-compatibility-audit/references/release-status.md",
+          "type": "reference",
+          "bytes": 2721,
+          "sha256": "86d28afa04c2640fe328ed2df23dd06867c2551bb103677db11e4dc95a87168d"
+        },
         {
           "path": "references/translation-updates.md",
-          "repo_path": "wordpress-72/wp72-platform-compatibility/references/translation-updates.md",
+          "repo_path": "wordpress/wp72-compatibility-audit/references/translation-updates.md",
           "type": "reference",
-          "bytes": 2368,
-          "sha256": "3bc673522f0d958719da57d95659d6afb5828aee3b402433ddaec1befcb38a97"
+          "bytes": 2365,
+          "sha256": "4cba2ca88e9aad4cbe4b85d651ff71de5fee227810efcf3affe720f951719d16"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 5471,
-        "lines": 103,
-        "sha256": "4bbdf4800db9d9fa4cfbd871461dffea6a0e3a1ad55d03030d91cc640483f753"
-      }
-    },
-    {
-      "slug": "wp72-rest-api",
-      "name": "wp72-rest-api",
-      "domain": "wordpress-72",
-      "description": "Audits the WordPress 7.2 REST changes to revision/autosave metadata, comments status arrays and rest_allowed_cors_methods. Use for revision.meta clients, revisions_enabled, wp_post_revision_meta_keys, rest_comment_query, comments status comparisons or Access-Control-Allow-Methods overrides.",
-      "path": "wordpress-72/wp72-rest-api",
-      "skill_path": "wordpress-72/wp72-rest-api/SKILL.md",
-      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-rest-api/SKILL.md",
-      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/wordpress-72/wp72-rest-api/SKILL.md",
-      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/wordpress-72/wp72-rest-api/SKILL.md",
-      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/wordpress-72/wp72-rest-api",
-      "metadata": {
-        "author": "Soczó Kristóf",
-        "contact": "https://github.com/Lonsdale201",
-        "plugin": "wordpress",
-        "plugin-version-tested": "7.2-RC5",
-        "wp-version-tested": "7.2-RC5",
-        "php-min": "7.4",
-        "last-updated": "2026-12-07"
-      },
-      "resources": [],
-      "has_reference": false,
-      "has_examples": false,
-      "has_scripts": false,
-      "skill_md": {
-        "bytes": 4302,
-        "lines": 93,
-        "sha256": "ba845bddf5361a6c9e22bcb46155d66196e8b5e22930e6d6f440ff38f590d9bd"
+        "bytes": 4833,
+        "lines": 80,
+        "sha256": "35a8ed63a580bbe5eb40345d0e6aca3485a6d7a72dad2a63100f481860ed4de2"
       }
     },
     {

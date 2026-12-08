@@ -1,17 +1,3 @@
----
-name: wp72-editor-styles
-description: >-
-  Migrates WordPress 7.2 editor components, menus and block styling. Use for Emotion or SCSS Module overrides, palette asButtons/presentation, InspectorControls __experimentalGroup, style-state controls, textShadow presets, FontFamilyControl or bundled @wordpress package class collisions.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 editor and styling changes
 
 Start with the affected package and loading mode: shared core handles versus
@@ -19,7 +5,7 @@ plugin-bundled packages. Source presence does not prove correct iframe styling.
 
 ## Components and menus
 
-Read [editor-migrations.md](references/editor-migrations.md) for affected APIs.
+Read [editor-migrations.md](editor-migrations.md) for affected APIs.
 
 - Replace ignored View `css` props with `style` or controlled stylesheet classes.
 - Own Emotion dependencies and cross-document caches explicitly. Keep package
@@ -60,7 +46,7 @@ Use `getViewportMediaQueries()` from `@wordpress/global-styles-engine`, or
 PHP's `include_desktop` option defaults to false.
 
 When testing the editor with theme styles switched off, inspect
-`get_default_block_editor_settings()['defaultEditorStyles']`. RC5 supplies
+`get_default_block_editor_settings()['defaultEditorStyles']`. WordPress 7.2 supplies
 fallback CSS directly. Update consumers that read the old
 `default-editor-styles.css` package path.
 
@@ -87,7 +73,7 @@ and popover portals. Keep manual/device gaps explicit.
 
 ## References
 
-- [Component/menu/package details](references/editor-migrations.md)
+- [Component/menu/package details](editor-migrations.md)
 - [State-aware styling API](https://make.wordpress.org/core/2026/11/18/api-for-style-state-aware-block-styling-controls/)
 - [Text shadow support](https://make.wordpress.org/core/2026/11/11/new-block-support-in-wordpress-7-2-text-shadow/)
 - Verified source: `wp-includes/js/dist/block-editor.js`,

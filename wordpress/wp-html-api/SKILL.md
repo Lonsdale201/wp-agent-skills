@@ -8,6 +8,7 @@ description: Use WordPress' HTML API for structured server-side HTML inspection
   and WP 7.1 HTML processing-instruction recognition/mutation. Use when plugin
   code modifies rendered HTML, block output, shortcodes, content filters,
   widget markup, email fragments, or user-provided HTML.
+  Includes WordPress 7.2 KSES sanitization and parser selection.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
@@ -15,7 +16,7 @@ metadata:
   wp-skills-plugin-version-tested: "6.2 - 7.1"
   wp-skills-wp-version-tested: "7.1"
   wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-08-20"
+  wp-skills-last-updated: "2026-12-08"
 ---
 
 # WordPress HTML API
@@ -29,6 +30,10 @@ preserves existing scripts, event-handler attributes, and unsafe URL schemes,
 and setter escaping only prevents broken markup. Sanitize untrusted HTML with
 `wp_kses()`/`wp_kses_post()` at the trust boundary, then mutate the accepted
 HTML. Validate values such as `href` by semantic type before setting them.
+
+## WordPress 7.2 KSES sanitization and parser selection
+
+For content filtered through KSES, compare the effective allowlist and serialized output against the site’s existing content. See the [7.2 migration guide](references/wordpress-7-2-html-kses.md).
 
 ## When to use this skill
 

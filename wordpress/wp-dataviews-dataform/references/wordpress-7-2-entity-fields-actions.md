@@ -1,17 +1,3 @@
----
-name: wp72-entity-fields-actions
-description: >-
-  Registers and audits WordPress 7.2 Entity Fields and Entity Actions for DataViews/DataForm integrations. Use for wp_register_entity_fields, wp_update_entity_fields, wp_register_entity_actions, their initialization hooks, script-module augmentation or the entity-fields/entity-actions REST discovery endpoints.
-metadata:
-  wp-skills-author: "Soczó Kristóf"
-  wp-skills-contact: "https://github.com/Lonsdale201"
-  wp-skills-plugin: "wordpress"
-  wp-skills-plugin-version-tested: "7.2-RC5"
-  wp-skills-wp-version-tested: "7.2-RC5"
-  wp-skills-php-min: "7.4"
-  wp-skills-last-updated: "2026-12-07"
----
-
 # WordPress 7.2 Entity Fields and Actions
 
 Use the server registries for serializable entity UI definitions. They complement
@@ -24,7 +10,7 @@ Register/update/unregister fields only on wp_entity_fields_api_init. Register or
 unregister actions only on wp_entity_actions_api_init. Reads are available after
 init has completed; an early read is refused rather than returning a ready list.
 The first valid field read after `init` opens the registry's registration
-window. RC5 also requires this window for field collections. Register script
+window. WordPress 7.2 also requires this window for field collections. Register script
 modules on `init` and attach field definitions to the registry event.
 Feature-detect these functions when supporting earlier cores.
 
@@ -60,7 +46,7 @@ definitions when its ID list is null: pass specific IDs for a scoped removal.
 - Use wp_get_registered_entity_fields()/wp_get_registered_entity_actions() for
   data inspection. Do not mutate registry internals or replay the init hook.
 - Field collections are entity-scoped file declarations. Validate collection
-  metadata/file boundaries against the exact candidate before adopting them;
+  metadata/file boundaries against the target build before adopting them;
   the basic registration smoke does not exercise collection loading.
 
 ## Display a field in the inspector
@@ -82,7 +68,7 @@ kind and name. Core checks entity-level capabilities: REST-exposed post types
 use their edit_posts capability, taxonomies use manage_terms and root entities
 use manage_options. Custom kinds fall back to `edit_posts`. Supply a non-empty
 kind and name. An empty field name returns HTTP 400 with `rest_invalid_param`
-on RC5. An unknown post type or taxonomy has its own entity check.
+on 7.2. An unknown post type or taxonomy has its own entity check.
 
 Discovery does not authorize an action's eventual write. Validate selected
 objects and capabilities again on the server when executing that action. Client
@@ -105,4 +91,3 @@ document. Keep a registry-only pass distinct from a working DataForm integration
   wp-includes/class-wp-entity-actions-registry.php,
   wp-includes/rest-api/endpoints/class-wp-rest-entity-fields-controller.php,
   wp-includes/rest-api/endpoints/class-wp-rest-entity-actions-controller.php.
-- Related stable skill: wp-dataviews-dataform.
