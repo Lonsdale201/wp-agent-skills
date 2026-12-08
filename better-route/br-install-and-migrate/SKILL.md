@@ -1,13 +1,13 @@
 ---
 name: br-install-and-migrate
-description: Install better-route from Packagist or migrate an existing WordPress API to Better Route 2.0 on PHP 8.3. Use for Composer constraints, choosing the PHP 8.1-compatible 1.1.3 security patch, upgrading web/CLI/worker runtimes, readonly DTO compatibility, or preserving earlier authentication, idempotency, Resource and WooCommerce migration requirements.
+description: Install better-route from Packagist or migrate an existing WordPress API to Better Route 2.1 on PHP 8.3. Use for Composer constraints, choosing the PHP 8.1-compatible 1.1.3 security patch, upgrading web/CLI/worker runtimes, readonly DTO compatibility, or preserving earlier authentication, idempotency, Resource and WooCommerce migration requirements.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "better-route"
-  wp-skills-plugin-version-tested: "2.0.0"
+  wp-skills-plugin-version-tested: "2.1.0"
   wp-skills-php-min: "8.3"
-  wp-skills-last-updated: "2026-10-20"
+  wp-skills-last-updated: "2026-12-09"
 ---
 
 # better-route: install and migrate
@@ -18,7 +18,7 @@ Choose the package line for the actual PHP runtime. Better Route is a Composer
 library, not an independently activated WordPress plugin.
 
 ```bash
-composer require better-route/better-route:^2.0
+composer require better-route/better-route:^2.1
 composer show better-route/better-route
 composer check-platform-reqs --no-dev
 ```
@@ -42,6 +42,15 @@ add_action('rest_api_init', static function (): void {
     $router->register();
 });
 ```
+
+## 2.0.0 to 2.1.0
+
+A `^2.0` constraint accepts 2.1. Update the Composer lockfile to install it.
+Existing route definitions retain their defaults. Use `br-routes` for per-handler
+WordPress 7.2 response processing and `br-store-api-cart` for optional shopper cart extensions.
+Review origin configuration and site method filters with `br-cors-public-client`.
+If a merchant order write returns HTTP 500 with `woo_payment_complete_failed`,
+check the order and gateway before retrying.
 
 ## 1.1.2 / 1.1.3 to 2.0.0
 

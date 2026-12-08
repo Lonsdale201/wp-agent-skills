@@ -2,6 +2,11 @@
 
 This collection is continuously evolving — entries are date-based, not version-tagged. New skills land when they're ready; updates go in when they cover real ground (a new release of an upstream plugin, a verified misconception, a corrected example).
 
+## 2026-12-09 (Better Route 2.1.0)
+
+- Added [Store API cart extensions](better-route/br-store-api-cart/SKILL.md) for shopper-visible fields and optional cart updates.
+- Updated the route, CORS, WooCommerce merchant route and migration skills for WordPress 7.2 response processing, CORS method filtering and payment-completion errors.
+
 ## 2026-12-08 (WordPress 7.2 skills)
 
 - Moved all eleven [7.2 migration topics](wordpress/README.md#wordpress-72-migrations) into the WordPress domain. Eight now extend their existing API skills. The compatibility audit includes platform changes, and asset loading retains its own skill.

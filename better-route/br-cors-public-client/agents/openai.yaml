@@ -1,4 +1,4 @@
 interface:
   display_name: "Better Route CORS Public Client"
-  short_description: "Configure Better Route 1.1 CORS and preflight safely."
-  default_prompt: "Configure Better Route 1.1 CORS bridging and an explicit middleware-protected OPTIONS route."
+  short_description: "Configure Better Route 2.1 CORS and preflight policies."
+  default_prompt: "Check handler selection, WordPress method filters and preflight headers for a Better Route endpoint."

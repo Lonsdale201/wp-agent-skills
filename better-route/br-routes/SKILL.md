@@ -1,18 +1,29 @@
 ---
 name: br-routes
-description: Register custom WordPress REST routes with Better Route Router and RouteBuilder. Use for Router::make, route methods, explicit permissions, protectedByMiddleware, publicRoute, args, groups, handler signatures, RequestContext and route-registration failures. Every raw route, including GET and OPTIONS, denies by default until access intent is explicit.
+description: Register custom WordPress REST routes with Better Route Router and RouteBuilder, including per-handler response processing on WordPress 7.2+. Use for Router::make, route methods, explicit permissions, protectedByMiddleware, publicRoute, args, groups, handler signatures, RequestContext and route-registration failures. Every raw route, including GET and OPTIONS, denies by default until access intent is explicit.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "better-route"
-  wp-skills-plugin-version-tested: "2.0.0"
+  wp-skills-plugin-version-tested: "2.1.0"
   wp-skills-php-min: "8.3"
-  wp-skills-last-updated: "2026-10-20"
+  wp-skills-last-updated: "2026-12-09"
 ---
 
 # better-route: custom REST routes
 
 Register the complete router during `rest_api_init` and declare the access intent of every route.
+
+## Response shaping on WordPress 7.2+
+
+Call `dataProcessing()` on the specific handler. For example, append
+`->dataProcessing(['embed' => false])` to keep links and field filtering while
+skipping embedded resources. Use boolean `false` to disable all three features.
+The only keys are `fields`, `embed` and `links`, and their values must be booleans.
+Disabling links also disables embedding. A second call replaces the first setting.
+Earlier WordPress versions keep their native processing. An omitted setting preserves
+the defaults, including for cached 2.0 route definitions. Keep private data out of
+the handler response even if the client requests a narrow `_fields` projection.
 
 ## Minimal public route
 
