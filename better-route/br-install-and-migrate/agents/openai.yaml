@@ -1,4 +1,4 @@
 interface:
   display_name: "Better Route Install And Migrate"
-  short_description: "Install or upgrade Better Route to 2.1 safely."
-  default_prompt: "Use $br-install-and-migrate to upgrade a WordPress project to Better Route 2.1 and check compatibility."
+  short_description: "Install or upgrade Better Route to 2.2 safely."
+  default_prompt: "Use $br-install-and-migrate to upgrade a WordPress project to Better Route 2.2 and check compatibility."

@@ -2,6 +2,10 @@
 
 This collection is continuously evolving — entries are date-based, not version-tagged. New skills land when they're ready; updates go in when they cover real ground (a new release of an upstream plugin, a verified misconception, a corrected example).
 
+## 2026-12-09 (Better Route 2.2.0)
+
+- Updated the [WooCommerce order](better-route/br-woo-routes/SKILL.md) and [migration](better-route/br-install-and-migrate/SKILL.md) skills for line-item display, raw and hidden metadata, order type restrictions and explicit checkout draft queries.
+
 ## 2026-12-09 (Better Route 2.1.0)
 
 - Added [Store API cart extensions](better-route/br-store-api-cart/SKILL.md) for shopper-visible fields and optional cart updates.

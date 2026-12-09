@@ -1,11 +1,11 @@
 ---
 name: br-install-and-migrate
-description: Install better-route from Packagist or migrate an existing WordPress API to Better Route 2.1 on PHP 8.3. Use for Composer constraints, choosing the PHP 8.1-compatible 1.1.3 security patch, upgrading web/CLI/worker runtimes, readonly DTO compatibility, or preserving earlier authentication, idempotency, Resource and WooCommerce migration requirements.
+description: Install better-route from Packagist or migrate an existing WordPress API to Better Route 2.2 on PHP 8.3. Use for Composer constraints, choosing the PHP 8.1-compatible 1.1.3 security patch, upgrading web/CLI/worker runtimes, readonly DTO compatibility, or preserving earlier authentication, idempotency, Resource and WooCommerce migration requirements.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "better-route"
-  wp-skills-plugin-version-tested: "2.1.0"
+  wp-skills-plugin-version-tested: "2.2.0"
   wp-skills-php-min: "8.3"
   wp-skills-last-updated: "2026-12-09"
 ---
@@ -18,7 +18,7 @@ Choose the package line for the actual PHP runtime. Better Route is a Composer
 library, not an independently activated WordPress plugin.
 
 ```bash
-composer require better-route/better-route:^2.1
+composer require better-route/better-route:^2.2
 composer show better-route/better-route
 composer check-platform-reqs --no-dev
 ```
@@ -42,6 +42,16 @@ add_action('rest_api_init', static function (): void {
     $router->register();
 });
 ```
+
+## 2.1.0 to 2.2.0
+
+A `^2.1` constraint accepts 2.2. Update the lockfile and check consumers of
+`line_items[].meta_data`. The new default returns a display label and formatted HTML
+value. Configure `WooOrderService(lineItemMeta: 'raw')` to preserve the 2.1 response,
+or `'none'` to hide item metadata. Verify the configured mode on a stored order.
+Order list totals now exclude checkout drafts by default. Request these explicitly
+with `status=checkout-draft`. Refunds, subscriptions and types excluded from order
+views return 404 from ID-based order operations. See `br-woo-routes` for registration.
 
 ## 2.0.0 to 2.1.0
 
