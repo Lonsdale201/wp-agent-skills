@@ -1006,7 +1006,7 @@
       "slug": "br-install-and-migrate",
       "name": "br-install-and-migrate",
       "domain": "better-route",
-      "description": "Install better-route from Packagist or migrate an existing WordPress API to Better Route 2.1 on PHP 8.3. Use for Composer constraints, choosing the PHP 8.1-compatible 1.1.3 security patch, upgrading web/CLI/worker runtimes, readonly DTO compatibility, or preserving earlier authentication, idempotency, Resource and WooCommerce migration requirements.",
+      "description": "Install better-route from Packagist or migrate an existing WordPress API to Better Route 2.2 on PHP 8.3. Use for Composer constraints, choosing the PHP 8.1-compatible 1.1.3 security patch, upgrading web/CLI/worker runtimes, readonly DTO compatibility, or preserving earlier authentication, idempotency, Resource and WooCommerce migration requirements.",
       "path": "better-route/br-install-and-migrate",
       "skill_path": "better-route/br-install-and-migrate/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/better-route/br-install-and-migrate/SKILL.md",
@@ -1017,7 +1017,7 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "better-route",
-        "plugin-version-tested": "2.1.0",
+        "plugin-version-tested": "2.2.0",
         "php-min": "8.3",
         "last-updated": "2026-12-09"
       },
@@ -1027,16 +1027,16 @@
           "repo_path": "better-route/br-install-and-migrate/agents/openai.yaml",
           "type": "resource",
           "bytes": 256,
-          "sha256": "e450c40f943072f65369227ccdf3d2091a4dbec8bcb4fb417a92c65efe13005c"
+          "sha256": "ccbfbe9572fc640fe9c161f419755d193a732326d421c8344b7d7fc5709630f2"
         }
       ],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 16541,
-        "lines": 239,
-        "sha256": "8b5fd351b56dad4ed5d2b3465dbb931f5aed7cedaff4f93bf8609e0a377f484b"
+        "bytes": 17142,
+        "lines": 249,
+        "sha256": "82a8bfb9037906c1b50717ad7be37906491447c91c0ea7aac4f0f1d2ca70a037"
       }
     },
     {
@@ -1498,7 +1498,7 @@
       "slug": "br-woo-routes",
       "name": "br-woo-routes",
       "domain": "better-route",
-      "description": "Expose WooCommerce orders, products, customers and coupons with Better Route WooRouteRegistrar. Use for strict CRUD, CustomerRolePolicy, coupon state/status and metadata views, native permissions, HPOS, pagination, idempotency and Woo OpenAPI components. Use br-store-api-cart for shopper cart extensions and br-woo-analytics for reports.",
+      "description": "Expose WooCommerce orders, products, customers and coupons with Better Route WooRouteRegistrar. Use for order visibility, line-item metadata modes, strict CRUD, CustomerRolePolicy, coupon state/status and metadata views, native permissions, HPOS, pagination, idempotency and Woo OpenAPI components. Use br-store-api-cart for shopper cart extensions and br-woo-analytics for reports.",
       "path": "better-route/br-woo-routes",
       "skill_path": "better-route/br-woo-routes/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/better-route/br-woo-routes/SKILL.md",
@@ -1509,7 +1509,7 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "better-route",
-        "plugin-version-tested": "2.1.0",
+        "plugin-version-tested": "2.2.0",
         "php-min": "8.3",
         "last-updated": "2026-12-09"
       },
@@ -1518,9 +1518,9 @@
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 12751,
-        "lines": 266,
-        "sha256": "6e3043e997f384d0157e70da8335bf32eb57c8a2e28be4ee9db433960196fd41"
+        "bytes": 13749,
+        "lines": 286,
+        "sha256": "7c035e18bb408d443ce7db42e303f3ab0a1873bc409172be8b79d6f7e6236ef2"
       }
     },
     {

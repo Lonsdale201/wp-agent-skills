@@ -1,11 +1,11 @@
 ---
 name: br-woo-routes
-description: Expose WooCommerce orders, products, customers and coupons with Better Route WooRouteRegistrar. Use for strict CRUD, CustomerRolePolicy, coupon state/status and metadata views, native permissions, HPOS, pagination, idempotency and Woo OpenAPI components. Use br-store-api-cart for shopper cart extensions and br-woo-analytics for reports.
+description: Expose WooCommerce orders, products, customers and coupons with Better Route WooRouteRegistrar. Use for order visibility, line-item metadata modes, strict CRUD, CustomerRolePolicy, coupon state/status and metadata views, native permissions, HPOS, pagination, idempotency and Woo OpenAPI components. Use br-store-api-cart for shopper cart extensions and br-woo-analytics for reports.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "better-route"
-  wp-skills-plugin-version-tested: "2.1.0"
+  wp-skills-plugin-version-tested: "2.2.0"
   wp-skills-php-min: "8.3"
   wp-skills-last-updated: "2026-12-09"
 ---
@@ -35,6 +35,26 @@ add_action('rest_api_init', static function (): void {
 ```
 
 Routes cover orders, products, customers, and coupons under `/wp-json/myapp/v1/woo` by default.
+
+## Merchant order visibility and line-item metadata (2.2)
+
+Order list results and totals use WooCommerce statuses marked `show_in_admin_all_list`
+when the client omits the status. Pass `status=checkout-draft` to list drafts.
+GET, PUT/PATCH and DELETE return 404 for types outside `wc_get_order_types('view-orders')`,
+refunds and subscriptions. Lists exclude the same types.
+
+The default `display` mode serializes WooCommerce-formatted item metadata as
+`key`, `label` and a sanitized HTML `value`. A plugin field exposed by the Woo
+formatter can still be visible. Use `none` to suppress every entry. Configure
+the trusted service when registering routes; keep the write payload unchanged.
+
+```php
+use BetterRoute\Integration\Woo\WooOrderService;
+use BetterRoute\Integration\Woo\WooRouteRegistrar;
+
+$service = new WooOrderService(lineItemMeta: 'raw'); // Retain the 2.1 response.
+(new WooRouteRegistrar(orderService: $service))->register('myapp/v1');
+```
 
 ## Merchant payment completion
 
