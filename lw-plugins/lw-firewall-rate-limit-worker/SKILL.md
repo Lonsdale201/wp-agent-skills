@@ -1,14 +1,14 @@
 ---
 name: lw-firewall-rate-limit-worker
-description: Build or audit companion endpoints against LW Firewall's early MU-plugin worker, URI classification, shared and route-local rate limits, logged-in buckets, IP/geo rules, automatic bans, backend consistency, configuration overrides, logging load, and worker lifecycle. Use when code exposes REST, AJAX, login, cron, XML-RPC, WooCommerce filter, webhook, or custom endpoints or references `protect_rest_api`, `filter_params`, `RateLimiter`, `AutoBanner`, `IpDetector`, `lw_firewall_resolve_storage`, `LW_FIREWALL_*`, worker installation, 429 responses, whitelists, blacklists, geo blocking, storage, or ban enforcement.
+description: Build or audit companion endpoints against LW Firewall's early MU-plugin worker, URI classification, shared and route-local rate limits, logged-in buckets, IP/geo rules, automatic bans, backend consistency, configuration overrides, logging load, and worker lifecycle. Use when code exposes REST, AJAX, login, cron, XML-RPC, WooCommerce filter, webhook, or custom endpoints or references `protect_rest_api`, `filter_require_cookie`, `add_to_cart_require_cookie`, `RateLimiter`, `AutoBanner`, `IpDetector`, `lw_firewall_resolve_storage`, `LW_FIREWALL_*`, worker installation, 429 responses, whitelists, blacklists, geo blocking, storage, or ban enforcement.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-firewall"
-  wp-skills-plugin-version-tested: "1.5.6"
-  wp-skills-wp-version-tested: "7.1"
+  wp-skills-plugin-version-tested: "1.9.4"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-08-29"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW Firewall rate-limit worker compatibility
@@ -21,19 +21,18 @@ before normal plugin callbacks.
 
 After bootstrap/version checks, the request path is:
 
-1. `LW_FIREWALL_DISABLE_WORKER` and master `enabled` exits.
-2. Worker heartbeat transient (`lw_firewall_worker_alive`), written before any
-   decision so the Status tab can tell "installed" from "actually running".
+1. Check the worker disable constant.
+2. Record `lw_firewall_worker_alive` before the master `enabled` check. A heartbeat alone does not establish active protection.
 3. Server/localhost IP exemption.
 4. `ip_whitelist` exemption.
 5. `ip_blacklist` 403.
 6. Geo blocking.
 7. Storage resolution (memoized per request).
-8. Shared-ban lookup — **unconditional whenever the firewall is on** since 1.5.5.
+8. Shared-ban lookup for countable subjects. `CountGuard::allows()` skips non-routable, shared or trusted proxy addresses for counting, ban and 404 checks. Other rules still apply.
 9. 404-flood lookup.
 10. User-Agent bot blocking.
 11. Endpoint detection.
-12. Per-IP counter, 429/redirect, and optional violation escalation.
+12. Where applicable, check the WooCommerce visitor cookie, then apply subject limits and configured actions.
 
 Whitelisting bypasses every later worker check. A blacklist or geo block runs
 before endpoint-specific code.
@@ -46,19 +45,16 @@ address an attacker could point a hostname at.
 
 ## Exact endpoint detection
 
-Since 1.5.6 classification runs on the **decoded path**, never the raw URI.
-`lw_firewall_parse_uri()` splits path from query, `rawurldecode()`s the path,
-collapses repeated slashes and strips a trailing one; `lw_firewall_path_is()`
-then compares with `str_ends_with` so a subdirectory install's
-`/blog/wp-login.php` still matches.
+`lw_firewall_parse_uri()` separates the decoded path from parsed query arguments. Cron, XML-RPC and login are case-insensitive path segments, including subdirectories and PATH_INFO.
 
-| Reason | v1.5.6 condition |
+| Reason | 1.9.4 condition |
 |---|---|
-| `cron` | decoded path is/ends with `/wp-cron.php`, `protect_cron`; exempt only when `doing_wp_cron` is a query arg **on that path** |
-| `xmlrpc` | decoded path is/ends with `/xmlrpc.php`, `protect_xmlrpc` |
-| `login` | decoded path is/ends with `/wp-login.php`, `protect_login` |
+| `cron` | path segment `/wp-cron.php`, `protect_cron`; exempt only when `doing_wp_cron` is a query arg **on that path** |
+| `xmlrpc` | path segment `/xmlrpc.php`, `protect_xmlrpc` |
+| `login` | path segment `/wp-login.php`, `protect_login` |
 | `rest` | decoded path contains `/wp-json/` (bare `/wp-json` included) **or** a `rest_route` query arg is present, `protect_rest_api` |
-| `filter` | raw query string contains a configured `filter_params` substring |
+| `filter` | recognized WooCommerce product filter name |
+| `cart` | `add-to-cart` with `add_to_cart_require_cookie` enabled |
 
 This closes the 1.5.4 substring hole: `/wp-json/x?next=/wp-cron.php&doing_wp_cron=1`
 no longer escapes rate limiting, and `?redirect=/wp-login.php` is no longer
@@ -75,11 +71,11 @@ actions, or route/method combinations. A global REST toggle is coarse
 protection for a shared bucket, not registration blocking or route
 authorization.
 
-## Logged-in REST/filter bucket
+## Logged-in REST, filter and cart buckets
 
-On `rest` and `filter` only, a cookie whose name starts with
+On `rest`, `filter` and `cart`, a cookie whose name starts with
 `wordpress_logged_in_` and whose value has the expected four-part shape moves
-the request into `<reason>_li_<ip>` with a default 10× allowance. The worker
+the request into `<reason>_li_<subject>` with a default 10× allowance. The worker
 cannot authenticate the cookie this early, so this is deliberate headroom, not
 a trusted-user exemption. Override the multiplier with the integer constant
 `LW_FIREWALL_LOGGEDIN_MULTIPLIER`.
@@ -95,18 +91,9 @@ only limit for an expensive public route.
 
 ## Query parameter filters
 
-`filter_params` uses case-sensitive substring matching against the raw query
-string. Entries may carry a per-match limit:
+Version 1.8.0 removed `filter_params` and per-match overrides. Outside admin and REST with WooCommerce active, inspect parsed argument names case-insensitively. Match `filter_` or `query_type_` plus a nonempty suffix, or `min_price`, `max_price`, `rating_filter`, `categories`, `tags` or `brands`. The cart check follows the filter check. A REST route stays outside shop classification even with REST protection off.
 
-```text
-filter_|30
-query_type_|30
-add-to-cart|10
-my_expensive_filter|5
-```
-
-When several entries match, the lowest explicit limit wins. Avoid broad pieces
-such as `s`, `id`, or `page`; substrings are not parsed parameter names.
+For GET/HEAD, check the visitor-cookie challenge before diagnosing a rate-limit failure. It applies to protected cart links and to filters with `filter_require_cookie`. A 403 challenge is distinct from throttling. Test a fresh browser, a returning visitor and a signed-in session. Check the filter-only verified Googlebot option separately. Filter and cart throttling use the configured global action.
 
 ## Route-local protection
 
@@ -117,14 +104,17 @@ use LightweightPlugins\Firewall\IpDetector;
 use LightweightPlugins\Firewall\Options;
 use LightweightPlugins\Firewall\Rules\AutoBanner;
 use LightweightPlugins\Firewall\Rules\RateLimiter;
+use LightweightPlugins\Firewall\IpSubject;
+use LightweightPlugins\Firewall\Rules\CountGuard;
 
 if (function_exists('lw_firewall_resolve_storage')
-    && class_exists(RateLimiter::class)
+    && class_exists(RateLimiter::class) && class_exists(CountGuard::class)
+    && CountGuard::allows(IpDetector::get_ip())
 ) {
     $ip = IpDetector::get_ip();
     $storage = lw_firewall_resolve_storage((string) Options::get('storage', 'auto'));
     $allowed = (new RateLimiter($storage))->is_allowed_key(
-        'myplugin_public_signup_' . $ip,
+        'myplugin_public_signup_' . IpSubject::of($ip),
         5
     );
 
@@ -174,16 +164,8 @@ source ranges are stable and verified; whitelisting bypasses bot, geo, rate,
 
 ## Ban enforcement (fixed in 1.5.5)
 
-Both 1.5.4 ban defects are gone:
-
-- The worker now reads `ban_<ip>` **unconditionally whenever the firewall is
-  on**. Gating it on `auto_ban_enabled` / `login_limit_enabled` had left every
-  other producer — registration spam, password-reset floods, a manual CLI or
-  admin ban — writing a key nothing ever read, so the admin screen listed an
-  address as banned while it browsed the site freely.
-- `AutoBanner::unban()` now also clears the worker's per-endpoint counters, so
-  a released address is actually released instead of staying 429 until
-  `rate_window` aged out.
+- The worker checks `ban_<subject>` for countable clients independently of the automatic-ban and login toggles. IPv6 subjects group addresses by /64. Manual lists continue to accept exact addresses and CIDR ranges.
+- `AutoBanner::unban()` clears selected counters. In 1.9.4 `counter_keys()` omits cart, so check that bucket separately.
 - Ban durations are clamped: a zero duration used to mean "no TTL" to every
   backend, i.e. an accidentally permanent ban.
 
@@ -251,13 +233,7 @@ High-volume sites should still prefer an external append-oriented sink.
   `worker/lw-firewall-worker.php` by `filemtime` is replaced. A worker edited
   without a version bump used to leave the stale copy running against new
   plugin classes, which can fatal the site on a duplicate declaration.
-- The copied worker still resolves classes from the literal
-  `WP_PLUGIN_DIR . '/lw-firewall/'` directory, so renaming the plugin directory
-  makes it return before registering. Since 1.5.6 that is visible: the worker
-  writes a `lw_firewall_worker_alive` transient before any decision, and the
-  Status tab reports a worker that is installed but has never run
-  (`Activator::worker_last_seen()`). The version constant is defined before the
-  worker proves it can load anything, so it alone never was evidence.
+- `WorkerTemplate` renders the actual plugin directory. Check the installed path, version and heartbeat after a move. A version constant alone does not demonstrate execution.
 - `wp lw-firewall worker install|remove` drives the lifecycle from the CLI.
 - If the worker remains missing/outdated, the plugin does not register its
   normal runtime hooks, including registration, reset, 404 tracking, and

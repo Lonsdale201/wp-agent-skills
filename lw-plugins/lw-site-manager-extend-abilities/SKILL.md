@@ -1,7 +1,7 @@
 ---
 name: lw-site-manager-extend-abilities
 description: >-
-  Add companion-plugin abilities to LW Site Manager 1.5.x through
+  Add companion-plugin abilities to LW Site Manager 1.6.x through
   lw_site_manager_register_categories and lw_site_manager_register_abilities.
   Covers namespaces, REST and MCP exposure metadata, PermissionManager,
   object-level authorization, schemas, annotations, WP_Error failure contracts,
@@ -12,10 +12,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "lw-site-manager"
-  wp-skills-plugin-version-tested: "1.5.1"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "1.6.4"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # Extend LW Site Manager with companion abilities
@@ -108,22 +108,25 @@ Reuse the central manager where its primitive capability matches the operation:
 | `can_manage_users` | `list_users` |
 | `can_create_users`, `can_edit_users`, `can_delete_users` | matching user capability |
 | content/media/taxonomy methods | matching primitive capability |
+| `can_read_products`, `can_read_orders` | `read_private_products`, `read_private_shop_orders` respectively |
+| `can_batch_products`, `can_batch_orders` | `edit_others_products`, `edit_others_shop_orders` respectively |
+| `can_view_reports` | `view_woocommerce_reports` |
 
 The registration callback cannot authorize a target object it has not seen. Apply the object's meta capability inside the execute callback:
 
 ```php
-public static function update( array $input ): array|WP_Error {
+public static function check_target( array $input ): ?WP_Error {
 	$post_id = (int) ( $input['id'] ?? 0 );
 
 	if ( $post_id < 1 || ! current_user_can( 'edit_post', $post_id ) ) {
 		return new WP_Error(
-			'forbidden_post',
+			'not_found_or_forbidden',
 			__( 'You cannot edit this post.', 'acme-newsletter' ),
-			[ 'status' => 403 ]
+			[ 'status' => 404 ]
 		);
 	}
 
-	// Validate the requested transition, then mutate.
+	return null; // Caller must still validate the transition before writing.
 }
 ```
 
@@ -153,7 +156,7 @@ Define every accepted input and every returned field. Keep `required` at the obj
 
 If a client depends on a field, include it in `output_schema`. WordPress validates output; drift becomes a runtime failure instead of an undocumented response.
 
-The plugin's `AbstractAbilitiesRegistrar` currently offers protected helpers such as `readOnlyMeta()`, `writeMeta()`, `destructiveMeta()`, `listingSchema()`, `idSchema()`, `listOutputSchema()`, and `entityOutputSchema()`. Subclass it only when the companion explicitly depends on LW Site Manager 1.5.x. It is an internal implementation class, so re-verify it on every version bump. A local schema/meta builder creates a looser dependency.
+The plugin's `AbstractAbilitiesRegistrar` currently offers protected helpers such as `readOnlyMeta()`, `writeMeta()`, `destructiveMeta()`, `listingSchema()`, `idSchema()`, `listOutputSchema()`, and `entityOutputSchema()`. Subclass it only when the companion explicitly depends on LW Site Manager 1.6.x. It is an internal implementation class, so re-verify it on every version bump. A local schema/meta builder creates a looser dependency.
 
 ## Mark annotations by behavior
 
@@ -172,6 +175,10 @@ Examples:
 - delete by stable ID: destructive and often idempotent, provided repeated deletion is a clean no-op.
 
 Do not call a scanner or outbound probe readonly merely because it does not change WordPress content. Network traffic, refreshed scan state, and rate-limit consumption are side effects.
+
+## Protect owner-managed fields
+
+Check `lw_site_manager_gated_meta_keys` for restricted keys and `lw_site_manager_builder_meta_keys` for grouped page-builder keys. Since 1.6.2 generic writes to builder storage can be refused even if the caller can read the field. Route edits through the builder's API. Preserve backslashes in a round-trip test. Repeat an identical meta write and accept `changed: false` on success.
 
 ## Return errors that transports understand
 

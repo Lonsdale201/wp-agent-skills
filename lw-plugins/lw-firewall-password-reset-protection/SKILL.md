@@ -5,10 +5,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-firewall"
-  wp-skills-plugin-version-tested: "1.5.6"
-  wp-skills-wp-version-tested: "7.1"
+  wp-skills-plugin-version-tested: "1.9.4"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-08-29"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW Firewall password-reset protection
@@ -32,8 +32,7 @@ Core `retrieve_password()` and WooCommerce's account implementation both fire
 `lostpassword_post` with `WP_Error` and `WP_User|false`, so their valid-account
 requests share the rate limits. A custom form is covered only if its execution
 path fires that hook with the expected objects, normally by calling the
-canonical reset flow. Direct calls to `get_password_reset_key()` or custom mail
-code bypass it.
+canonical reset flow. `get_password_reset_key()` alone skips `lostpassword_post`. Check `allow_password_reset` separately.
 
 ## Proof versus rate-limit coverage
 
@@ -53,9 +52,9 @@ than automatic reset-guard coverage.
 
 | Axis | Defaults | Key | Meaning |
 |---|---:|---|---|
-| IP | 5 per 900 seconds | `reset_ip_<ip>` | one requester |
-| Global | 30 per hour | `reset_all` | all attempts that reach this axis, including some later-refused attempts |
-| Target account | 3 per 3600 seconds | `reset_user_<user-id>` | one known account |
+| IP | 5 per 900 seconds | `reset_ip_<subject>` | countable address or IPv6 /64 |
+| Target account | 3 per 3600 seconds | `reset_user_<user-id>` | known account |
+| Global | 30 per hour | `reset_all` | requests passing the previous axes |
 
 The first `max` attempts pass; the next is rejected because the comparison is
 `count > max`. A maximum of zero disables that axis. The target uses user ID, so
@@ -66,9 +65,7 @@ login, case variants resolved by WordPress, and email share a bucket.
 only by a request that has cleared everything else. Charging it first let
 refused requests drain it: a flood against one account could exhaust the quota
 and deny password resets to every other user until the window rolled over.
-`record_rejected()` charges the sender's IP allowance only — bot traffic still
-earns its own ban but no longer spends the target's allowance or the site's
-email budget.
+`record_rejected()` charges only the countable IP subject on proof failure. Skipping IP counting still allows user and global checks. A successful single-use proof is spent before checking the limits. Too-fast, expired and replayed tokens can produce `spam` here.
 
 `PasswordResetGuard` returns immediately when core/Woo has already put an error
 on the `WP_Error`, so unknown/empty accounts are not counted by this guard.
@@ -93,26 +90,21 @@ global limits never ban the last requester. Alerts use the Alerts-tab recipient
 policy and are throttled once per verdict per hour. Public messages remain
 generic within the proof/rate categories.
 
-## Verified v1.5.6 constraints
+## Verified 1.9.4 constraints
 
 Fixed since this skill's 1.5.4 grounding — do not re-report these:
 
-- **The proof token is now form-bound and per-render.** `RegisterToken` signs a
-  per-render nonce and a scope into the payload, so tokens minted in the same
-  second are no longer identical (a shared page cache used to hand one token to
-  every visitor, and single-use rejected all but the first), and a token issued
-  by one form can no longer be presented to another. `verify()` and `check()`
-  take the scope as their fifth argument — pass the same scope you issued with.
+- `RegisterToken` signs a per-render nonce and scope. Supply the same scope as argument five to `verify()` or six to `check()`. Never share a cached proof across visitors.
 - **The site-wide counter is charged last** (see above), so failed-proof and
   target-refused traffic no longer drains it.
 - **`reset_block_admins` covers every privileged account**, not just the
   `administrator` role slug: multisite super admins and any custom role holding
   `manage_options` are included.
-- **A reset ban is enforced whenever the firewall is on.** The worker's
+- **Check reset bans for countable subjects.** The worker’s
   shared-ban lookup is no longer gated on `auto_ban_enabled` /
   `login_limit_enabled`, so `reset_auto_ban` alone now produces a real block.
 
-Still true in 1.5.6:
+Also test the following in 1.9.4.
 
 - The honeypot checks only for a non-empty value; an omitted field is accepted.
 - The proof token is enforced only on `wp-login.php`, because
@@ -187,5 +179,4 @@ it. `reset off` preserves the other values.
   - `includes/Rules/AutoBanner.php`
   - `includes/CLI/ResetCommand.php`
   - `worker/lw-firewall-worker.php`
-  - `docs/management.md`
   - `CHANGELOG.md`

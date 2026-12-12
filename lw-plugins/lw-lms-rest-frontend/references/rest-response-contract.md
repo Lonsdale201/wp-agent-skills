@@ -1,4 +1,4 @@
-# LW LMS 2.0.0 REST response contract
+# LW LMS 2.0.5 REST response contract
 
 ## Course collection
 

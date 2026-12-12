@@ -1,7 +1,7 @@
 ---
 name: lw-site-manager-overview
 description: >-
-  Operate and integrate with LW Site Manager 1.5.x through its WordPress
+  Operate and integrate with LW Site Manager 1.6.x through its WordPress
   Abilities REST surface or built-in MCP server. Covers the site-manager/*
   catalog, Application Password authentication, MCP enablement and domain lock,
   skill discovery, capability and object-level authorization, error contracts,
@@ -13,33 +13,33 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "lw-site-manager"
-  wp-skills-plugin-version-tested: "1.5.1"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "1.6.4"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
-# LW Site Manager 1.5: consumer and operations reference
+# LW Site Manager 1.6: consumer and operations reference
 
-Use the plugin's registered abilities instead of calling its internal service classes. Version 1.5.1 exposes the same abilities through the WordPress Abilities REST API and a built-in MCP server, but the two transports have different discovery and authorization layers.
+Use the plugin's registered abilities instead of calling its internal service classes. Version 1.6.4 exposes the same abilities through the WordPress Abilities REST API and a built-in MCP server, but the two transports have different discovery and authorization layers.
 
 ## Binding requirements and current surface
 
 Read the plugin header before relying on README badges:
 
-| Contract | Version 1.5.1 |
+| Contract | Version 1.6.4 |
 |---|---|
 | WordPress | 6.9 or newer |
 | PHP | 8.2 or newer |
 | Ability namespace | `site-manager/*` |
-| Operational abilities | 167 |
+| Operational abilities | 189 with WooCommerce in the tested setup |
 | Built-in skill abilities | `skill-get` plus one prompt ability for each prompt-enabled skill |
 | REST ability endpoint | `/wp-json/wp-abilities/v1/abilities/{namespace}/{slug}/run` |
 | MCP endpoint | `/wp-json/mcp/lw-site-manager` |
 
-The bundled default skill set contains three agentic skills, all with prompt exposure disabled. It adds `site-manager/skill-get`, so a default installation has 168 `site-manager/*` registrations. A companion source that opts a skill into prompt exposure adds `site-manager/skill-prompt-{slug}` dynamically. Treat the total as installation-dependent because other plugins can add skills and abilities.
+The four bundled skills include `woocommerce-catalog`. On WordPress 7.2 the registry contained 190 `site-manager/*` entries including `skill-get`. Skipping WooCommerce removed 84 `wc-*` entries, leaving 106. Prompt-enabled sources can add `skill-prompt-{slug}` dynamically.
 
-The 167 operational abilities cover updates, plugins, themes, posts, pages, taxonomies, comments, media, users, settings, meta, backups, database maintenance, cache, health, plugin database updates, and WooCommerce. Do not copy a hard-coded list into a client. Discover the current registry and inspect the target ability's schemas.
+The operational abilities cover updates, plugins, themes, posts, pages, taxonomies, comments, media, users, settings, meta, backups, database maintenance, cache, health, plugin database updates, and WooCommerce. Do not copy a hard-coded list into a client. Discover the current registry and inspect the target ability's schemas.
 
 ## Choose the transport
 
@@ -48,19 +48,16 @@ The 167 operational abilities cover updates, plugins, themes, posts, pages, taxo
 Use REST when the client can call one known ability directly:
 
 ```http
-POST /wp-json/wp-abilities/v1/abilities/site-manager/check-updates/run
+GET /wp-json/wp-abilities/v1/abilities/site-manager/check-updates/run?input[type]=all&input[force_refresh]=false
 Authorization: Basic BASE64(username:application-password)
-Content-Type: application/json
-
-{"input":{"type":"all","force_refresh":false}}
 ```
 
-Keep the `input` envelope. The path comes from WordPress core's Abilities API; LW Site Manager does not create a parallel route for each operation.
+Use query parameters for read-only abilities. On WordPress 7.2 this request returned 200 for an administrator and POST returned 405. For writes follow the registered method and send the JSON `input` envelope.
 
 In PHP, feature-detect and execute through the registry:
 
 ```php
-$ability = wp_get_ability( 'site-manager/check-updates' );
+$ability = function_exists( 'wp_get_ability' ) ? wp_get_ability( 'site-manager/check-updates' ) : null;
 
 if ( null === $ability ) {
 	return new WP_Error( 'ability_unavailable', 'The ability is not registered.' );
@@ -71,7 +68,7 @@ $result = $ability->execute( [ 'type' => 'all' ] );
 
 ### Built-in MCP server
 
-Version 1.5.1 ships the WordPress MCP Adapter in release packages and brands its default server as LW Site Manager. Connect a Streamable HTTP MCP client to:
+Version 1.6.4 ships the WordPress MCP Adapter in release packages and brands its default server as LW Site Manager. Connect a Streamable HTTP MCP client to:
 
 ```text
 https://example.com/wp-json/mcp/lw-site-manager
@@ -114,7 +111,7 @@ Do not treat a successful registration-time primitive capability as authorizatio
 
 ## MCP exposure rules
 
-While MCP is enabled, `AbilityExposer` adds `meta.mcp.public = true` and `meta.mcp.type = tool` to `site-manager/*` abilities through `wp_register_ability_args`.
+With MCP enabled, `AbilityExposer` supplies defaults for `site-manager/*` through `wp_register_ability_args`. Explicit visibility and type take precedence.
 
 Abilities in another namespace are not automatically exposed by LW Site Manager. A companion plugin that registers `my-plugin/*` or `lw-cookie/*` abilities must opt in explicitly:
 
@@ -133,7 +130,7 @@ Abilities in another namespace are not automatically exposed by LW Site Manager.
 ],
 ```
 
-WordPress MCP Adapter 0.6 may also expose foreign abilities that set older public metadata. Keep the explicit `mcp` block so intent is unambiguous.
+Version 1.6.4 reuses WordPress 7.2's Content category and bundles MCP Adapter 0.7. On 7.2 the adapter checks permission with the prepared input. Test a numeric ID supplied as text before adding custom coercion. Check the loaded adapter and live discovery separately from the REST registry.
 
 ## Failure and result handling
 
@@ -142,7 +139,7 @@ Treat transport success and operation success separately:
 - A whole-operation failure should arrive as `WP_Error`; REST then returns an error status and MCP reports `isError: true`.
 - A batch operation may return a successful envelope with per-item failures. Inspect `failed`, `failed_ids`, and the message.
 - Plugin activation can succeed while returning captured PHP warnings. Do not retry activation merely because `php_errors` is non-empty.
-- MCP Adapter conflicts matter. Another plugin can load an older adapter first. Version 1.5.1 detects the loaded implementation by reflection and shows an outdated-adapter warning. Resolve that warning before trusting MCP result unwrapping.
+- Another plugin may load a different adapter first. The outdated-adapter notice was removed in 1.5.3. Test success and error envelopes on the active transport.
 
 ## High-impact behavior added after 1.1.22
 
@@ -171,6 +168,10 @@ For order mutations:
 - confirm the order ID and financial amount before refunds or paid-state changes;
 - use `recalculate=false` while applying a planned group of line/coupon/fee/shipping changes, then call `wc-recalculate-order` once;
 - treat `wc-send-order-email` and `wc-mark-order-paid` as externally visible actions.
+
+Read the actual permission and confirmation schema before a write. Sensitive settings can require `confirm_change`, permanent deletion (including disabled trash) can require `confirm_delete`, and refunds require `confirm_refund`. Check the 409 preview. An omitted refund amount can mean the entire remaining balance. Never auto-confirm a retry.
+
+Reports require `view_woocommerce_reports`. Product meta reads can require edit access. A hidden object may yield `not_found_or_forbidden` (404). An unchanged meta write may return `changed: false`. Use the owning builder API for protected builder data.
 
 ## Operational checks
 

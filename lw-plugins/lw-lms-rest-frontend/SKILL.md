@@ -1,14 +1,14 @@
 ---
 name: lw-lms-rest-frontend
-description: Builds learner frontends against LW LMS 2.0.0 `/wp-json/lms/v1`, including catalog status filters, access gates, linear/drip locks, quizzes, ready video HTML, progress, and signed protected downloads. Use for React, Vue, Astro, mobile, or theme clients calling `/courses`, `/lessons`, `/progress`, `/quiz`, or `/download` and handling `lesson_locked`, purchase requirements, non-published previews, or REST payload extension fields.
+description: Builds learner frontends against LW LMS 2.0.5 `/wp-json/lms/v1`, including catalog status filters, access gates, linear/drip locks, quizzes, ready video HTML, progress, and signed protected downloads. Use for React, Vue, Astro, mobile, or theme clients calling `/courses`, `/lessons`, `/progress`, `/quiz`, or `/download` and handling `lesson_locked`, purchase requirements, non-published previews, or REST payload extension fields.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-lms"
-  wp-skills-plugin-version-tested: "2.0.0"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.5"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW LMS REST frontend
@@ -31,6 +31,8 @@ Namespace: `lms/v1`.
 | `GET` | `/download/{id}` | signed link, ownership, current access, visibility |
 
 The React admin uses the separate `lw-lms/v1/admin/*` namespace. Do not call those routes from a learner frontend.
+
+Since 2.0.4 a password-protected course can return HTTP 200 with `content: ""` and `content_protected: true`. Show the password flow, then refetch with the correct cookie. Only course editors receive `content_raw`. Keep editor responses out of shared caches.
 
 ## Authentication
 

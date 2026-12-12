@@ -5,16 +5,15 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-firewall"
-  wp-skills-plugin-version-tested: "1.5.6"
-  wp-skills-wp-version-tested: "7.1"
+  wp-skills-plugin-version-tested: "1.9.4"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-08-29"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW Firewall custom-form adapter
 
-LW Firewall 1.5.6 has dedicated guards for core registration and password
-reset. It does not expose a generic “attach this firewall to any form” service,
+LW Firewall 1.9.4 has guards for registration, password reset and comments including reviews. It has no generic form service,
 field descriptor, render/validate interface, or form registry.
 
 Use this skill only when a companion plugin deliberately builds an adapter from
@@ -29,6 +28,7 @@ LW Firewall feature.
 | Custom user registration | use `lw-firewall-registration-guard` |
 | Core lost password | automatic proof plus limits |
 | Woo/custom lost password using canonical hook | rate limits; proof only on core `wp-login.php` |
+| Comments and product reviews | check `CommentGuard` and `comment_form` integration |
 | Arbitrary contact/lead/application form | no automatic honeypot or token |
 | `/wp-json/` form endpoint | optional shared REST rate bucket only |
 
@@ -52,12 +52,10 @@ the nonce is 16 random bytes per render. Three consequences:
   `issue()` and `verify()` **must be given the same scope**. `issue()` defaults
   to `'reg'`, so an adapter that calls a bare `issue()` and verifies with its
   own scope now fails every submission. Always pass the scope on both sides.
-- **Same-second renders are distinct.** The 1.5.4 collision (identical tokens
-  within one second, single-use rejecting all but the first, a shared page cache
-  handing one token to everybody) is gone.
+- **Same-second renders are distinct.** Cached HTML still reuses a single token. Issue fresh proofs per visitor.
 - **Scope is normalized** to `[a-z0-9_-]` after `strtolower()`, and other
   characters are stripped — `my form!` and `myform` are the same scope. Pick a
-  scope that is already in that alphabet.
+  canonical scope and use it unchanged for issue and spend. Replay keys use the supplied scope.
 
 The format version is signed too, so a token rendered by 1.5.4 does not verify
 on 1.5.6. Expect a burst of rejections from cached pages immediately after the
@@ -115,13 +113,16 @@ final class MyFormProof
         }
 
         if (!array_key_exists(self::HONEYPOT, $input)
-            || (string) $input[self::HONEYPOT] !== ''
+            || $input[self::HONEYPOT] !== ''
         ) {
             return self::failure();
         }
 
         $storage = lw_firewall_resolve_storage((string) Options::get('storage', 'auto'));
-        $token = sanitize_text_field((string) ($input[self::TOKEN] ?? ''));
+        $token = $input[self::TOKEN] ?? null;
+        if (!is_string($token)) {
+            return self::failure();
+        }
         $valid = RegisterToken::verify($token, 2, 3600, $storage, self::SCOPE);
 
         return $valid ? true : self::failure();
@@ -159,7 +160,7 @@ limit and do not treat successful minting as authentication or CSRF proof.
 ## Separate rate limit
 
 The token is not a request-volume control. Use `RateLimiter::is_allowed_key()`
-with a form-specific key and `IpDetector::get_ip()`. Return the transport's own
+with a form-specific key and `IpSubject::of(IpDetector::get_ip())` after checking `CountGuard::allows()`. Return the transport’s own
 generic 429 contract rather than calling `RateLimiter::too_many()` when a JSON
 envelope is required.
 
@@ -192,7 +193,7 @@ transport-neutral form-guard contract with:
 Read [generic-form-guard-proposal.md](references/generic-form-guard-proposal.md)
 for the proposed PHP contract, threat boundaries, hooks and acceptance tests.
 That document is a design proposal for a later LW Firewall version, not an API
-available in 1.5.6.
+available in 1.9.4.
 
 ## Layers the adapter must not replace
 

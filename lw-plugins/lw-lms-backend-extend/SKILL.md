@@ -1,14 +1,14 @@
 ---
 name: lw-lms-backend-extend
-description: Extends LW LMS 2.0.0 from PHP without bypassing its access, progress, quiz, drip, download, privacy, or WooCommerce contracts. Use when code calls `AccessChecker`, `AccessRepository`, `ProgressRepository`, works with `lw_lms_after_grant`, `lw_lms_after_revoke`, `lw_lms_pre_grant`, `lw_lms_has_course_access`, `lw_lms_rest_*`, protected attachments, staff access, manual enrollment, or `_lw_lms_*` data.
+description: Extends LW LMS 2.0.5 from PHP without bypassing its access, progress, quiz, drip, download, privacy, or WooCommerce contracts. Use when code calls `AccessChecker`, `AccessRepository`, `ProgressRepository`, works with `lw_lms_after_grant`, `lw_lms_after_revoke`, `lw_lms_pre_grant`, `lw_lms_has_course_access`, `lw_lms_rest_*`, protected attachments, staff access, manual enrollment, or `_lw_lms_*` data.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-lms"
-  wp-skills-plugin-version-tested: "2.0.0"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.5"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW LMS backend extension contract
@@ -129,7 +129,7 @@ add_filter( 'lw_lms_download_link_ttl', static fn ( int $seconds ): int => 15 * 
 - Register the exact accepted-argument counts shown above.
 - Preserve an existing paid grant in additive access filters: `return $has_access || my_check();`.
 - Keep access filters fast, deterministic, and side-effect-free; one response can ask more than once.
-- Use `revoke_by_source()` for one integration. Broad `revoke()` now revokes all active stored rows.
+- On save, 2.0.4+ checks file edit rights or existing attachment to an editable course or lesson. Changing a lesson’s parent course requires edit access there. Unchanged placement is preserved and the placement restriction exempts WP-CLI.
 - Store expiry timestamps in UTC. `granted_at` and progress timestamps are site-local in the current schema.
 - Add payload fields; do not attempt to replace `access`, `quiz`, `sections`, `progress`, or other core keys.
 - Return a valid lock map from `lw_lms_lesson_locks`; a non-array becomes an empty map and opens every lesson.

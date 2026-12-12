@@ -5,17 +5,17 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-firewall"
-  wp-skills-plugin-version-tested: "1.5.6"
-  wp-skills-wp-version-tested: "7.1"
+  wp-skills-plugin-version-tested: "1.9.4"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-08-29"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW Firewall registration guard
 
 Use this skill when a companion plugin owns the signup UI or transport. LW
-Firewall automatically wires only the core WordPress registration form; a
-custom PHP, AJAX, headless, WooCommerce, CRM, LMS, or REST flow must opt in.
+Firewall attaches to the core registration hooks. Trace custom PHP, AJAX,
+WooCommerce and REST flows to see which hooks actually run.
 
 Read [registration-and-rest-integration.md](references/registration-and-rest-integration.md)
 before implementing a JSON endpoint or copying the manual validation adapter.
@@ -29,10 +29,7 @@ The plugin registers `RegisterGuard` only when all of these are true:
 - `register_protect_enabled` is true;
 - WordPress `users_can_register` is true.
 
-It then hooks `register_form` for rendering and `registration_errors` for
-validation. A custom route that calls `wp_insert_user()` does not pass through
-this guard automatically. Decide separately whether the custom product should
-honour `users_can_register`.
+It hooks `register_form` and `registration_errors` (validation priority 9999). Custom forms using both can run the guard. Calling `wp_insert_user()` alone does not. Choose the registration policy explicitly.
 
 ## Verified public surface
 
@@ -44,11 +41,9 @@ honour `users_can_register`.
 | `RegisterToken::make( int $issued, string $scope = 'reg', string $nonce = '' )` | Deterministic seam for tests |
 | `RegisterToken::verify( $token, $min, $max, ?$storage = null, $scope = 'reg' )` | Checks signature, scope, age and optional atomic single use |
 | `RegisterToken::check( $token, $now, $min, $max, ?$storage = null, $scope = 'reg' )` | Same, against an explicit "now" |
+| `RegisterTracker::record_reject()` | Records qualifying strikes only when called for the right verdict |
 
-`validate()` deliberately does **not** hard-type its first parameter (1.5.6):
-another plugin on `registration_errors` returning a non-`WP_Error` used to cause
-an uncatchable `TypeError` on a public form.
-| `RegisterTracker::record_reject()` | Counts non-whitelisted rejected registrations and may write a shared ban |
+`validate()` accepts an untyped first parameter and memoizes verdicts by token for the request. Existing form errors defer token consumption.
 
 `RegisterGuard`'s field constants and spam predicate are private. Do not call
 private methods or edit the copied MU worker.
@@ -76,6 +71,7 @@ Before creating the user:
 
 ```php
 $errors = new WP_Error();
+// Add any business validation errors to this object first.
 
 if ($lw_guard_enabled) {
     $errors = RegisterGuard::validate($errors);
@@ -85,7 +81,7 @@ if ($errors->has_errors()) {
     return $errors;
 }
 
-// Validate the remaining business fields, then create the user.
+// Create the user only after all checks pass.
 ```
 
 This convenience path is valid only when the request data is in `$_POST`.
@@ -94,9 +90,7 @@ This convenience path is valid only when the request data is in `$_POST`.
 
 `RegisterGuard::validate()` does not read `WP_REST_Request`; a JSON body can
 therefore fail even when it contains the fields. Extract request parameters and
-call `RegisterToken::verify()` manually, using the fixed registration scope
-`reg` and `RegisterTracker::record_reject()` on failure. The reference contains
-a transport-independent implementation.
+use `RegisterSpamCheck::evaluate()` and consume a successful proof once after business validation. The [JSON example](references/registration-and-rest-integration.md) separates refusal from a ban strike. Too-fast, expired and replayed submissions are refused without a registration strike. Comments and reviews can share the rejection counter but use a different policy.
 
 Mint a token as part of the form/bootstrap response or through a narrowly
 rate-limited bootstrap route. The token endpoint is public by necessity for an
@@ -124,8 +118,7 @@ bytes of per-render nonce:
   (both default to `'reg'`; a bare `issue()` verified against a custom scope
   fails every time);
 - tokens issued in the same second are distinct, so two legitimate same-scope
-  renders no longer collide under single use, and a shared page cache no longer
-  hands one token to every visitor;
+  renders are independent. Shared cached HTML still distributes one proof to many visitors. Verify no-store headers even when the guard sets `DONOTCACHEPAGE`;
 - the format version is signed, so a token rendered by 1.5.4 fails on 1.5.6 —
   expect rejections from cached pages right after the upgrade;
 - scope is normalized to `[a-z0-9_-]` after `strtolower()`, so `my form!` and
@@ -139,13 +132,7 @@ that a human submitted the form, and not a WordPress nonce.
 
 ## Auto-ban (fixed in 1.5.5)
 
-`RegisterTracker` writes `ban_<ip>` after `register_ban_threshold` failures.
-The 1.5.4 defect — the worker reading shared ban keys only when
-`auto_ban_enabled` or `login_limit_enabled` was on, so a registration-only
-configuration listed a `register_spam` ban it never enforced — is fixed: the
-worker now reads the ban key whenever the firewall is enabled. Still confirm
-enforcement with a real follow-up request; the storage key, not the index row,
-is the authority.
+For countable addresses `RegisterTracker` increments `register_reject_<subject>` on qualifying strikes. Comments and reviews share this count. Check `register_ban_threshold`, enabled settings and `ban_<subject>` in storage. Confirm actual enforcement with a follow-up request.
 
 ## Review checklist
 

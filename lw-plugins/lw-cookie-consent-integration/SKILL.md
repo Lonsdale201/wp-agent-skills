@@ -1,7 +1,7 @@
 ---
 name: lw-cookie-consent-integration
 description: >-
-  Integrate, operate, or audit LW Cookie 1.8.x consent state, script and embed
+  Integrate, operate, or audit LW Cookie 1.9.x consent state, script and embed
   blocking, Google Consent Mode, scanner, WP-CLI, WordPress hooks, JavaScript
   API, and LW Site Manager abilities. Use when code reads
   lw_cookie_is_category_allowed, calls LWCookie, renders consent-aware embeds,
@@ -13,13 +13,13 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "lw-cookie"
-  wp-skills-plugin-version-tested: "1.8.3"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "1.9.19"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
-# LW Cookie 1.8: consent integration and operations
+# LW Cookie 1.9: consent integration and operations
 
 Use LW Cookie's public hooks, browser API, REST routes, CLI, and abilities. Do not patch the plugin or infer legal compliance from a technical setting. Consent requirements depend on the site's processing, jurisdiction, vendor behavior, and legal basis.
 
@@ -27,7 +27,7 @@ Use LW Cookie's public hooks, browser API, REST routes, CLI, and abilities. Do n
 
 Read the plugin header rather than old README badges:
 
-| Contract | Version 1.8.3 |
+| Contract | Version 1.9.19 |
 |---|---|
 | WordPress | 6.6 or newer |
 | PHP | 8.2 or newer |
@@ -38,7 +38,7 @@ Read the plugin header rather than old README badges:
 
 `necessary` is always required. The three optional categories default to denied until consent is saved.
 
-Do not write `lw_cookie_options` directly. The admin REST settings controller and the 1.8.3 `lw-cookie/set-options` ability both use the sanitized partial-update path for field types, enums, colors, IDs, multilingual locks, and declared-cookie rows.
+Do not write `lw_cookie_options` directly. The admin REST settings controller and the 1.9.19 `lw-cookie/set-options` ability both use the sanitized partial-update path for field types, enums, colors, IDs, multilingual locks, and declared-cookie rows.
 
 ## Read consent through the public filters
 
@@ -59,14 +59,17 @@ Use the global API after the plugin's frontend assets load:
 
 ```js
 window.LWCookie.openPreferences();
-window.LWCookie.acceptCategory( 'marketing' );
+// Only call acceptCategory from a visitor's explicit choice.
 
 const state = window.LWCookie.getConsent();
 const analyticsAllowed = window.LWCookie.isAllowed( 'analytics' );
 
-window.addEventListener( 'lwCookieConsent', ( event ) => {
+window.addEventListener( 'lwCookieConsent', async ( event ) => {
 	const categories = event.detail.categories;
 	const action = event.detail.action;
+	await event.detail.ready;
+	// Recheck current consent before loading your own analytics script.
+	if ( ! window.LWCookie.isAllowed( 'analytics' ) ) return;
 } );
 ```
 
@@ -81,11 +84,18 @@ Do not create a second consent cookie or mirror state in local storage. Use the 
 - `script_blocking`: blocks known tracker scripts and pixels until their category is granted. When disabled, tracker loading is left to the site's consent-mode strategy, while known tracking cookies still remain guarded.
 - `content_blocking`: replaces known third-party embeds with placeholders until consent. When disabled, embeds load normally even if script blocking remains enabled.
 
-The Service Worker is part of script/network blocking. Since 1.7.0 it serves a correct 200 fallback and uses the real webroot on subdirectory-core installations. Since 1.7.6 it refreshes after plugin updates and synchronizes consent across reloads and tabs. When diagnosing stale blocking, verify the registered worker, the current worker file, consent cookie visibility, and another tab's state before changing host lists.
+For a site under a subdirectory, inspect the Service Worker scope against the home path. Since 1.9.8 the fallback follows that path and missing worker files are recreated. Exclude both the settings and guard from cache delay. A missing policy version can make the banner reappear.
+
+### Extend blocking in 1.9
+
+- A blocked enqueued tracker can lose its source URL and resource hints before the browser fetches it. Check the Network panel on a clean visit. WooCommerce Order Attribution follows Marketing for its `sbjs_*` cookies. Check withdrawal as well.
+- Use `wp lw-cookie blocking-rules list` before editing. A domain includes subdomains. A URL pattern may include a path. Custom rules override built-ins, and a necessary rule allows the matched resource. The separate `lw_cookie_exempt_hosts` filter permits script loading while cookie writes stay guarded. See [LW Pixel consent](../lw-pixel-consent-events/SKILL.md) before exempting Google hosts.
+- Register cookies via `lw_cookie_known_cookies` with name, provider, purpose, duration, category and type. Review `registered_cookies` in the ability response. Manual declarations take priority except for registered necessary cookies.
+- Preview a Complianz import with `wp lw-cookie migrate complianz --dry-run`. Review the Functional to Necessary and Preferences to Functional mappings and skipped translations before importing.
 
 ## YouTube privacy-enhanced behavior
 
-Version 1.8.3 maps both of these patterns to `marketing` by default:
+Version 1.9.19 maps both of these patterns to `marketing` by default:
 
 - `youtube.com/embed`
 - `youtube-nocookie.com/embed`
@@ -120,7 +130,7 @@ When `gcm_enabled` is on, LW Cookie emits Consent Mode v2 defaults before Google
 
 Do not add another consent-default snippet after the plugin's guard. Competing defaults can race and reverse the state. Check the page source and tag sequence when signals look wrong.
 
-When `script_blocking` is on, a granted category can require a reload so a previously suppressed script runs in document order. Embedded iframes can load in place. Account for that distinction in UI tests.
+A consent change can reload a page with blocked resources. Since 1.9.13 a change alone need not reload an unblocked page. For scripts outside the built-in replay flow, await `event.detail.ready` (1.9.15+) so the worker can apply the choice.
 
 ## LW Site Manager abilities
 
@@ -135,9 +145,9 @@ LW Cookie registers four abilities when LW Site Manager fires its extension hook
 
 All four use Site Manager's `can_manage_options` callback.
 
-The 1.8.3 automation policy covers every current setting, including box alignment, necessary-category text, `hide_for_logged_in`, all modal/table/embed texts, `declared_cookies`, and `allow_youtube_nocookie`. A test keeps the policy aligned with the defaults. Multilingual source-text keys remain locked while a supported translation plugin owns them.
+Treat `writable_keys` as a subset. In 1.9.19 `log_retention_days` was readable but absent from that list. Set retention in Advanced. Zero keeps records indefinitely, positive retention triggers daily batch deletion. Multilingual source texts can also be locked.
 
-`get-options` returns typed values plus `writable_keys`. `set-options` returns `updated`, `rejected`, and the resulting options. Before calling it:
+`get-options` returns typed values plus `writable_keys`. `set-options` returns `updated`, `rejected`, and the resulting options on partial success. An entirely rejected retention-only write returned `no_valid_options`. Before calling it:
 
 1. call `get-options`;
 2. change only keys listed in `writable_keys`;
@@ -154,7 +164,7 @@ The four abilities set `show_in_rest`, so call them through the Abilities REST r
 /wp-json/wp-abilities/v1/abilities/lw-cookie/get-options/run
 ```
 
-Version 1.8.3 adds explicit `mcp.public = true` and `mcp.type = tool` metadata. With LW Site Manager 1.5.1, all four abilities appear in MCP discovery. If they are missing, verify exact versions, live ability metadata, MCP enablement, and the loaded adapter before changing namespaces.
+All four declare `mcp.public = true` and `mcp.type = tool`. Verify discovery separately on the enabled server.
 
 ## WP-CLI operations
 
@@ -164,7 +174,9 @@ The `wp lw-cookie` command group provides:
 - `keys`
 - `stats`
 - `export`
-- `clear-logs`
+- `blocking-rules list|add|remove`
+- `migrate complianz --dry-run` for preview
+- `clear-logs` (if supplying `--older-than`, use 1 to 36500 whole days)
 - `consent --consent-id=...|--ip=... [--delete]`
 
 Use `settings set` only with keys reported by `keys` or the current defaults. `clear-logs`, `settings reset`, and `consent --delete` mutate or delete data; resolve the exact target and obtain user authorization before running them.

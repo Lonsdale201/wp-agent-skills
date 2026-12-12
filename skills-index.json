@@ -12,7 +12,7 @@
     "skill_file": "SKILL.md"
   },
   "domain_count": 24,
-  "skill_count": 249,
+  "skill_count": 253,
   "domains": [
     {
       "slug": "acf",
@@ -90,7 +90,7 @@
       "slug": "lw-plugins",
       "path": "lw-plugins",
       "readme_path": "lw-plugins/README.md",
-      "skill_count": 20
+      "skill_count": 24
     },
     {
       "slug": "plugin-scaffold",
@@ -3863,7 +3863,7 @@
       "slug": "lw-cookie-consent-integration",
       "name": "lw-cookie-consent-integration",
       "domain": "lw-plugins",
-      "description": "Integrate, operate, or audit LW Cookie 1.8.x consent state, script and embed blocking, Google Consent Mode, scanner, WP-CLI, WordPress hooks, JavaScript API, and LW Site Manager abilities. Use when code reads lw_cookie_is_category_allowed, calls LWCookie, renders consent-aware embeds, manages lw_cookie_options, automates lw-cookie/* abilities, or diagnoses tracker, Service Worker, multilingual, builder-preview, and youtube-nocookie.com behavior. This is an implementation reference, not a legal compliance certification.",
+      "description": "Integrate, operate, or audit LW Cookie 1.9.x consent state, script and embed blocking, Google Consent Mode, scanner, WP-CLI, WordPress hooks, JavaScript API, and LW Site Manager abilities. Use when code reads lw_cookie_is_category_allowed, calls LWCookie, renders consent-aware embeds, manages lw_cookie_options, automates lw-cookie/* abilities, or diagnoses tracker, Service Worker, multilingual, builder-preview, and youtube-nocookie.com behavior. This is an implementation reference, not a legal compliance certification.",
       "path": "lw-plugins/lw-cookie-consent-integration",
       "skill_path": "lw-plugins/lw-cookie-consent-integration/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-cookie-consent-integration/SKILL.md",
@@ -3874,19 +3874,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "lw-cookie",
-        "plugin-version-tested": "1.8.3",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "1.9.19",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 11622,
-        "lines": 215,
-        "sha256": "efc58977840da00b29185288c45d19697df24caeb4339813f034b42f5f456d05"
+        "bytes": 12756,
+        "lines": 227,
+        "sha256": "b1c6297288e32fa815e2ec067b398846ac57bab9ed4927bdec5b28ffefdbc6e7"
       }
     },
     {
@@ -3904,26 +3904,27 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "elallas-for-woo",
-        "plugin-version-tested": "1.0.12",
+        "plugin-version-tested": "1.2.1",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-07-09"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
           "path": "reference.md",
           "repo_path": "lw-plugins/lw-elallas-integration/reference.md",
           "type": "reference",
-          "bytes": 10987,
-          "sha256": "d688803ab1d823ac6fee32f231a6a57d25954860ccf34ab3da85666588e1e10c"
+          "bytes": 12065,
+          "sha256": "3dc370acb95c4a5ae5e1677cb4e7ac94290c0c6f700ccad935ea739f6cc36d22"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 18491,
-        "lines": 228,
-        "sha256": "b8145dafa0781e721600b074237c6764e7c4b7056e73cacca1bf21c721f81035"
+        "bytes": 17340,
+        "lines": 227,
+        "sha256": "a8379ef0aea7c708c672b0fedbce127bd8e4af6af7126c3d1d7aa1f4e0734d09"
       }
     },
     {
@@ -3941,10 +3942,10 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-firewall",
-        "plugin-version-tested": "1.5.6",
-        "wp-version-tested": "7.1",
+        "plugin-version-tested": "1.9.4",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-08-29"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
@@ -3959,23 +3960,23 @@
           "repo_path": "lw-plugins/lw-firewall-custom-form-adapter/references/generic-form-guard-proposal.md",
           "type": "reference",
           "bytes": 6492,
-          "sha256": "c04265232c616bbaa65f7ac9eef3fc791f0224a061f1d40e11e88fa2e62730fa"
+          "sha256": "bfe305915c14a3e2a6bddf27e2cc7ff54863996fd3395c57c010f9d1cf9871a0"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 10979,
-        "lines": 240,
-        "sha256": "15cda0c7cffaaa61c8b2d1ff5469dd1cb3d587dd6fb404ea08a069b6a41852d5"
+        "bytes": 11095,
+        "lines": 241,
+        "sha256": "48c6127906591b92a5b911139773e34263e56f5335601321ddda75dfd5c50ac1"
       }
     },
     {
       "slug": "lw-firewall-management-abilities",
       "name": "lw-firewall-management-abilities",
       "domain": "lw-plugins",
-      "description": "Manage and audit LW Firewall 1.5.6 through its options API, admin UI, WP-CLI, LW Site Manager abilities, worker controls, logs, administrator alerts, password-reset settings, and manual or automatic IP bans. Use when code or runbooks reference `wp lw-firewall`, `Options::save`, `LW_FIREWALL_*`, `lw-firewall/get-options`, `block-ip`, `lw_firewall_bans`, `BanList`, `AutoBanner::unban`, worker reinstall, alert baseline, reset protection, import/export, or firewall configuration migration.",
+      "description": "Manage and audit LW Firewall 1.9.4 through its options API, admin UI, WP-CLI, LW Site Manager abilities, worker controls, logs, administrator alerts, password-reset settings, and manual or automatic IP bans. Use when code or runbooks reference `wp lw-firewall`, `Options::save`, `LW_FIREWALL_*`, `lw-firewall/get-options`, `block-ip`, `lw_firewall_bans`, `BanList`, `AutoBanner::unban`, worker reinstall, alert baseline, reset protection, import/export, or firewall configuration migration.",
       "path": "lw-plugins/lw-firewall-management-abilities",
       "skill_path": "lw-plugins/lw-firewall-management-abilities/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-firewall-management-abilities/SKILL.md",
@@ -3986,10 +3987,10 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-firewall",
-        "plugin-version-tested": "1.5.6",
-        "wp-version-tested": "7.1",
+        "plugin-version-tested": "1.9.4",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-08-29"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
@@ -4004,9 +4005,9 @@
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 14235,
-        "lines": 295,
-        "sha256": "f0b67b01a4c558f4a117597c888b4fc3a423ed181ae3aefba7ff8f4c2d2df0da"
+        "bytes": 13335,
+        "lines": 252,
+        "sha256": "97c58f38ea93a486a3ecb240fc7b81013154faf82d8536c35df29fbd60c8a24c"
       }
     },
     {
@@ -4024,10 +4025,10 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-firewall",
-        "plugin-version-tested": "1.5.6",
-        "wp-version-tested": "7.1",
+        "plugin-version-tested": "1.9.4",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-08-29"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
@@ -4042,16 +4043,16 @@
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 8871,
-        "lines": 192,
-        "sha256": "fa09818beb2a063898ea84862b420361e8ed4df9b9d4787207c54a689c9de605"
+        "bytes": 8641,
+        "lines": 183,
+        "sha256": "d3328d07ab627ede78297839f901c70ae62c1f20042fb0886720ee1edcfc4d72"
       }
     },
     {
       "slug": "lw-firewall-rate-limit-worker",
       "name": "lw-firewall-rate-limit-worker",
       "domain": "lw-plugins",
-      "description": "Build or audit companion endpoints against LW Firewall's early MU-plugin worker, URI classification, shared and route-local rate limits, logged-in buckets, IP/geo rules, automatic bans, backend consistency, configuration overrides, logging load, and worker lifecycle. Use when code exposes REST, AJAX, login, cron, XML-RPC, WooCommerce filter, webhook, or custom endpoints or references `protect_rest_api`, `filter_params`, `RateLimiter`, `AutoBanner`, `IpDetector`, `lw_firewall_resolve_storage`, `LW_FIREWALL_*`, worker installation, 429 responses, whitelists, blacklists, geo blocking, storage, or ban enforcement.",
+      "description": "Build or audit companion endpoints against LW Firewall's early MU-plugin worker, URI classification, shared and route-local rate limits, logged-in buckets, IP/geo rules, automatic bans, backend consistency, configuration overrides, logging load, and worker lifecycle. Use when code exposes REST, AJAX, login, cron, XML-RPC, WooCommerce filter, webhook, or custom endpoints or references `protect_rest_api`, `filter_require_cookie`, `add_to_cart_require_cookie`, `RateLimiter`, `AutoBanner`, `IpDetector`, `lw_firewall_resolve_storage`, `LW_FIREWALL_*`, worker installation, 429 responses, whitelists, blacklists, geo blocking, storage, or ban enforcement.",
       "path": "lw-plugins/lw-firewall-rate-limit-worker",
       "skill_path": "lw-plugins/lw-firewall-rate-limit-worker/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-firewall-rate-limit-worker/SKILL.md",
@@ -4062,10 +4063,10 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-firewall",
-        "plugin-version-tested": "1.5.6",
-        "wp-version-tested": "7.1",
+        "plugin-version-tested": "1.9.4",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-08-29"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
@@ -4080,9 +4081,9 @@
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 15700,
-        "lines": 319,
-        "sha256": "94deab03ea7cee73b682678d24914d936e8b0cbf138252c4d222d47779a46981"
+        "bytes": 15786,
+        "lines": 295,
+        "sha256": "65388252e1526e6c8bf046516ffa8e75df67e7cd3a78ca595d27e9012203d809"
       }
     },
     {
@@ -4100,10 +4101,10 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-firewall",
-        "plugin-version-tested": "1.5.6",
-        "wp-version-tested": "7.1",
+        "plugin-version-tested": "1.9.4",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-08-29"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
@@ -4117,24 +4118,54 @@
           "path": "references/registration-and-rest-integration.md",
           "repo_path": "lw-plugins/lw-firewall-registration-guard/references/registration-and-rest-integration.md",
           "type": "reference",
-          "bytes": 6509,
-          "sha256": "17ce46a2f333ee5f1326772636cb1ae3e767c7f3b1c8998c8043c2a030b60dd5"
+          "bytes": 7146,
+          "sha256": "8473fbe1140a3b33b9c2fc295ca4b64ba04302b7b3214da07b83fbdc2a5e5805"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 8370,
-        "lines": 183,
-        "sha256": "fc6516bebf1ca4a717259db32931d9de14d12dfe488b0b37ab0355eed4f0ce6a"
+        "bytes": 8298,
+        "lines": 170,
+        "sha256": "978eff6f18abfd2822b4c4301e852a1864c316799db5df0193cd2011b036a75f"
+      }
+    },
+    {
+      "slug": "lw-img-browser-uploads",
+      "name": "lw-img-browser-uploads",
+      "domain": "lw-plugins",
+      "description": "Diagnose LW Image browser processing on WordPress 7.2 when PNG or JPEG exclusions, WebP or AVIF thumbnails, attachment MIME, image_output_format, sideload or finalize responses disagree. Use for lw-img upload regressions and mixed-format Media Library entries.",
+      "path": "lw-plugins/lw-img-browser-uploads",
+      "skill_path": "lw-plugins/lw-img-browser-uploads/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-img-browser-uploads/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-img-browser-uploads/SKILL.md",
+      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/lw-plugins/lw-img-browser-uploads/SKILL.md",
+      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/lw-plugins/lw-img-browser-uploads",
+      "metadata": {
+        "author": "Soczó Kristóf",
+        "contact": "mailto:lonsdale201@hotmail.com",
+        "plugin": "lw-img",
+        "plugin-version-tested": "2.0.7",
+        "wp-version-tested": "7.2",
+        "php-min": "8.0",
+        "last-updated": "2026-12-12"
+      },
+      "resources": [],
+      "has_reference": false,
+      "has_examples": false,
+      "has_scripts": false,
+      "skill_md": {
+        "bytes": 3645,
+        "lines": 48,
+        "sha256": "d509bd80639e485ac723f90fcd4d908d4bd9e7ecd2891d6f13b0ad1a89b2b8b1"
       }
     },
     {
       "slug": "lw-img-operations-integration",
       "name": "lw-img-operations-integration",
       "domain": "lw-plugins",
-      "description": "Operate, integrate, or diagnose LW Image 2.0.x image optimization for WordPress. Covers the HelloImg upload pipeline, WebP and AVIF conversion, bulk jobs, backups and restore, smart crop, WP-CLI, environment checks, pattern rules, public PHP hooks, admin REST boundaries, WordPress 7.1 browser uploads, old-image redirects, and safe rollout or rollback. Use when working with lw-img, wp lw-img, lw_img_options, lw_img_* hooks, Media Library optimization, conversion credits, or uploads/lw-img-backups.",
+      "description": "Operate, integrate, or diagnose LW Image 2.0.x image optimization for WordPress. Covers the HelloImg upload pipeline, WebP and AVIF conversion, bulk jobs, backups and restore, smart crop, WP-CLI, environment checks, pattern rules, public PHP hooks, admin REST boundaries, WordPress 7.2 browser uploads, old-image redirects, and safe rollout or rollback. Use when working with lw-img, wp lw-img, lw_img_options, lw_img_* hooks, Media Library optimization, conversion credits, or uploads/lw-img-backups.",
       "path": "lw-plugins/lw-img-operations-integration",
       "skill_path": "lw-plugins/lw-img-operations-integration/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-img-operations-integration/SKILL.md",
@@ -4145,26 +4176,26 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-img",
-        "plugin-version-tested": "2.0.2",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.7",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 15055,
+        "bytes": 14774,
         "lines": 297,
-        "sha256": "58984337bae05a91de44e1ea23049497def8866697cbc18a1d77af58ea365a7c"
+        "sha256": "acfc102144fa752fbe7c3fa1e4c9ccdc684d30861ec1b20eff3c145b4ee333d2"
       }
     },
     {
       "slug": "lw-lms-abilities",
       "name": "lw-lms-abilities",
       "domain": "lw-plugins",
-      "description": "Consumer and reviewer reference for LW LMS 2.0.1 Abilities API registrations. Use when calling or auditing `lw-lms/list-courses`, `lw-lms/get-course`, `lw-lms/get-progress`, `lw-lms/set-progress`, `lw-lms/get-options`, `/wp-json/wp-abilities/v1/abilities/lw-lms/.../run`, Site Manager bridge integration, MCP discovery, standalone WordPress Abilities API fallback, schemas, permissions, or agent access to course and progress data.",
+      "description": "Consumer and reviewer reference for LW LMS 2.0.5 Abilities API registrations. Use when calling or auditing `lw-lms/list-courses`, `lw-lms/get-course`, `lw-lms/get-progress`, `lw-lms/set-progress`, `lw-lms/get-options`, `/wp-json/wp-abilities/v1/abilities/lw-lms/.../run`, Site Manager bridge integration, MCP discovery, standalone WordPress Abilities API fallback, schemas, permissions, or agent access to course and progress data.",
       "path": "lw-plugins/lw-lms-abilities",
       "skill_path": "lw-plugins/lw-lms-abilities/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-lms-abilities/SKILL.md",
@@ -4175,26 +4206,26 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "lw-lms",
-        "plugin-version-tested": "2.0.1",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.5",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 7453,
-        "lines": 144,
-        "sha256": "b86c7a7721721d3c39042d9f391dcfeb82ebb94cc8323b897ced559b40d88c40"
+        "bytes": 7718,
+        "lines": 145,
+        "sha256": "60e66e40ccb02d1c9d853eeea74c4129aa8ed09df9e543f631dd8a1ed50eb0d3"
       }
     },
     {
       "slug": "lw-lms-backend-extend",
       "name": "lw-lms-backend-extend",
       "domain": "lw-plugins",
-      "description": "Extends LW LMS 2.0.0 from PHP without bypassing its access, progress, quiz, drip, download, privacy, or WooCommerce contracts. Use when code calls `AccessChecker`, `AccessRepository`, `ProgressRepository`, works with `lw_lms_after_grant`, `lw_lms_after_revoke`, `lw_lms_pre_grant`, `lw_lms_has_course_access`, `lw_lms_rest_*`, protected attachments, staff access, manual enrollment, or `_lw_lms_*` data.",
+      "description": "Extends LW LMS 2.0.5 from PHP without bypassing its access, progress, quiz, drip, download, privacy, or WooCommerce contracts. Use when code calls `AccessChecker`, `AccessRepository`, `ProgressRepository`, works with `lw_lms_after_grant`, `lw_lms_after_revoke`, `lw_lms_pre_grant`, `lw_lms_has_course_access`, `lw_lms_rest_*`, protected attachments, staff access, manual enrollment, or `_lw_lms_*` data.",
       "path": "lw-plugins/lw-lms-backend-extend",
       "skill_path": "lw-plugins/lw-lms-backend-extend/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-lms-backend-extend/SKILL.md",
@@ -4205,10 +4236,10 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-lms",
-        "plugin-version-tested": "2.0.0",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.5",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
@@ -4216,23 +4247,23 @@
           "repo_path": "lw-plugins/lw-lms-backend-extend/references/backend-contract-details.md",
           "type": "reference",
           "bytes": 2836,
-          "sha256": "5c87577bda437642d253529acdb319b9fe0d01a641f6e456a3abd481f6d690e8"
+          "sha256": "c2de83540d558006a69c5efc138df4a5ed6253977cb2d61a20d4a565a06f5800"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 8282,
+        "bytes": 8420,
         "lines": 160,
-        "sha256": "99da1aeef98db6d1b782c3812f4b1f1493e077bc197c998ba4dc6c6fb6093a14"
+        "sha256": "eed9c2473306f095e649eb7fd25130c16e41833c6850a37b1b5b2c08d6df6237"
       }
     },
     {
       "slug": "lw-lms-drip-progression",
       "name": "lw-lms-drip-progression",
       "domain": "lw-plugins",
-      "description": "Configures and diagnoses LW LMS 2.0.0 linear progression and drip schedules. Use when a request mentions drip or drop lessons, `lesson_locked`, `locked_reason`, `available_at`, `_lw_lms_course_start_*`, `wp lw-lms course set-drip`, `lesson set-drip`, `drip status`, enrollment/previous delays, section pacing, or the `lw_lms_lesson_locks` filter.",
+      "description": "Configures and diagnoses LW LMS 2.0.5 linear progression and drip schedules. Use when a request mentions drip or drop lessons, `lesson_locked`, `locked_reason`, `available_at`, `_lw_lms_course_start_*`, `wp lw-lms course set-drip`, `lesson set-drip`, `drip status`, enrollment/previous delays, section pacing, or the `lw_lms_lesson_locks` filter.",
       "path": "lw-plugins/lw-lms-drip-progression",
       "skill_path": "lw-plugins/lw-lms-drip-progression/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-lms-drip-progression/SKILL.md",
@@ -4243,26 +4274,26 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-lms",
-        "plugin-version-tested": "2.0.0",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.5",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 6240,
+        "bytes": 6303,
         "lines": 146,
-        "sha256": "e5b047bdd0376ecb8eb9053c918ce9bf83a9734d082f7841ca289b05706d4c17"
+        "sha256": "e1f3ec9fd0b7de016f4eecbdd15a621955156e0d7305d67a2e5809befb7b25ec"
       }
     },
     {
       "slug": "lw-lms-learndash-migration",
       "name": "lw-lms-learndash-migration",
       "domain": "lw-plugins",
-      "description": "Plans, runs, or reviews the LW LMS 2.0.0 WP-CLI LearnDash migration command `wp lw-lms migrate-learndash`. Use when migrating `sfwd-courses` or `sfwd-lessons`, checking `--dry-run` and `--verbose`, verifying `_lw_lms_migrated_to`, sections, order, WooCommerce product links, video extraction, or safe reruns while explicitly excluding quizzes, drip, progress, and enrollments.",
+      "description": "Plans, runs, or reviews the LW LMS 2.0.5 WP-CLI LearnDash migration command `wp lw-lms migrate-learndash`. Use when migrating `sfwd-courses` or `sfwd-lessons`, checking `--dry-run` and `--verbose`, verifying `_lw_lms_migrated_to`, sections, order, WooCommerce product links, video extraction, or safe reruns while explicitly excluding quizzes, drip, progress, and enrollments.",
       "path": "lw-plugins/lw-lms-learndash-migration",
       "skill_path": "lw-plugins/lw-lms-learndash-migration/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-lms-learndash-migration/SKILL.md",
@@ -4273,26 +4304,26 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-lms",
-        "plugin-version-tested": "2.0.0",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.5",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 6361,
+        "bytes": 6472,
         "lines": 113,
-        "sha256": "6e5faca2acc09771ee11bc596bd9b8c33f6ce039009ada1f7828952630c14766"
+        "sha256": "190a262e66a6d1fccbb1691d246899a4c50d36a6ef337191f6ca9c6eb1240fb6"
       }
     },
     {
       "slug": "lw-lms-quiz-integration",
       "name": "lw-lms-quiz-integration",
       "domain": "lw-plugins",
-      "description": "Builds, imports, consumes, and audits LW LMS 2.0.0 quizzes and attempt results. Use when working with `_lw_lms_quiz`, `POST /lms/v1/lessons/{id}/quiz`, `single`, `boolean`, or `open` questions, `require_quiz_pass`, quiz attempt history, throttling, `wp lw-lms lesson set-quiz|get-quiz|delete-quiz`, quiz hooks, CSV export, or the React admin results screen.",
+      "description": "Builds, imports, consumes, and audits LW LMS 2.0.5 quizzes and attempt results. Use when working with `_lw_lms_quiz`, `POST /lms/v1/lessons/{id}/quiz`, `single`, `boolean`, or `open` questions, `require_quiz_pass`, quiz attempt history, throttling, `wp lw-lms lesson set-quiz|get-quiz|delete-quiz`, quiz hooks, CSV export, or the React admin results screen.",
       "path": "lw-plugins/lw-lms-quiz-integration",
       "skill_path": "lw-plugins/lw-lms-quiz-integration/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-lms-quiz-integration/SKILL.md",
@@ -4303,26 +4334,26 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-lms",
-        "plugin-version-tested": "2.0.0",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.5",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 6675,
+        "bytes": 6673,
         "lines": 155,
-        "sha256": "5cf0b4b6a5d13a7cc250045518fe4062009ae3859cc7115439629eb330a56ffb"
+        "sha256": "2cd8e74e1466a2cedfcf8e99a896bf7b2f1b800734892776392a3e809e3e7415"
       }
     },
     {
       "slug": "lw-lms-rest-frontend",
       "name": "lw-lms-rest-frontend",
       "domain": "lw-plugins",
-      "description": "Builds learner frontends against LW LMS 2.0.0 `/wp-json/lms/v1`, including catalog status filters, access gates, linear/drip locks, quizzes, ready video HTML, progress, and signed protected downloads. Use for React, Vue, Astro, mobile, or theme clients calling `/courses`, `/lessons`, `/progress`, `/quiz`, or `/download` and handling `lesson_locked`, purchase requirements, non-published previews, or REST payload extension fields.",
+      "description": "Builds learner frontends against LW LMS 2.0.5 `/wp-json/lms/v1`, including catalog status filters, access gates, linear/drip locks, quizzes, ready video HTML, progress, and signed protected downloads. Use for React, Vue, Astro, mobile, or theme clients calling `/courses`, `/lessons`, `/progress`, `/quiz`, or `/download` and handling `lesson_locked`, purchase requirements, non-published previews, or REST payload extension fields.",
       "path": "lw-plugins/lw-lms-rest-frontend",
       "skill_path": "lw-plugins/lw-lms-rest-frontend/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-lms-rest-frontend/SKILL.md",
@@ -4333,10 +4364,10 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-lms",
-        "plugin-version-tested": "2.0.0",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.5",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [
         {
@@ -4344,23 +4375,23 @@
           "repo_path": "lw-plugins/lw-lms-rest-frontend/references/rest-response-contract.md",
           "type": "reference",
           "bytes": 3758,
-          "sha256": "24ee3e2d4fd322bd66c5f9ae5b7a71d1b9303577c3733046086e21e99613812f"
+          "sha256": "c924bc9bd544c017e15377db5e9afd46ef7dd502de6edf9dd2627047b7b85af5"
         }
       ],
       "has_reference": true,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 6213,
-        "lines": 132,
-        "sha256": "21a199ca18d216cb4f22e428503c9a057d48646378bee8c211aa86fc5a068c57"
+        "bytes": 6471,
+        "lines": 134,
+        "sha256": "a7df18fcb5b579b9d910bf9d2e038fbc7924e7af8431eed8c8c9d586d9084923"
       }
     },
     {
       "slug": "lw-lms-wp-cli-operations",
       "name": "lw-lms-wp-cli-operations",
       "domain": "lw-plugins",
-      "description": "Operates LW LMS 2.0.0 with WP-CLI. Use for `wp lw-lms course`, `lesson`, `enroll`, `revoke`, `force-complete`, `drip status|set-start`, quiz import/export/delete, course or lesson drip settings, reference resolution, automation output formats, and understanding enrollment, completion, quiz, or lock side effects. Excludes the LearnDash migration workflow.",
+      "description": "Operates LW LMS 2.0.5 with WP-CLI. Use for `wp lw-lms course`, `lesson`, `enroll`, `revoke`, `force-complete`, `drip status|set-start`, quiz import/export/delete, course or lesson drip settings, reference resolution, automation output formats, and understanding enrollment, completion, quiz, or lock side effects. Excludes the LearnDash migration workflow.",
       "path": "lw-plugins/lw-lms-wp-cli-operations",
       "skill_path": "lw-plugins/lw-lms-wp-cli-operations/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-lms-wp-cli-operations/SKILL.md",
@@ -4371,26 +4402,116 @@
         "author": "Soczó Kristóf",
         "contact": "mailto:lonsdale201@hotmail.com",
         "plugin": "lw-lms",
-        "plugin-version-tested": "2.0.0",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "2.0.5",
+        "wp-version-tested": "7.2",
         "php-min": "8.0",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 5920,
+        "bytes": 5906,
         "lines": 127,
-        "sha256": "1607f95a9ad825b493759febcf759850add348f72bd644bf614cca89d1a3dd33"
+        "sha256": "2f60952051f4a3be36599a98c177a0ef2ab4a487f29ec332fa109bd7b2cb5854"
+      }
+    },
+    {
+      "slug": "lw-migration-backup-restore",
+      "name": "lw-migration-backup-restore",
+      "domain": "lw-plugins",
+      "description": "Plan and verify LW Migration .wpress backups, restores and site-to-site transfers on WordPress. Use for wp lw-migration export, import, browse, backup-dir, schedules, encrypted archives, safety backups, pairing, push and pull. Excludes LearnDash course imports.",
+      "path": "lw-plugins/lw-migration-backup-restore",
+      "skill_path": "lw-plugins/lw-migration-backup-restore/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-migration-backup-restore/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-migration-backup-restore/SKILL.md",
+      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/lw-plugins/lw-migration-backup-restore/SKILL.md",
+      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/lw-plugins/lw-migration-backup-restore",
+      "metadata": {
+        "author": "Soczó Kristóf",
+        "contact": "mailto:lonsdale201@hotmail.com",
+        "plugin": "lw-migration",
+        "plugin-version-tested": "1.0.3",
+        "wp-version-tested": "7.2",
+        "php-min": "8.0",
+        "last-updated": "2026-12-12"
+      },
+      "resources": [],
+      "has_reference": false,
+      "has_examples": false,
+      "has_scripts": false,
+      "skill_md": {
+        "bytes": 4884,
+        "lines": 68,
+        "sha256": "b5de64c7e9acd5f9b1cba3d70200954dbd5d8f6426fde42df05f54b65d753cd0"
+      }
+    },
+    {
+      "slug": "lw-pixel-consent-events",
+      "name": "lw-pixel-consent-events",
+      "domain": "lw-plugins",
+      "description": "Configure or debug LW Pixel browser events, consent sources, LW Cookie, WP Consent API, GA4, Google Ads labels, Google Tag Manager and missing or duplicate PageView or Lead events. Use for lw_pixel_options, lw-pixel-data, consent_required and pre-consent tag loading.",
+      "path": "lw-plugins/lw-pixel-consent-events",
+      "skill_path": "lw-plugins/lw-pixel-consent-events/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-pixel-consent-events/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-pixel-consent-events/SKILL.md",
+      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/lw-plugins/lw-pixel-consent-events/SKILL.md",
+      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/lw-plugins/lw-pixel-consent-events",
+      "metadata": {
+        "author": "Soczó Kristóf",
+        "contact": "mailto:lonsdale201@hotmail.com",
+        "plugin": "lw-pixel",
+        "plugin-version-tested": "1.5.7",
+        "wp-version-tested": "7.2",
+        "php-min": "8.0",
+        "last-updated": "2026-12-12"
+      },
+      "resources": [],
+      "has_reference": false,
+      "has_examples": false,
+      "has_scripts": false,
+      "skill_md": {
+        "bytes": 5033,
+        "lines": 58,
+        "sha256": "fc7525a1cb8adf47c99d4717438be4c6abf3d363a92b4440d0d3571db40dfbfa"
+      }
+    },
+    {
+      "slug": "lw-pixel-server-conversions",
+      "name": "lw-pixel-server-conversions",
+      "domain": "lw-plugins",
+      "description": "Trace LW Pixel server conversions and WooCommerce purchases through Meta CAPI, GA4 Measurement Protocol, Pinterest and ChatGPT Ads. Use for missing checkout context, lw_pixel_capi_send_purchase, event IDs, Action Scheduler, retry decisions and duplicate order events.",
+      "path": "lw-plugins/lw-pixel-server-conversions",
+      "skill_path": "lw-plugins/lw-pixel-server-conversions/SKILL.md",
+      "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-pixel-server-conversions/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-pixel-server-conversions/SKILL.md",
+      "html_url": "https://github.com/Lonsdale201/wp-agent-skills/blob/main/lw-plugins/lw-pixel-server-conversions/SKILL.md",
+      "directory_url": "https://github.com/Lonsdale201/wp-agent-skills/tree/main/lw-plugins/lw-pixel-server-conversions",
+      "metadata": {
+        "author": "Soczó Kristóf",
+        "contact": "mailto:lonsdale201@hotmail.com",
+        "plugin": "lw-pixel",
+        "plugin-version-tested": "1.5.7",
+        "wp-version-tested": "7.2",
+        "php-min": "8.0",
+        "last-updated": "2026-12-12"
+      },
+      "resources": [],
+      "has_reference": false,
+      "has_examples": false,
+      "has_scripts": false,
+      "skill_md": {
+        "bytes": 4719,
+        "lines": 60,
+        "sha256": "f983ee87a795935d26b16450adfaadeb3f2b29c5d8bf9e54fac4e155df4bacc8"
       }
     },
     {
       "slug": "lw-seo-automation-compatibility",
       "name": "lw-seo-automation-compatibility",
       "domain": "lw-plugins",
-      "description": "Automate or review LW SEO 1.7.x through WP-CLI, public REST, WordPress Abilities, and LW Site Manager MCP, and verify compatibility with LW Cookie 1.8.x and headless LW LMS 2.0.x. Use when calling `wp lw-seo`, `lw-seo/*` abilities, `/wp-json/lw-seo/v1`, Site Manager discovery, SEO option or meta writes, or diagnosing cross-plugin privacy and exposure boundaries.",
+      "description": "Automate or review LW SEO 1.9.x through WP-CLI, public REST, WordPress Abilities, and LW Site Manager MCP, and verify compatibility with LW Cookie 1.9.x and headless LW LMS 2.0.x. Use when calling `wp lw-seo`, `lw-seo/*` abilities, `/wp-json/lw-seo/v1`, Site Manager discovery, SEO option or meta writes, or diagnosing cross-plugin privacy and exposure boundaries.",
       "path": "lw-plugins/lw-seo-automation-compatibility",
       "skill_path": "lw-plugins/lw-seo-automation-compatibility/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-seo-automation-compatibility/SKILL.md",
@@ -4401,26 +4522,26 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "lw-seo",
-        "plugin-version-tested": "1.7.4",
-        "wp-version-tested": "7.1.2",
-        "php-min": "8.2",
-        "last-updated": "2026-09-26"
+        "plugin-version-tested": "1.9.9",
+        "wp-version-tested": "7.2",
+        "php-min": "8.0",
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 8175,
-        "lines": 153,
-        "sha256": "ece07e0f1b0b5d6dfd041259b7849744d0ed29c60775124c22b82f0d7670d0f6"
+        "bytes": 7696,
+        "lines": 150,
+        "sha256": "2cf22cf67762d948ee0613cb27bedbbcdea560a39f27f0bed59c731deee48a22"
       }
     },
     {
       "slug": "lw-seo-content-metadata",
       "name": "lw-seo-content-metadata",
       "domain": "lw-plugins",
-      "description": "Build, extend, or audit LW SEO 1.7.x titles, descriptions, canonical URLs, robots directives, Open Graph, Twitter cards, schema, breadcrumbs, post and term metadata, template variables, and custom post type support. Use when a companion plugin needs to set or filter `_lw_seo_*` values, add SEO behavior for custom content, protect restricted summaries, or diagnose duplicate or missing head metadata.",
+      "description": "Build, extend, or audit LW SEO 1.9.x titles, descriptions, canonical URLs, robots directives, Open Graph, Twitter cards, schema, breadcrumbs, post and term metadata, template variables, and custom post type support. Use when a companion plugin needs to set or filter `_lw_seo_*` values, add SEO behavior for custom content, protect restricted summaries, or diagnose duplicate or missing head metadata.",
       "path": "lw-plugins/lw-seo-content-metadata",
       "skill_path": "lw-plugins/lw-seo-content-metadata/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-seo-content-metadata/SKILL.md",
@@ -4431,26 +4552,26 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "lw-seo",
-        "plugin-version-tested": "1.7.4",
-        "wp-version-tested": "7.1.2",
-        "php-min": "8.2",
-        "last-updated": "2026-09-26"
+        "plugin-version-tested": "1.9.9",
+        "wp-version-tested": "7.2",
+        "php-min": "8.0",
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 7331,
-        "lines": 171,
-        "sha256": "2ab9e4b75e818a936b7e3a422a9623e6a6194f69ce67e2d2c98c9f7b9303e2ce"
+        "bytes": 8157,
+        "lines": 178,
+        "sha256": "6b50fc813117af959568698635304def8d7ad3912d581856d2b7ce30c54f30a4"
       }
     },
     {
       "slug": "lw-seo-machine-readable-content",
       "name": "lw-seo-machine-readable-content",
       "domain": "lw-plugins",
-      "description": "Configure, extend, or audit LW SEO 1.7.x XML sitemaps, robots.txt, llms.txt, llms-full.txt, per-object Markdown, Content Signals, and AI crawler rules. Use when code touches lw_seo_post_is_eligible, sitemap or Markdown filters, `/md`, `Accept: text/markdown`, Content-Signal headers, crawler policy, restricted content, or cache invalidation for machine-readable output.",
+      "description": "Configure, extend, or audit LW SEO 1.9.x XML sitemaps, robots.txt, llms.txt, llms-full.txt, per-object Markdown, Content Signals, and AI crawler rules. Use when code touches lw_seo_post_is_eligible, sitemap or Markdown filters, `/md`, `Accept: text/markdown`, Content-Signal headers, crawler policy, restricted content, or cache invalidation for machine-readable output.",
       "path": "lw-plugins/lw-seo-machine-readable-content",
       "skill_path": "lw-plugins/lw-seo-machine-readable-content/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-seo-machine-readable-content/SKILL.md",
@@ -4461,26 +4582,26 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "lw-seo",
-        "plugin-version-tested": "1.7.4",
-        "wp-version-tested": "7.1.2",
-        "php-min": "8.2",
-        "last-updated": "2026-09-26"
+        "plugin-version-tested": "1.9.9",
+        "wp-version-tested": "7.2",
+        "php-min": "8.0",
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 8079,
-        "lines": 190,
-        "sha256": "31628a382c109388686b4e9a1d72df7913b53c14cc0aced98b3a4b22e2b282c2"
+        "bytes": 9206,
+        "lines": 199,
+        "sha256": "366e3dc695f6fbff233b87e8cfc5f658f774e486cc0b4e08a9cbf53ab9dd7d3b"
       }
     },
     {
       "slug": "lw-site-manager-extend-abilities",
       "name": "lw-site-manager-extend-abilities",
       "domain": "lw-plugins",
-      "description": "Add companion-plugin abilities to LW Site Manager 1.5.x through lw_site_manager_register_categories and lw_site_manager_register_abilities. Covers namespaces, REST and MCP exposure metadata, PermissionManager, object-level authorization, schemas, annotations, WP_Error failure contracts, and service-layer registration. Use when a plugin should expose its own operations through the Site Manager Abilities or MCP surface. Use lw-site-manager-overview when consuming existing abilities.",
+      "description": "Add companion-plugin abilities to LW Site Manager 1.6.x through lw_site_manager_register_categories and lw_site_manager_register_abilities. Covers namespaces, REST and MCP exposure metadata, PermissionManager, object-level authorization, schemas, annotations, WP_Error failure contracts, and service-layer registration. Use when a plugin should expose its own operations through the Site Manager Abilities or MCP surface. Use lw-site-manager-overview when consuming existing abilities.",
       "path": "lw-plugins/lw-site-manager-extend-abilities",
       "skill_path": "lw-plugins/lw-site-manager-extend-abilities/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-site-manager-extend-abilities/SKILL.md",
@@ -4491,26 +4612,26 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "lw-site-manager",
-        "plugin-version-tested": "1.5.1",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "1.6.4",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 9610,
-        "lines": 238,
-        "sha256": "1b8bb4eedc28526356be3709bde26f7718da80612d54e7bc2fc1b9ce66f421d8"
+        "bytes": 10330,
+        "lines": 245,
+        "sha256": "6ad6d6d6482cd6fa0fc5b67f44fe65b04fb2233dd6eb0ed1508a0945286b681b"
       }
     },
     {
       "slug": "lw-site-manager-overview",
       "name": "lw-site-manager-overview",
       "domain": "lw-plugins",
-      "description": "Operate and integrate with LW Site Manager 1.5.x through its WordPress Abilities REST surface or built-in MCP server. Covers the site-manager/* catalog, Application Password authentication, MCP enablement and domain lock, skill discovery, capability and object-level authorization, error contracts, and WooCommerce prerequisites. Use when calling, configuring, diagnosing, or reviewing lw-site-manager, /wp-json/wp-abilities/v1, or /wp-json/mcp/lw-site-manager. Use lw-site-manager-extend-abilities when adding abilities from another plugin.",
+      "description": "Operate and integrate with LW Site Manager 1.6.x through its WordPress Abilities REST surface or built-in MCP server. Covers the site-manager/* catalog, Application Password authentication, MCP enablement and domain lock, skill discovery, capability and object-level authorization, error contracts, and WooCommerce prerequisites. Use when calling, configuring, diagnosing, or reviewing lw-site-manager, /wp-json/wp-abilities/v1, or /wp-json/mcp/lw-site-manager. Use lw-site-manager-extend-abilities when adding abilities from another plugin.",
       "path": "lw-plugins/lw-site-manager-overview",
       "skill_path": "lw-plugins/lw-site-manager-overview/SKILL.md",
       "url": "https://raw.githubusercontent.com/Lonsdale201/wp-agent-skills/main/lw-plugins/lw-site-manager-overview/SKILL.md",
@@ -4521,19 +4642,19 @@
         "author": "Soczó Kristóf",
         "contact": "https://github.com/Lonsdale201",
         "plugin": "lw-site-manager",
-        "plugin-version-tested": "1.5.1",
-        "wp-version-tested": "7.1.2",
+        "plugin-version-tested": "1.6.4",
+        "wp-version-tested": "7.2",
         "php-min": "8.2",
-        "last-updated": "2026-09-26"
+        "last-updated": "2026-12-12"
       },
       "resources": [],
       "has_reference": false,
       "has_examples": false,
       "has_scripts": false,
       "skill_md": {
-        "bytes": 10441,
-        "lines": 209,
-        "sha256": "a957776ae471c8ca1727d23b14a8d722be12855cef202692c3971cdc0e9993bb"
+        "bytes": 11071,
+        "lines": 210,
+        "sha256": "936ea8f49cb6592adbb689ee20c3c80513045dd38b97ae1912b3a025de89d368"
       }
     },
     {

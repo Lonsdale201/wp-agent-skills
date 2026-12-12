@@ -1,14 +1,14 @@
 ---
 name: lw-lms-drip-progression
-description: Configures and diagnoses LW LMS 2.0.0 linear progression and drip schedules. Use when a request mentions drip or drop lessons, `lesson_locked`, `locked_reason`, `available_at`, `_lw_lms_course_start_*`, `wp lw-lms course set-drip`, `lesson set-drip`, `drip status`, enrollment/previous delays, section pacing, or the `lw_lms_lesson_locks` filter.
+description: Configures and diagnoses LW LMS 2.0.5 linear progression and drip schedules. Use when a request mentions drip or drop lessons, `lesson_locked`, `locked_reason`, `available_at`, `_lw_lms_course_start_*`, `wp lw-lms course set-drip`, `lesson set-drip`, `drip status`, enrollment/previous delays, section pacing, or the `lw_lms_lesson_locks` filter.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-lms"
-  wp-skills-plugin-version-tested: "2.0.0"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.5"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW LMS drip and linear progression
@@ -44,7 +44,7 @@ wp lw-lms drip status alice 42
 wp lw-lms drip status alice 42 --format=json
 ```
 
-The rows contain `position`, `lesson_id`, `title`, `section`, `rule`, `state`, `reason`, `available_at`, and `completed_at`.
+The CLI uses empty strings for missing times and ISO 8601 strings for populated times. The rows contain `position`, `lesson_id`, `title`, `section`, `rule`, `state`, `reason`, `available_at`, and `completed_at`.
 
 Control the learner's course clock only for administrative correction or testing:
 
@@ -109,9 +109,9 @@ add_filter(
 
 Each entry is keyed by lesson ID and contains `reason` and `available_at` (Unix timestamp or null). Returning a non-array becomes an empty map, which opens all lessons.
 
-## Verified 2.0.0 limitation
+## Site timezone and upgrades
 
-On a non-UTC WordPress timezone, a completion timestamp used by a `previous` rule is currently shifted by the site's UTC offset. A zero-delay next lesson can therefore remain `schedule`-locked for that offset. The 2.0.0 live test on `Europe/Budapest` returned an opening time two hours after the just-recorded completion. Treat exact previous-completion schedules as affected until the plugin fixes its site-local MySQL timestamp conversion.
+Since 2.0.2, `DripTime::from_mysql()` reads site-local `completed_at` and `granted_at` in the WordPress timezone. The upgrade also corrects affected enrollment start times. Test a zero-delay previous lesson and an enrollment delay after upgrading. Compare Unix timestamps before formatting and avoid adding a second offset. With Europe/Budapest, 10:00 local on 1 July 2026 round-tripped as `2026-07-01T10:00:00+02:00`.
 
 ## Diagnostic workflow
 

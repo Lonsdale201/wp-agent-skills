@@ -4,7 +4,7 @@ description: >-
   Operate, integrate, or diagnose LW Image 2.0.x image optimization for
   WordPress. Covers the HelloImg upload pipeline, WebP and AVIF conversion,
   bulk jobs, backups and restore, smart crop, WP-CLI, environment checks,
-  pattern rules, public PHP hooks, admin REST boundaries, WordPress 7.1
+  pattern rules, public PHP hooks, admin REST boundaries, WordPress 7.2
   browser uploads, old-image redirects, and safe rollout or rollback. Use when
   working with lw-img, wp lw-img, lw_img_options, lw_img_* hooks, Media Library
   optimization, conversion credits, or uploads/lw-img-backups.
@@ -12,10 +12,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-img"
-  wp-skills-plugin-version-tested: "2.0.2"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.7"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW Image 2.0: operations and integration
@@ -26,7 +26,7 @@ Use LW Image's admin screen, WP-CLI commands, and public hooks. Preserve origina
 
 Read the installed plugin header before applying this reference:
 
-| Contract | Version 2.0.2 |
+| Contract | Version 2.0.7 |
 |---|---|
 | WordPress | 6.6 or newer |
 | PHP | 8.0 or newer |
@@ -39,7 +39,7 @@ Read the installed plugin header before applying this reference:
 
 The React admin needs WordPress 6.6's `react-jsx-runtime` registration. On an older WordPress release the settings page can be blank, so do not treat the declared minimum as a cosmetic header value.
 
-Version 2.0.2 does not register WordPress Abilities or LW Site Manager abilities. Automate it through WP-CLI or a purpose-built integration using its public hooks. The `lw-img/v1/admin/*` routes belong to the cookie-authenticated admin application and all require `manage_options`.
+Version 2.0.7 does not register WordPress Abilities or LW Site Manager abilities. Automate it through WP-CLI or a purpose-built integration using its public hooks. The `lw-img/v1/admin/*` routes belong to the cookie-authenticated admin application and all require `manage_options`.
 
 ## Start with read-only checks
 
@@ -54,7 +54,7 @@ wp lw-img leftovers --format=json
 
 `status` reports the current queue, outcomes, savings, and backup size. `doctor` checks database engines, PHP, cURL, the image editor, output-format support, writable directories, disk space, cron loopback, old-image redirects, and API reachability. It exits non-zero when a critical check fails, so capture both output and exit status.
 
-Version 2.0.2 has one machine-output edge case: when no competitor leftovers are found, `wp lw-img leftovers --format=json` prints a human `Success: No leftovers found...` line and exits zero instead of returning `[]`. Accept either form in 2.0.2 automation, and remove the workaround after the command is fixed upstream.
+Since 2.0.3 an empty `wp lw-img leftovers --format=json` prints `[]`. Check exit status before parsing. Older 2.0.2 installations printed a success message on this path.
 
 Treat these conditions as rollout blockers:
 
@@ -169,7 +169,7 @@ wp lw-img smartcrop --all --sizes=thumbnail --yes
 
 The CLI command intentionally works even when the upload-time smart-crop toggle is off. Square sources can produce no jobs because their ratio already matches a square size. Bulk optimization and generic thumbnail regeneration do not reapply smart crop.
 
-On WordPress 7.1 browser uploads, the browser can generate sub-sizes and sideload them separately. LW Image converts the primary file once, maps browser thumbnail output to the configured format, and skips those sub-size sideloads. If the browser never sends its best-effort finalize request, use the explicit `smartcrop` command for the affected attachment.
+For WordPress 7.2, follow [browser upload diagnostics](../lw-img-browser-uploads/SKILL.md) before changing output-format filters. If the browser misses finalization, use the explicit `smartcrop` command for the affected attachment.
 
 ## Integrate through public PHP hooks
 
@@ -227,7 +227,7 @@ add_action(
 );
 ```
 
-The upload path fires before an attachment exists, while bulk and on-demand conversion include `attachment_id` in version 2.0.2. The public actions are:
+The upload path fires before an attachment exists, while bulk and on-demand conversion include `attachment_id` in version 2.0.7. The public actions are:
 
 - `lw_img_upload_converted( $original_path, $new_path, $context )`;
 - `lw_img_upload_skipped( $file_path, $reason, $context )`;

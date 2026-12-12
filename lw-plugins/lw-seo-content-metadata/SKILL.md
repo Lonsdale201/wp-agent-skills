@@ -1,7 +1,7 @@
 ---
 name: lw-seo-content-metadata
 description: >-
-  Build, extend, or audit LW SEO 1.7.x titles, descriptions, canonical URLs,
+  Build, extend, or audit LW SEO 1.9.x titles, descriptions, canonical URLs,
   robots directives, Open Graph, Twitter cards, schema, breadcrumbs, post and
   term metadata, template variables, and custom post type support. Use when a
   companion plugin needs to set or filter `_lw_seo_*` values, add SEO behavior
@@ -11,10 +11,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "lw-seo"
-  wp-skills-plugin-version-tested: "1.7.4"
-  wp-skills-wp-version-tested: "7.1.2"
-  wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-plugin-version-tested: "1.9.9"
+  wp-skills-wp-version-tested: "7.2"
+  wp-skills-php-min: "8.0"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW SEO content metadata
@@ -23,10 +23,10 @@ Use LW SEO's public options, metadata helpers, and filters when another plugin o
 
 ## Binding contract
 
-| Contract | LW SEO 1.7.4 |
+| Contract | LW SEO 1.9.9 |
 |---|---|
 | WordPress | 6.6 or newer |
-| PHP | 8.2 or newer |
+| PHP | 8.0 or newer |
 | Main option | `lw_seo_options` |
 | Post and term meta prefix | `_lw_seo_` |
 | Settings screen | **LW Plugins -> SEO** |
@@ -62,7 +62,7 @@ $title = (string) Options::get_post_meta( $post_id, 'title' );
 
 `Options::set_post_meta()` and `set_term_meta()` delete an empty value. Do not call them until LW SEO has loaded, and do not make a companion plugin depend on these internal classes when ordinary WordPress metadata plus public filters is enough.
 
-For agent or remote writes, use `lw-seo/set-meta`; it sanitizes known fields, rejects unknown fields, enforces object-level editing, and applies the `unfiltered_html` gate to the Markdown override.
+For agent or remote writes, use `lw-seo/set-meta`; it sanitizes known fields, ignores unknown fields, enforces object-level editing, and applies the `unfiltered_html` gate to the Markdown override.
 
 ## Resolve output in the same order as LW SEO
 
@@ -120,7 +120,7 @@ When adding metadata UI to a custom model, keep ownership clear:
 4. Use the eligibility filter to remove restricted entries from every machine-readable output.
 5. Test the anonymous frontend, not only an administrator preview.
 
-LW LMS 2.0.1 intentionally registers `course` and `lesson` as non-public headless types. They do not belong in LW SEO's sitemap or llms.txt. Manage learner-facing discovery in the LMS frontend or its REST API.
+LW LMS 2.0.5 intentionally registers `course` and `lesson` as non-public headless types. They do not belong in LW SEO's sitemap or llms.txt. Manage learner-facing discovery in the LMS frontend or its REST API.
 
 ## Schema and breadcrumbs
 
@@ -129,15 +129,22 @@ LW SEO prints its own JSON-LD graph and breadcrumb markup. Extend the owning con
 The public helpers are:
 
 ```php
-echo wp_kses_post( \LightweightPlugins\SEO\lw_seo_breadcrumbs() );
-echo do_shortcode( '[lw_breadcrumbs]' );
+\LightweightPlugins\SEO\lw_seo_breadcrumbs(); // Echoes directly.
 ```
 
-Use one rendering path per location. The shortcode and function produce the same navigation.
+Alternatively render `[lw_breadcrumbs]` once via the shortcode API.
+
+## Select the narrowest filter
+
+- For singular output inspect `lw_seo_post_noindex` and `lw_seo_og_type`. Both receive the current value and post. Check the rendered head as an anonymous visitor.
+- For product schema, `lw_seo_woo_offer` receives the offer and product or variation. `lw_seo_woo_product_schema` receives the complete markup and product. Preserve identifiers when extending either. Check variable products against `lw_seo_woo_varies_by_map`.
+- Check `lw_seo_meta_box_post_types` for editor visibility and `lw_seo_integration_enabled` (enabled, integration ID) before changing stored metadata.
 
 ## Conflict and restriction checks
 
-LW SEO suppresses its head output when Yoast SEO, Rank Math, or All in One SEO is active. A companion integration must not assume the settings being present means the tags are printed.
+LW SEO suppresses its head output when Yoast SEO, Rank Math, SEOPress, or All in One SEO is active. A companion integration must not assume the settings being present means the tags are printed.
+
+Check title and noindex settings per public taxonomy, including product taxonomies. Inspect the final WooCommerce product graph before adding schema. LW SEO merges with WooCommerce output. Hidden products default to noindex, while out-of-stock exclusion is a separate choice.
 
 Before shipping a content integration, verify:
 
