@@ -1,14 +1,14 @@
 ---
 name: lw-lms-wp-cli-operations
-description: Operates LW LMS 2.0.0 with WP-CLI. Use for `wp lw-lms course`, `lesson`, `enroll`, `revoke`, `force-complete`, `drip status|set-start`, quiz import/export/delete, course or lesson drip settings, reference resolution, automation output formats, and understanding enrollment, completion, quiz, or lock side effects. Excludes the LearnDash migration workflow.
+description: Operates LW LMS 2.0.5 with WP-CLI. Use for `wp lw-lms course`, `lesson`, `enroll`, `revoke`, `force-complete`, `drip status|set-start`, quiz import/export/delete, course or lesson drip settings, reference resolution, automation output formats, and understanding enrollment, completion, quiz, or lock side effects. Excludes the LearnDash migration workflow.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-lms"
-  wp-skills-plugin-version-tested: "2.0.0"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.5"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW LMS WP-CLI operations
@@ -67,9 +67,9 @@ wp lw-lms revoke alice 42
 wp lw-lms force-complete alice 42
 ```
 
-`enroll` calls `AccessRepository::grant()` and fires grant hooks. The expiry is stored in the access table's UTC contract. Repeating a null-source-ID grant is idempotent within the same source in 2.0.0.
+`enroll` calls `AccessRepository::grant()` and fires grant hooks. The expiry is stored in the access table's UTC contract. Repeating a null-source-ID grant is idempotent within the same source in 2.0.5.
 
-`revoke` is broad in 2.0.0: it revokes all active stored rows for that user/course and fires `lw_lms_after_revoke` for each row. It cannot remove live subscription, membership, or legacy-purchase entitlement. Use PHP `revoke_by_source()` when only one integration-owned row should end.
+`revoke` is broad in 2.0.5: it revokes all active stored rows for that user/course and fires `lw_lms_after_revoke` for each row. It cannot remove live subscription, membership, or legacy-purchase entitlement. Use PHP `revoke_by_source()` when only one integration-owned row should end.
 
 `force-complete` writes progress and completion hooks. It does not grant access and intentionally overrides learner pacing and quiz gates.
 
@@ -108,7 +108,7 @@ Supported units are `hour`, `day`, `week`, and `month`; delays are `0..999`. A l
 
 ## Cross-references
 
-- Use `lw-lms-drip-progression` for schedule semantics and known 2.0.0 timezone behavior.
+- Use `lw-lms-drip-progression` for the timezone correction shipped in 2.0.2.
 - Use `lw-lms-quiz-integration` for quiz schema and learner submissions.
 - Use `lw-lms-backend-extend` for repository/hook semantics.
 - Use `lw-lms-learndash-migration` for `wp lw-lms migrate-learndash`.

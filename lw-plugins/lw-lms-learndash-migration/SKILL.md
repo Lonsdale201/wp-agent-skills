@@ -1,21 +1,21 @@
 ---
 name: lw-lms-learndash-migration
-description: Plans, runs, or reviews the LW LMS 2.0.0 WP-CLI LearnDash migration command `wp lw-lms migrate-learndash`. Use when migrating `sfwd-courses` or `sfwd-lessons`, checking `--dry-run` and `--verbose`, verifying `_lw_lms_migrated_to`, sections, order, WooCommerce product links, video extraction, or safe reruns while explicitly excluding quizzes, drip, progress, and enrollments.
+description: Plans, runs, or reviews the LW LMS 2.0.5 WP-CLI LearnDash migration command `wp lw-lms migrate-learndash`. Use when migrating `sfwd-courses` or `sfwd-lessons`, checking `--dry-run` and `--verbose`, verifying `_lw_lms_migrated_to`, sections, order, WooCommerce product links, video extraction, or safe reruns while explicitly excluding quizzes, drip, progress, and enrollments.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-lms"
-  wp-skills-plugin-version-tested: "2.0.0"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.5"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW LMS LearnDash Migration
 
 Use this for the one-time WP-CLI migration from LearnDash post types into LW LMS. The command copies course and lesson posts, maps key metadata, then builds a single LW LMS section per migrated course using LearnDash lesson order.
 
-Verified against LW LMS **2.0.0**. The quiz, drip, React admin, privacy, and access changes through 2.0.0 did not extend the `migrate-learndash` flow. Use `lw-lms-wp-cli-operations` for non-migration commands.
+Checked the command in LW LMS **2.0.5**. The dry run detected an empty source. Migration of populated LearnDash data requires a separate rehearsal. The quiz, drip, React admin, privacy, and access changes through 2.0.5 did not extend the `migrate-learndash` flow. Use `lw-lms-wp-cli-operations` for non-migration commands.
 
 ## When to use this skill
 

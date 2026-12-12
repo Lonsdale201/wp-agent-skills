@@ -1,14 +1,14 @@
 ---
 name: lw-lms-quiz-integration
-description: Builds, imports, consumes, and audits LW LMS 2.0.0 quizzes and attempt results. Use when working with `_lw_lms_quiz`, `POST /lms/v1/lessons/{id}/quiz`, `single`, `boolean`, or `open` questions, `require_quiz_pass`, quiz attempt history, throttling, `wp lw-lms lesson set-quiz|get-quiz|delete-quiz`, quiz hooks, CSV export, or the React admin results screen.
+description: Builds, imports, consumes, and audits LW LMS 2.0.5 quizzes and attempt results. Use when working with `_lw_lms_quiz`, `POST /lms/v1/lessons/{id}/quiz`, `single`, `boolean`, or `open` questions, `require_quiz_pass`, quiz attempt history, throttling, `wp lw-lms lesson set-quiz|get-quiz|delete-quiz`, quiz hooks, CSV export, or the React admin results screen.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "lw-lms"
-  wp-skills-plugin-version-tested: "2.0.0"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.5"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW LMS quiz integration

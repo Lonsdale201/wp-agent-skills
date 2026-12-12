@@ -2,6 +2,11 @@
 
 This collection is continuously evolving — entries are date-based, not version-tagged. New skills land when they're ready; updates go in when they cover real ground (a new release of an upstream plugin, a verified misconception, a corrected example).
 
+## 2026-12-12 (LW plugins)
+
+- Added LW Pixel guides for [browser consent and events](lw-plugins/lw-pixel-consent-events/SKILL.md) and [server conversions](lw-plugins/lw-pixel-server-conversions/SKILL.md), plus [LW Migration recovery](lw-plugins/lw-migration-backup-restore/SKILL.md) and [LW Image browser uploads](lw-plugins/lw-img-browser-uploads/SKILL.md).
+- Updated 20 existing guides, including Firewall request handling, Site Manager permissions, SEO visibility, Cookie retention, LMS timing and Elállás refund recording. See the [release checks and limits](lw-plugins/README.md#validation-notes).
+
 ## 2026-12-09 (Better Route 2.2.0)
 
 - Updated the [WooCommerce order](better-route/br-woo-routes/SKILL.md) and [migration](better-route/br-install-and-migrate/SKILL.md) skills for line-item display, raw and hidden metadata, order type restrictions and explicit checkout draft queries.

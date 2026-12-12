@@ -162,7 +162,7 @@ argument shapes and whether a hook may change the verdict.
    follow the documented policy.
 10. Public errors do not reveal which anti-bot check failed.
 
-## Verified 1.5.6 source boundary
+## Verified 1.9.4 source boundary
 
 - `includes/Rules/RegisterToken.php`
 - `includes/Rules/RegisterGuard.php`

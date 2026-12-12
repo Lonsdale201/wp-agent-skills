@@ -1,6 +1,6 @@
 # Registration and REST integration contract
 
-This reference is verified against LW Firewall 1.5.6 and WordPress 7.1.
+This example targets LW Firewall 1.9.4 and WordPress 7.2. Run business validation before spending a valid proof.
 
 ## Transport-independent validator
 
@@ -11,13 +11,14 @@ same checks. Use server-owned field names and the registration replay scope.
 use LightweightPlugins\Firewall\Options;
 use LightweightPlugins\Firewall\Rules\RegisterToken;
 use LightweightPlugins\Firewall\Rules\RegisterTracker;
+use LightweightPlugins\Firewall\Rules\RegisterSpamCheck;
 
 /**
  * @param array<string, mixed> $input
  */
 function myplugin_check_lw_registration(array $input): true|WP_Error
 {
-    if (!class_exists(RegisterToken::class) || !class_exists(Options::class)) {
+    if (!class_exists(RegisterSpamCheck::class) || !class_exists(RegisterToken::class) || !class_exists(Options::class)) {
         return true; // Replace with fail-closed if LW Firewall is required.
     }
 
@@ -27,31 +28,27 @@ function myplugin_check_lw_registration(array $input): true|WP_Error
         return true;
     }
 
-    $honeypot = sanitize_text_field((string) ($input['lw_fw_url'] ?? ''));
-    $token = sanitize_text_field((string) ($input['lw_fw_reg_token'] ?? ''));
-    $valid = !(bool) Options::get('register_honeypot', true) || $honeypot === '';
-
-    $storage = null;
-    if ((bool) Options::get('register_single_use', true)
-        && function_exists('lw_firewall_resolve_storage')
-    ) {
-        $storage = lw_firewall_resolve_storage((string) Options::get('storage', 'auto'));
-    }
-
-    $valid = $valid && RegisterToken::verify(
-        $token,
-        (int) Options::get('register_min_fill_time', 2),
-        (int) Options::get('register_token_max_age', 3600),
-        $storage,
-        'reg'
-    );
-
-    if ($valid) {
-        return true;
-    }
-
-    if (class_exists(RegisterTracker::class)) {
-        RegisterTracker::record_reject();
+    $honeypot = $input['lw_fw_url'] ?? '';
+    $token = $input['lw_fw_reg_token'] ?? '';
+    $policy = [
+        'honeypot' => (bool) Options::get('register_honeypot', true),
+        'min_fill' => (int) Options::get('register_min_fill_time', 2),
+        'max_age' => (int) Options::get('register_token_max_age', 3600),
+    ];
+    if (is_string($honeypot) && is_string($token)) {
+        $verdict = RegisterSpamCheck::evaluate($honeypot, $token, $policy, time());
+        if (RegisterSpamCheck::counts_toward_ban($verdict)) {
+            RegisterTracker::record_reject();
+        }
+        if ($verdict === RegisterSpamCheck::OK) {
+            if (!Options::get('register_single_use', true)) {
+                return true;
+            }
+            $storage = lw_firewall_resolve_storage((string) Options::get('storage', 'auto'));
+            if (RegisterToken::consume($token, $policy['max_age'], $storage, 'reg')) {
+                return true;
+            }
+        }
     }
 
     return new WP_Error(
@@ -78,6 +75,7 @@ register_rest_route('myplugin/v1', '/registrations', [
     'methods' => WP_REST_Server::CREATABLE,
     'permission_callback' => [MySignupPolicy::class, 'allows_public_registration'],
     'callback' => static function (WP_REST_Request $request) {
+        // Validate account fields and enrollment policy before consuming the token.
         $guard = myplugin_check_lw_registration([
             'lw_fw_url' => $request->get_param('lw_fw_url'),
             'lw_fw_reg_token' => $request->get_param('lw_fw_reg_token'),
@@ -87,8 +85,7 @@ register_rest_route('myplugin/v1', '/registrations', [
             return $guard;
         }
 
-        // Validate email, password and product-owned enrollment policy here.
-        // Create the user only after every check passes.
+        return MySignupPolicy::create_validated_user($request); // Product-owned implementation.
     },
     'args' => [
         'lw_fw_url' => ['type' => 'string', 'default' => ''],
@@ -109,7 +106,7 @@ The server can supply a token alongside the client-visible form definition:
 
 ```php
 $bootstrap['lwFirewall'] = [
-    'enabled' => class_exists(RegisterToken::class)
+    'enabled' => class_exists(RegisterSpamCheck::class) && class_exists(Options::class)
         && (bool) Options::get('enabled', true)
         && (bool) Options::get('register_protect_enabled', true),
     'tokenName' => 'lw_fw_reg_token',
@@ -117,7 +114,7 @@ $bootstrap['lwFirewall'] = [
     // 'reg' is the built-in registration scope used by verify() below.
     'token' => class_exists(RegisterToken::class) ? RegisterToken::issue('reg') : '',
     'honeypotName' => 'lw_fw_url',
-    'honeypotEnabled' => (bool) Options::get('register_honeypot', true),
+    'honeypotEnabled' => class_exists(Options::class) && (bool) Options::get('register_honeypot', true),
 ];
 ```
 
@@ -135,11 +132,13 @@ Use a separate key for signup-specific control:
 ```php
 use LightweightPlugins\Firewall\IpDetector;
 use LightweightPlugins\Firewall\Rules\RateLimiter;
+use LightweightPlugins\Firewall\IpSubject;
+use LightweightPlugins\Firewall\Rules\CountGuard;
 
 $storage = lw_firewall_resolve_storage((string) Options::get('storage', 'auto'));
 $ip = IpDetector::get_ip();
 
-if (!(new RateLimiter($storage))->is_allowed_key('myplugin_registration_' . $ip, 5)) {
+if (CountGuard::allows($ip) && !(new RateLimiter($storage))->is_allowed_key('myplugin_registration_' . IpSubject::of($ip), 5)) {
     return new WP_Error(
         'myplugin_registration_limited',
         __('Registration failed, please try again later.', 'myplugin'),
@@ -148,7 +147,7 @@ if (!(new RateLimiter($storage))->is_allowed_key('myplugin_registration_' . $ip,
 }
 ```
 
-Run the rate check before expensive validation or external calls. Keep the key
+Use these classes only with the plugin loaded. For shared or uncountable addresses provide independent account-level controls. Run the rate check before expensive validation. Keep the key
 namespace unique; never reuse worker keys such as `rest_<ip>`.
 
 ## Required tests

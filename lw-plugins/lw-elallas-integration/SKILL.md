@@ -13,9 +13,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "mailto:lonsdale201@hotmail.com"
   wp-skills-plugin: "elallas-for-woo"
-  wp-skills-plugin-version-tested: "1.0.12"
+  wp-skills-plugin-version-tested: "1.2.1"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-07-09"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # Elállás for WooCommerce — integration & extension
@@ -29,10 +30,10 @@ Namespace `LightweightPlugins\Elallas`, tables `wp_lw_elallas_*`, and it integra
 Detect it:
 
 ```php
-if ( defined( 'ELALLAS_FOR_WOO_VERSION' ) ) { /* Elállás for WooCommerce active (1.0.12 tested) */ }
+if ( defined( 'ELALLAS_FOR_WOO_VERSION' ) ) { /* Elállás for WooCommerce active (1.2.1 tested) */ }
 ```
 
-It requires WooCommerce 8.0+ and is HPOS-safe — every hook hands you a real `\WC_Order`, so use `$order->get_*()` (never post meta) — see `wc-hpos-compatibility`.
+Use WooCommerce CRUD for HPOS. Check each hook signature. Several actions pass only IDs.
 
 ## Extension point 1 — eligibility, deadline, B2B & order numbers
 
@@ -70,11 +71,11 @@ add_filter( 'elallas_resolve_order_number', function ( int $order_id, string $nu
 }, 10, 2 );
 ```
 
-Verified: `elallas_is_order_eligible` at [EligibilityChecker.php:67](EligibilityChecker.php); `elallas_deadline_days` at [:119](EligibilityChecker.php) (default from `Options::get('deadline_days', 14)`); `elallas_is_order_b2b` at [B2BDetector.php:40](B2BDetector.php) (heuristic: company OR VAT filled); `elallas_delivery_date` at [OrderAdapter.php:166](OrderAdapter.php); `elallas_resolve_order_number` at [OrderAdapter.php:65](OrderAdapter.php).
+Verified: `elallas_is_order_eligible` at `EligibilityChecker.php`; `elallas_deadline_days` in `EligibilityChecker.php` (default from `Options::get('deadline_days', 14)`); `elallas_is_order_b2b` at `B2BDetector.php` (heuristic: company OR VAT filled); `elallas_delivery_date` at `OrderAdapter.php`; `elallas_resolve_order_number` at `OrderAdapter.php`.
 
-Good to know about the built-in eligibility (so your filter composes correctly): by default only orders whose status is in `eligible_statuses` (default `['processing','completed']`) qualify; an order with an already-open case is refused; logged-in users may only act on their own orders (guests fall back to an email match); and **an expired deadline does NOT hard-block by default** — it's flagged for manual review unless the `expired_handling` option is set to `'block'` ([EligibilityChecker.php:32-72](EligibilityChecker.php)). Your `elallas_is_order_eligible` filter is the final gate, so returning `true` can re-allow something the built-in checks denied — return `$eligible && your_condition` to only ever narrow.
+Good to know about the built-in eligibility (so your filter composes correctly): by default only orders whose status is in `eligible_statuses` (default `['processing','completed']`) qualify; an order with an already-open case is refused; logged-in users may only act on their own orders (guests fall back to an email match); and **an expired deadline does NOT hard-block by default** — it's flagged for manual review unless the `expired_handling` option is set to `'block'` (`EligibilityChecker.php`). Your `elallas_is_order_eligible` filter is the final gate, so returning `true` can re-allow something the built-in checks denied — return `$eligible && your_condition` to only ever narrow.
 
-Order identification uses the customer-visible order number, not always the internal WooCommerce order ID. In 1.0.12 the plugin first runs `elallas_resolve_order_number`, then supports WooCommerce Sequential Order Numbers Pro/free via `find_order_by_order_number()`, and only finally falls back to treating the entered value as the native order ID. The order details button passes `$order->get_order_number()` and the prefill keeps non-numeric prefixes/suffixes, so compatibility code must not cast the form value with `absint()`.
+Order identification uses the customer-visible order number, not always the internal WooCommerce order ID. In 1.2.1 the plugin first runs `elallas_resolve_order_number`, then supports WooCommerce Sequential Order Numbers Pro/free via `find_order_by_order_number()`, and only finally falls back to treating the entered value as the native order ID. The order details button passes `$order->get_order_number()` and the prefill keeps non-numeric prefixes/suffixes, so compatibility code must not cast the form value with `absint()`.
 
 ## Extension point 2 — react to the case lifecycle
 
@@ -91,7 +92,7 @@ add_action( 'elallas_case_confirmed', function ( int $case_id ): void { /* ... *
 
 // Any status transition (admin or system).
 add_action( 'elallas_case_status_changed', function ( int $case_id, string $old, string $new, string $message ): void {
-    if ( 'refund_pending' === $new ) { my_queue_refund( $case_id ); }
+    if ( 'refund_pending' === $new ) { my_flag_for_manual_review( $case_id ); }
 
     if ( '' !== $message ) {
         my_crm_add_customer_visible_note( $case_id, $message );
@@ -102,15 +103,21 @@ add_action( 'elallas_case_status_changed', function ( int $case_id, string $old,
 add_action( 'elallas_invoicing_case_created', function ( int $case_id, int $order_id ): void { /* ... */ }, 10, 2 );
 ```
 
-Verified: `elallas_case_created($case_id, $order_id)` at [CaseService.php:83](CaseService.php); `elallas_case_confirmed($case_id)` at [:124](CaseService.php); `elallas_case_status_changed($case_id, $old_status, $new_status, $message)` at [:182](CaseService.php); `elallas_invoicing_case_created` at [Integrations/Invoicing.php:63](Invoicing.php).
+`CaseService` emits `elallas_case_created($case_id, $order_id)`, `elallas_case_confirmed($case_id)` and `elallas_case_status_changed($case_id, $old_status, $new_status, $message)`.
 
 The fourth `$message` argument is the optional admin note sent to the customer in the status-update e-mail. It is populated by the admin case detail form; REST and LW Site Manager status updates currently call `change_status()` without that message, so expect an empty string in automation-triggered transitions.
 
-**`$case_id` is a row ID in the custom `wp_lw_elallas_cases` table — NOT a post ID.** Don't call `get_post()`/`get_post_meta()` on it. Read case data through the plugin's repositories/data or the tables (see reference.md). To find cases from an order, read the order meta the plugin writes: `_lw_elallas_has_case` (`'yes'`), `_lw_elallas_case_ids` (array of case IDs), `_lw_elallas_deadline_status` ([CaseService.php:205-213](CaseService.php)). Treat that meta as read-only — let the plugin write it.
+**`$case_id` is a row ID in the custom `wp_lw_elallas_cases` table — NOT a post ID.** Don't call `get_post()`/`get_post_meta()` on it. Read case data through the plugin's repositories/data or the tables (see reference.md). To find cases from an order, read the order meta the plugin writes: `_lw_elallas_has_case` (`'yes'`), `_lw_elallas_case_ids` (array of case IDs), `_lw_elallas_deadline_status` (`CaseService.php`). Treat that meta as read-only — let the plugin write it.
 
 ### Case statuses (the `CaseStatus` set)
 
-`received` → (`auto_confirmed` if the deadline is `within`, else `manual_review`) → admin moves it to `accepted` / `rejected` / `awaiting_return` / `goods_received` / `refund_pending` / `closed` / `cancelled`. All ten are the valid values `elallas_case_status_changed` will report; validate against them with the plugin's `CaseStatus::is_valid()`. Verified at [CaseStatus.php:17-26](CaseStatus.php). (Separately, `DeadlineStatus` is `within` / `expired` / `unknown`.)
+`received` → (`auto_confirmed` if the deadline is `within`, else `manual_review`) → admin moves it to `accepted` / `rejected` / `awaiting_return` / `goods_received` / `refund_pending` / `closed` / `cancelled`. All ten are the valid values `elallas_case_status_changed` will report; validate against them with the plugin's `CaseStatus::is_valid()`. Verified at `CaseStatus.php`. (Separately, `DeadlineStatus` is `within` / `expired` / `unknown`.)
+
+### Reconcile refunds separately
+
+The case screen can record a WooCommerce refund with `refund_payment => false`. Check the recorded line quantities, restock choices, fees and shipping, then reconcile settlement with the gateway separately. Never issue money automatically from a case status alone. A fully refunded order stays refunded on case closure. Optional order status slugs include `wc-withdrawal-new` and `wc-withdrawal-accept`.
+
+For product output check `[elallas_guarantee_notice]` and `[elallas_garan_label]` against automatic block placements to avoid duplicate notices. Run the current confirmation and e-mail validation path when testing custom order lookup.
 
 ## Product/category/tag withdrawal exceptions
 
@@ -127,7 +134,7 @@ add_filter( 'elallas_pdf_html', function ( string $html, array $context ): strin
 }, 10, 2 );
 ```
 
-Verified at [PdfRenderer.php:40](PdfRenderer.php). The plugin's emails render through the standard `woocommerce_email_header` / `woocommerce_email_footer` hooks, so your existing WC email customizations apply — see `wc-emails-classic`.
+Verified at `PdfRenderer.php`. The plugin's emails render through the standard `woocommerce_email_header` / `woocommerce_email_footer` hooks, so your existing WC email customizations apply — see `wc-emails-classic`.
 
 PDF rendering uses the scoped `LightweightPlugins\Elallas\Vendor\Dompdf\Dompdf` class in release builds and falls back to global `\Dompdf\Dompdf` only for Composer-dependency installs. A PDF failure is logged and returns an empty string; it should not break case creation or e-mail sending.
 
@@ -147,11 +154,11 @@ add_action( 'elallas_boot', function ( $plugin ): void {
 }, 10, 1 );
 ```
 
-Verified at [Plugin.php:64](Plugin.php).
+Verified at `Plugin.php`.
 
 ## LW Site Manager abilities it exposes
 
-If LW Site Manager is active, the plugin registers a `elallas` ability category with `elallas/get-case`, `elallas/list-cases`, `elallas/update-case-status`, and `elallas/get-audit-log` (via `lw_site_manager_register_abilities` / `lw_site_manager_register_categories`, with a fallback direct registration on `wp_abilities_api_init`). So agents/automation can read and drive cases through Site Manager without touching the tables. Verified at [SiteManager/Integration.php:34-39](Integration.php). See `lw-site-manager-overview` and `wp-abilities-api`.
+If LW Site Manager is active, the plugin registers a `elallas` ability category with `elallas/get-case`, `elallas/list-cases`, `elallas/update-case-status`, and `elallas/get-audit-log` (via `lw_site_manager_register_abilities` / `lw_site_manager_register_categories`, with a fallback direct registration on `wp_abilities_api_init`). All four appeared in the WordPress registry without explicit MCP-public metadata. Check transport visibility before relying on MCP discovery. Verified at `SiteManager/Integration.php`. See `lw-site-manager-overview` and `wp-abilities-api`.
 
 ## WooCommerce logging
 
@@ -212,15 +219,7 @@ add_filter( 'elallas_resolve_order_number', 'my_resolve_display_order_number', 1
 
 ## References
 
-- Eligibility/deadline: [includes/Domain/EligibilityChecker.php](EligibilityChecker.php) (`elallas_is_order_eligible` 67, `elallas_deadline_days` 119, default eligible statuses 81).
-- B2B: [includes/Domain/B2BDetector.php:40](B2BDetector.php).
-- Product/category/tag exceptions: [includes/Admin/ProductFields.php](ProductFields.php), [includes/Admin/TermFields.php](TermFields.php), [includes/Domain/ProductExclusion.php](ProductExclusion.php), [includes/Domain/OrderSnapshotBuilder.php](OrderSnapshotBuilder.php).
-- Order numbers/delivery: [includes/Woo/OrderAdapter.php](OrderAdapter.php) (`elallas_resolve_order_number` 65, Sequential helper lookup 74-85, `elallas_delivery_date` 166).
-- Case lifecycle + order meta: [includes/Domain/CaseService.php](CaseService.php) (created 83, confirmed 124, status_changed 182, order meta 205-213).
-- Case statuses: [includes/Models/CaseStatus.php:17-26](CaseStatus.php); deadline statuses: `includes/Models/DeadlineStatus.php:17-19`.
-- Multilingual: [includes/Integrations/Multilingual.php](Multilingual.php), [wpml-config.xml](wpml-config.xml), [includes/Frontend/Shortcodes.php](Shortcodes.php), [includes/Frontend/SubmissionContext.php](SubmissionContext.php), [includes/Emails/EmailManager.php](EmailManager.php).
-- PDF filter/logging: [includes/Pdf/PdfRenderer.php:40](PdfRenderer.php), [includes/Support/Logger.php](Logger.php); invoicing: [includes/Integrations/Invoicing.php:63](Invoicing.php); boot: [includes/Plugin.php:64](Plugin.php).
-- Tables + Site Manager abilities: [includes/Database/Schema.php](Schema.php), [includes/SiteManager/Integration.php:34-39](Integration.php).
+- [Elállás 1.2.1 source](https://github.com/uptools-io/elallas-for-woo/tree/v1.2.1/includes) and [release history](https://github.com/uptools-io/elallas-for-woo/blob/v1.2.1/CHANGELOG.md).
 - Official documentation: <https://developer.woocommerce.com/docs/features/high-performance-order-storage/>
 - Verified source paths:
   - `wp-content/plugins/elallas-for-woo/elallas-for-woo.php`

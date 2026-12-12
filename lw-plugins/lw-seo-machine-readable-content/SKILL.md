@@ -1,7 +1,7 @@
 ---
 name: lw-seo-machine-readable-content
 description: >-
-  Configure, extend, or audit LW SEO 1.7.x XML sitemaps, robots.txt, llms.txt,
+  Configure, extend, or audit LW SEO 1.9.x XML sitemaps, robots.txt, llms.txt,
   llms-full.txt, per-object Markdown, Content Signals, and AI crawler rules.
   Use when code touches lw_seo_post_is_eligible, sitemap or Markdown filters,
   `/md`, `Accept: text/markdown`, Content-Signal headers, crawler policy,
@@ -10,10 +10,10 @@ metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "lw-seo"
-  wp-skills-plugin-version-tested: "1.7.4"
-  wp-skills-wp-version-tested: "7.1.2"
-  wp-skills-php-min: "8.2"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-plugin-version-tested: "1.9.9"
+  wp-skills-wp-version-tested: "7.2"
+  wp-skills-php-min: "8.0"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW SEO machine-readable content
@@ -59,7 +59,16 @@ This removes an otherwise eligible object from the sitemap, llms.txt, llms-full.
 
 Do not rely only on `the_content` masking. llms-full.txt renders entries outside the normal singular main query. Mask descriptions with `get_the_excerpt` or `lw_seo_meta_description`, and exclude objects at the eligibility gate when no machine-readable trace should remain.
 
+## Choose the output layer
+
+- For Markdown, inspect `lw_seo_markdown_source_html` (HTML, post) before replacing the renderer via `lw_seo_markdown_renderer` (renderer, object). Check both explicit and negotiated output.
+- For XML, use `lw_seo_sitemap_content_images` (enabled, post) to control content scanning or `lw_seo_sitemap_images` (URLs, post) for the final list. The `lw_seo_sitemap_posts` action receives posts. Returning a replacement array from that action has no effect.
+- For the HTML shortcode use `lw_seo_html_sitemap_sections` or `lw_seo_html_sitemap_output`. Clear caches and compare the result with XML separately.
+- For IndexNow inspect `lw_seo_indexnow_active` (active, reason) before troubleshooting delivery. Preserve the site's search visibility choice.
+
 ## Extend the sitemap safely
+
+Check the 301 aliases `/sitemap_index.xml` and `/wp-sitemap.xml` against `/sitemap.xml`. Images and the browser stylesheet default on. Inspect featured, body and product gallery images in the XML. For a visitor-facing list use `[lw_html_sitemap]`. Test IndexNow separately on public sites only.
 
 Use these filters:
 
@@ -158,7 +167,7 @@ Content Signals and robots.txt are policy declarations. They do not enforce auth
 For every changed content type, test:
 
 1. published public object is present in its sitemap and llms section;
-2. draft, private, password-protected, noindex, and `ai-input=no` objects are absent;
+2. drafts, private, password-protected and noindex objects are absent. An `ai-input=no` fixture stays out of AI output but may remain in XML;
 3. entitled content is not leaked through description, llms-full, or custom Markdown;
 4. `/md`, `/markdown`, query format, and Accept negotiation return the documented status and headers;
 5. HTML and Markdown caches stay separated by `Vary` and `private, no-store`;

@@ -1,4 +1,4 @@
-# LW LMS 2.0.0 backend data contract
+# LW LMS 2.0.5 backend data contract
 
 Load this reference when exact storage names or defaults are needed.
 
@@ -7,7 +7,7 @@ Load this reference when exact storage names or defaults are needed.
 | Field | Value |
 |---|---|
 | Plugin slug | `lw-lms` |
-| Version | `2.0.0` |
+| Version | `2.0.5` |
 | Minimum WordPress | `6.6` |
 | Minimum PHP | `8.0` |
 | Namespace | `LightweightPlugins\LMS` |

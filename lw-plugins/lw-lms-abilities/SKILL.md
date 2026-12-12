@@ -1,14 +1,14 @@
 ---
 name: lw-lms-abilities
-description: Consumer and reviewer reference for LW LMS 2.0.1 Abilities API registrations. Use when calling or auditing `lw-lms/list-courses`, `lw-lms/get-course`, `lw-lms/get-progress`, `lw-lms/set-progress`, `lw-lms/get-options`, `/wp-json/wp-abilities/v1/abilities/lw-lms/.../run`, Site Manager bridge integration, MCP discovery, standalone WordPress Abilities API fallback, schemas, permissions, or agent access to course and progress data.
+description: Consumer and reviewer reference for LW LMS 2.0.5 Abilities API registrations. Use when calling or auditing `lw-lms/list-courses`, `lw-lms/get-course`, `lw-lms/get-progress`, `lw-lms/set-progress`, `lw-lms/get-options`, `/wp-json/wp-abilities/v1/abilities/lw-lms/.../run`, Site Manager bridge integration, MCP discovery, standalone WordPress Abilities API fallback, schemas, permissions, or agent access to course and progress data.
 metadata:
   wp-skills-author: "Soczó Kristóf"
   wp-skills-contact: "https://github.com/Lonsdale201"
   wp-skills-plugin: "lw-lms"
-  wp-skills-plugin-version-tested: "2.0.1"
-  wp-skills-wp-version-tested: "7.1.2"
+  wp-skills-plugin-version-tested: "2.0.5"
+  wp-skills-wp-version-tested: "7.2"
   wp-skills-php-min: "8.0"
-  wp-skills-last-updated: "2026-09-26"
+  wp-skills-last-updated: "2026-12-12"
 ---
 
 # LW LMS Abilities API
@@ -27,7 +27,7 @@ Trigger this skill when ANY of the following is true:
 
 ## Verified registration model
 
-LW LMS 2.0.1 registers the same five abilities in two modes. The quiz, drip, React admin, and privacy releases did not add abilities. They did tighten progress authorization and validation. Version 2.0.1 adds explicit MCP-public metadata so Site Manager can discover the foreign `lw-lms/*` namespace.
+LW LMS 2.0.5 registers the same five abilities in two modes. The quiz, drip, React admin, and privacy releases did not add abilities. They did tighten progress authorization and validation. Version 2.0.1 added explicit MCP-public metadata so Site Manager can discover the foreign `lw-lms/*` namespace.
 
 1. Site Manager bridge: hooks `lw_site_manager_register_categories` and `lw_site_manager_register_abilities`, receives the Site Manager `PermissionManager`, and registers into category `lms`.
 2. Standalone fallback: hooks `wp_abilities_api_categories_init` and `wp_abilities_api_init` at priority 20. `did_action()` guards prevent duplicate registration when Site Manager is active.
@@ -45,7 +45,7 @@ Each ability now carries:
 ],
 ```
 
-With LW Site Manager 1.5.1, all five `lw-lms/*` abilities appear in its discovery response. MCP visibility does not bypass the ability permission callback or the target-object checks.
+All five `lw-lms/*` abilities register with Site Manager 1.6.4. Check discovery on the enabled transport. MCP visibility does not bypass the ability permission callback or the target-object checks.
 
 ## Ability catalog
 
@@ -64,16 +64,19 @@ With LW Site Manager 1.5.1, all five `lw-lms/*` abilities appear in its discover
 Abilities use the core Abilities API route, not the LMS REST namespace:
 
 ```bash
-curl -X POST "${SITE_URL}/wp-json/wp-abilities/v1/abilities/lw-lms/get-progress/run" \
-  -u 'admin:xxxx xxxx xxxx xxxx' \
-  -H 'Content-Type: application/json' \
-  -d '{"input":{"user_id":7,"course_id":42}}'
+curl --get "${SITE_URL}/wp-json/wp-abilities/v1/abilities/lw-lms/get-progress/run" \
+  --user "$WP_USER" \
+  --data-urlencode 'input[user_id]=7' \
+  --data-urlencode 'input[course_id]=42'
 ```
 
-The request body must wrap arguments in `input`. Direct PHP is also valid:
+Use HTTPS and enter the Application Password when prompted. On WordPress 7.2 the read-only progress route returned 200 for an authorized GET and 405 for POST. Write operations use a JSON body with an `input` envelope. For a PHP write, check the API and registration first.
 
 ```php
-$ability = wp_get_ability( 'lw-lms/set-progress' );
+$ability = function_exists( 'wp_get_ability' ) ? wp_get_ability( 'lw-lms/set-progress' ) : null;
+if ( ! $ability ) {
+    return new WP_Error( 'ability_unavailable', 'Progress updates are unavailable.' );
+}
 $result  = $ability->execute(
     [
         'user_id'   => 7,
@@ -100,9 +103,7 @@ $result  = $ability->execute(
 # WRONG: LMS learner REST namespace, not an ability run route.
 curl -X POST "${SITE_URL}/wp-json/lms/v1/get-progress"
 
-# RIGHT:
-curl -X POST "${SITE_URL}/wp-json/wp-abilities/v1/abilities/lw-lms/get-progress/run" \
-  -d '{"input":{"user_id":7,"course_id":42}}'
+# Use the authenticated GET example above for progress reads.
 ```
 
 ```php
